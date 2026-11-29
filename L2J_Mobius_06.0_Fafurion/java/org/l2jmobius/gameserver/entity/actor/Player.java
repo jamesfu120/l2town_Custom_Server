@@ -1945,9 +1945,17 @@ public class Player extends Playable
 			return;
 		}
 		
+		final ZoneRegion oldRegion = ZoneManager.getInstance().getRegion(_lastZoneValidateLocation);
 		_lastZoneValidateLocation.setXYZ(this);
 		
-		ZoneManager.getInstance().getRegion(this).revalidateZones(this);
+		final ZoneRegion region = ZoneManager.getInstance().getRegion(this);
+		region.revalidateZones(this);
+		
+		// A zone left across a region border is only known by the old region.
+		if ((oldRegion != null) && (oldRegion != region))
+		{
+			oldRegion.revalidateZones(this);
+		}
 		
 		if (GeneralConfig.ALLOW_WATER)
 		{

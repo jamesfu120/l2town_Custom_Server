@@ -3567,12 +3567,19 @@ public abstract class Creature extends WorldObject
 			return;
 		}
 		
+		final ZoneRegion oldRegion = ZoneManager.getInstance().getRegion(_lastZoneValidateLocation);
 		_lastZoneValidateLocation.setXYZ(this);
 		
 		final ZoneRegion region = ZoneManager.getInstance().getRegion(this);
 		if (region != null)
 		{
 			region.revalidateZones(this);
+			
+			// A zone left across a region border is only known by the old region.
+			if ((oldRegion != null) && (oldRegion != region))
+			{
+				oldRegion.revalidateZones(this);
+			}
 		}
 		else // Precaution. Moved at invalid region?
 		{
