@@ -7272,6 +7272,7 @@
 		<abnormalLevel>2</abnormalLevel>
 		<abnormalTime>10</abnormalTime>
 		<abnormalType>BODY_DESTRUCTION</abnormalType>
+		<activateRate>70</activateRate>
 		<affectLimit>5-12</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>800</affectRange>
@@ -8796,6 +8797,7 @@
 		<abnormalLevel>2</abnormalLevel>
 		<abnormalTime>10</abnormalTime>
 		<abnormalType>BODY_DESTRUCTION</abnormalType>
+		<activateRate>70</activateRate>
 		<affectLimit>5-12</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>150</affectRange> <!-- Presumably -->
@@ -9312,6 +9314,7 @@
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>10</abnormalTime>
 		<abnormalType>BODY_DESTRUCTION</abnormalType>
+		<activateRate>70</activateRate>
 		<affectScope>SINGLE</affectScope>
 		<attributeType>DARK</attributeType>
 		<attributeValue>100</attributeValue>
@@ -9517,7 +9520,7 @@
 		<abnormalType>BLEEDING</abnormalType>
 		<abnormalVisualEffect>DOT_BLEEDING</abnormalVisualEffect>
 		<activateRate>
-			<value fromLevel="1" toLevel="5">40</value>
+			<value fromLevel="1" toLevel="5">70</value>
 			<value fromLevel="4" toLevel="5" fromSubLevel="1001" toSubLevel="1020">{base + subIndex}</value>
 		</activateRate>
 		<affectScope>SINGLE</affectScope>
@@ -10084,7 +10087,7 @@
 		<abnormalType>STUN</abnormalType>
 		<abnormalVisualEffect>KNOCKBACK</abnormalVisualEffect>
 		<activateRate>
-			<value fromLevel="1" toLevel="11">30</value>
+			<value fromLevel="1" toLevel="11">60</value>
 			<value fromLevel="3" toLevel="11" fromSubLevel="2001" toSubLevel="2020">{base + subIndex}</value>
 		</activateRate>
 		<affectLimit>6-12</affectLimit>
@@ -10191,7 +10194,7 @@
 			<value level="3">5</value>
 		</abnormalTime>
 		<abnormalType>SPEED_DOWN</abnormalType>
-		<activateRate>100</activateRate>
+		<activateRate>60</activateRate>
 		<affectLimit>5-12</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>300</affectRange>
@@ -13191,7 +13194,7 @@
 		<abnormalTime>20</abnormalTime>
 		<abnormalType>MULTI_DEBUFF</abnormalType>
 		<activateRate>
-			<value fromLevel="1" toLevel="13">40</value>
+			<value fromLevel="1" toLevel="13">70</value>
 			<value fromLevel="5" toLevel="13" fromSubLevel="2001" toSubLevel="2020">{base + (base / 100 * subIndex)}</value>
 		</activateRate>
 		<affectScope>SINGLE</affectScope>
@@ -13687,7 +13690,7 @@
 		<abnormalTime>20</abnormalTime>
 		<abnormalType>MULTI_DEBUFF</abnormalType>
 		<activateRate>
-			<value fromLevel="1" toLevel="13">40</value>
+			<value fromLevel="1" toLevel="13">60</value>
 			<value fromLevel="5" toLevel="13" fromSubLevel="2001" toSubLevel="2020">{base + (base / 100 * subIndex)}</value>
 		</activateRate>
 		<affectLimit>5-12</affectLimit>
@@ -14780,7 +14783,7 @@
 		<abnormalType>AIRBIND</abnormalType>
 		<abnormalVisualEffect>AIRBIND</abnormalVisualEffect>
 		<activateRate>
-			<value fromLevel="1" toLevel="11">50</value>
+			<value fromLevel="1" toLevel="11">70</value>
 			<value fromLevel="3" toLevel="11" fromSubLevel="1001" toSubLevel="1020">{base + (base / 100 * subIndex)}</value>
 		</activateRate>
 		<affectScope>SINGLE</affectScope>
@@ -15173,7 +15176,7 @@
 		<abnormalType>AIRBIND</abnormalType>
 		<abnormalVisualEffect>AIRBIND</abnormalVisualEffect>
 		<activateRate>
-			<value fromLevel="1" toLevel="7">50</value>
+			<value fromLevel="1" toLevel="7">70</value>
 			<value fromLevel="3" toLevel="7" fromSubLevel="1001" toSubLevel="1020">{base + (base / 100 * subIndex)}</value>
 		</activateRate>
 		<affectScope>SINGLE</affectScope>
@@ -15803,7 +15806,7 @@
 		<abnormalType>AIRBIND</abnormalType>
 		<abnormalVisualEffect>AIRBIND</abnormalVisualEffect>
 		<activateRate>
-			<value fromLevel="1" toLevel="11">50</value>
+			<value fromLevel="1" toLevel="11">60</value>
 			<value fromLevel="3" toLevel="11" fromSubLevel="1001" toSubLevel="1020">{base + (base / 100 * subIndex)}</value>
 		</activateRate>
 		<affectLimit>5-12</affectLimit>
@@ -16183,7 +16186,7 @@
 		<targetType>ENEMY</targetType>
 		<abnormalResists>STUN;TURN_FLEE</abnormalResists>
 		<activateRate>
-			<value fromLevel="1" toLevel="7">70</value>
+			<value fromLevel="1" toLevel="7">60</value>
 			<value fromLevel="3" toLevel="7" fromSubLevel="1001" toSubLevel="1020">{base + (base / 100 * subIndex)}</value>
 		</activateRate>
 		<affectLimit>5-12</affectLimit>
@@ -16859,7 +16862,7 @@
 		<abnormalType>TURN_FLEE</abnormalType>
 		<abnormalVisualEffect>TURN_FLEE</abnormalVisualEffect>
 		<activateRate>
-			<value fromLevel="1" toLevel="14">15</value>
+			<value fromLevel="1" toLevel="14">70</value>
 			<value fromLevel="6" toLevel="14" fromSubLevel="1001" toSubLevel="1020">{base + (base / 100 * subIndex)}</value>
 		</activateRate>
 		<affectScope>SINGLE</affectScope>
@@ -17523,7 +17526,7 @@
 		<abnormalType>TURN_FLEE</abnormalType>
 		<abnormalVisualEffect>TURN_FLEE</abnormalVisualEffect>
 		<activateRate>
-			<value fromLevel="1" toLevel="15">15</value>
+			<value fromLevel="1" toLevel="15">60</value>
 			<value fromLevel="7" toLevel="15" fromSubLevel="1001" toSubLevel="1020">{base + (base / 100 * subIndex)}</value>
 		</activateRate>
 		<affectLimit>10-10</affectLimit>
@@ -18357,7 +18360,7 @@
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>1</abnormalTime>
 		<abnormalType>DERANGEMENT</abnormalType>
-		<activateRate>50</activateRate>
+		<activateRate>60</activateRate>
 		<affectLimit>5-12</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>200</affectRange>
@@ -20393,7 +20396,7 @@
 			<value level="3">15</value>
 		</abnormalTime>
 		<abnormalType>MULTI_DEBUFF_FIRE</abnormalType>
-		<activateRate>100</activateRate>
+		<activateRate>70</activateRate>
 		<affectScope>SINGLE</affectScope>
 		<attributeType>FIRE</attributeType>
 		<attributeValue>100</attributeValue>
@@ -20431,7 +20434,7 @@
 			<value level="3">15</value>
 		</abnormalTime>
 		<abnormalType>MULTI_DEBUFF_WATER</abnormalType>
-		<activateRate>100</activateRate>
+		<activateRate>70</activateRate>
 		<affectScope>SINGLE</affectScope>
 		<attributeType>WATER</attributeType>
 		<attributeValue>100</attributeValue>
@@ -20469,7 +20472,7 @@
 			<value level="3">15</value>
 		</abnormalTime>
 		<abnormalType>MULTI_DEBUFF_WIND</abnormalType>
-		<activateRate>100</activateRate>
+		<activateRate>70</activateRate>
 		<affectScope>SINGLE</affectScope>
 		<attributeType>WIND</attributeType>
 		<attributeValue>100</attributeValue>
@@ -20507,7 +20510,7 @@
 			<value level="3">15</value>
 		</abnormalTime>
 		<abnormalType>MULTI_DEBUFF_EARTH</abnormalType>
-		<activateRate>100</activateRate>
+		<activateRate>70</activateRate>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
 		<hitCancelTime>0</hitCancelTime>
@@ -20543,7 +20546,7 @@
 			<value level="3">15</value>
 		</abnormalTime>
 		<abnormalType>MULTI_DEBUFF_HOLY</abnormalType>
-		<activateRate>100</activateRate>
+		<activateRate>70</activateRate>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
 		<hitCancelTime>0</hitCancelTime>
@@ -20665,7 +20668,7 @@
 		</abnormalTime>
 		<abnormalType>TURN_FLEE</abnormalType>
 		<abnormalVisualEffect>TURN_FLEE</abnormalVisualEffect>
-		<activateRate>50</activateRate>
+		<activateRate>70</activateRate>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
 		<hitCancelTime>0</hitCancelTime>
@@ -20706,7 +20709,7 @@
 			<value level="3">5</value>
 		</abnormalTime>
 		<abnormalType>SPEED_DOWN</abnormalType>
-		<activateRate>99</activateRate>
+		<activateRate>70</activateRate>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
 		<hitCancelTime>0</hitCancelTime>
@@ -20735,7 +20738,7 @@
 		<abnormalTime>1</abnormalTime>
 		<abnormalType>KNOCKDOWN</abnormalType>
 		<abnormalVisualEffect>KNOCKBACK</abnormalVisualEffect>
-		<activateRate>99</activateRate>
+		<activateRate>70</activateRate>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
 		<hitCancelTime>0</hitCancelTime>
@@ -20764,7 +20767,7 @@
 		</abnormalTime>
 		<abnormalType>ROOT_MAGICALLY</abnormalType>
 		<abnormalVisualEffect>ROOT</abnormalVisualEffect>
-		<activateRate>80</activateRate>
+		<activateRate>70</activateRate>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
 		<hitCancelTime>0</hitCancelTime>
@@ -20790,7 +20793,7 @@
 		</abnormalTime>
 		<abnormalType>STUN</abnormalType>
 		<abnormalVisualEffect>STUN</abnormalVisualEffect>
-		<activateRate>99</activateRate>
+		<activateRate>70</activateRate>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
 		<hitCancelTime>0</hitCancelTime>
@@ -20817,7 +20820,7 @@
 			<value level="3">5</value>
 		</abnormalTime>
 		<abnormalType>SPEED_DOWN</abnormalType>
-		<activateRate>100</activateRate>
+		<activateRate>60</activateRate>
 		<affectLimit>5-12</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>300</affectRange>
