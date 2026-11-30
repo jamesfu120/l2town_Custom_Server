@@ -1378,7 +1378,7 @@
 			</condition>
 		</conditions>
 		<effects>
-			<effect name="PhysicalAttack">
+			<effect name="PhysicalDamage">
 				<pAtkMod>
 					<value level="1">1.2</value>
 					<value level="2">1.3</value>
@@ -1637,6 +1637,8 @@
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>0</isMagic>
+		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeId>1785</itemConsumeId> <!-- Soulstone -->
 		<mpConsume>
 			<value level="1">110</value>
 			<value level="2">121</value>
@@ -1644,6 +1646,13 @@
 			<value level="4">135</value>
 		</mpConsume>
 		<reuseDelay>60000</reuseDelay>
+		<conditions>
+			<condition name="EquipWeapon">
+				<weaponType>
+					<item>SWORD</item>
+				</weaponType>
+			</condition>
+		</conditions>
 		<effects>
 			<effect name="Detection" />
 			<effect name="DispelBySlot">
@@ -1767,10 +1776,7 @@
 		</effectPoint>
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
-		<isDebuff>true</isDebuff>
-		<itemConsumeCount>2</itemConsumeCount>
 		<itemConsumeCount>3</itemConsumeCount>
-		<itemConsumeId>1785</itemConsumeId>
 		<itemConsumeId>1785</itemConsumeId> <!-- Soulstone -->
 		<mpConsume>
 			<value level="1">110</value>
@@ -2790,11 +2796,11 @@
 			<effect name="AutoAttackDamageBonus">
 				<amount>
 					<value level="1">80</value>
-					<value level="2">82</value>
-					<value level="3">84</value>
-					<value level="4">86</value>
-					<value level="5">88</value>
-					<value level="6">90</value>
+					<value level="2">84</value>
+					<value level="3">88</value>
+					<value level="4">92</value>
+					<value level="5">96</value>
+					<value level="6">100</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
@@ -3083,6 +3089,110 @@
 				<rate>100</rate>
 				<max>20</max>
 			</effect>
+			<effect name="DefenceTrait">
+				<AGGRESSION>
+					<value level="1">100</value>
+					<value level="2">150</value>
+					<value level="3">200</value>
+					<value level="4">300</value>
+				</AGGRESSION>
+				<AIRBIND>
+					<value level="1">100</value>
+					<value level="2">150</value>
+					<value level="3">200</value>
+					<value level="4">300</value>
+				</AIRBIND>
+				<BLEED>
+					<value level="1">100</value>
+					<value level="2">150</value>
+					<value level="3">200</value>
+					<value level="4">300</value>
+				</BLEED>
+				<CHANGEBODY>
+					<value level="1">100</value>
+					<value level="2">150</value>
+					<value level="3">200</value>
+					<value level="4">300</value>
+				</CHANGEBODY>
+				<DEPORT>
+					<value level="1">100</value>
+					<value level="2">150</value>
+					<value level="3">200</value>
+					<value level="4">300</value>
+				</DEPORT>
+				<DERANGEMENT>
+					<value level="1">100</value>
+					<value level="2">150</value>
+					<value level="3">200</value>
+					<value level="4">300</value>
+				</DERANGEMENT>
+				<DISARM>
+					<value level="1">100</value>
+					<value level="2">150</value>
+					<value level="3">200</value>
+					<value level="4">300</value>
+				</DISARM>
+				<HOLD>
+					<value level="1">100</value>
+					<value level="2">150</value>
+					<value level="3">200</value>
+					<value level="4">300</value>
+				</HOLD>
+				<KNOCKBACK>
+					<value level="1">100</value>
+					<value level="2">150</value>
+					<value level="3">200</value>
+					<value level="4">300</value>
+				</KNOCKBACK>
+				<KNOCKDOWN>
+					<value level="1">100</value>
+					<value level="2">150</value>
+					<value level="3">200</value>
+					<value level="4">300</value>
+				</KNOCKDOWN>
+				<PARALYZE>
+					<value level="1">100</value>
+					<value level="2">150</value>
+					<value level="3">200</value>
+					<value level="4">300</value>
+				</PARALYZE>
+				<POISON>
+					<value level="1">100</value>
+					<value level="2">150</value>
+					<value level="3">200</value>
+					<value level="4">300</value>
+				</POISON>
+				<PULL>
+					<value level="1">100</value>
+					<value level="2">150</value>
+					<value level="3">200</value>
+					<value level="4">300</value>
+				</PULL>
+				<SHOCK>
+					<value level="1">100</value>
+					<value level="2">150</value>
+					<value level="3">200</value>
+					<value level="4">300</value>
+				</SHOCK>
+				<SLEEP>
+					<value level="1">100</value>
+					<value level="2">150</value>
+					<value level="3">200</value>
+					<value level="4">300</value>
+				</SLEEP>
+				<TURN_STONE>
+					<value level="1">100</value>
+					<value level="2">150</value>
+					<value level="3">200</value>
+					<value level="4">300</value>
+				</TURN_STONE>
+				<ZONE>
+					<value level="1">100</value>
+					<value level="2">150</value>
+					<value level="3">200</value>
+					<value level="4">300</value>
+				</ZONE>
+			</effect>
 			<effect name="PhysicalAttack" fromLevel="1" toLevel="4" fromSubLevel="1001" toSubLevel="1020">
 				<amount>
 					<value fromLevel="1" toLevel="4" fromSubLevel="1001" toSubLevel="1020">{0.6 + (0.4 * subIndex)}</value>
@@ -3296,7 +3406,7 @@
 		</passiveConditions>
 		<effects>
 			<effect name="TriggerSkillByDamageDealt">
-				<minDamage>100</minDamage>
+				<minDamage>1</minDamage>
 				<skillId>31545</skillId> <!-- Activation - Single Flash -->
 				<targetType>ENEMY_ONLY</targetType>
 				<allowSkillAttack>false</allowSkillAttack>
@@ -3644,8 +3754,8 @@
 				<overHit>true</overHit>
 			</effect>
 			<effect name="DefenceCriticalRate">
-				<amount>-10</amount>
-				<mode>DIFF</mode>
+				<amount>10</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
