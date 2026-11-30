@@ -81,7 +81,26 @@ public class PullBack extends AbstractEffect
 		// In retail, you get debuff, but you are not even moved if there is obstacle. You are still disabled from using skills and moving though.
 		if (GeoEngine.getInstance().canMoveToTarget(effected.getX(), effected.getY(), effected.getZ(), effector.getX(), effector.getY(), effector.getZ(), effected.getInstanceWorld()))
 		{
-			final Location dest = GeoEngine.getInstance().getValidLocation(effected.getX(), effected.getY(), effected.getZ(), effector.getX(), effector.getY(), effector.getZ() + 20, effected.getInstanceWorld());
+			// Stop in front of the caster instead of on top of it.
+			final double dx = effected.getX() - effector.getX();
+			final double dy = effected.getY() - effector.getY();
+			final double distance = Math.hypot(dx, dy);
+			final double stopDistance = effector.getCollisionRadius() + effected.getCollisionRadius() + 20;
+			final int targetX;
+			final int targetY;
+			if (distance > stopDistance)
+			{
+				final double ratio = stopDistance / distance;
+				targetX = (int) (effector.getX() + (dx * ratio));
+				targetY = (int) (effector.getY() + (dy * ratio));
+			}
+			else
+			{
+				targetX = effected.getX();
+				targetY = effected.getY();
+			}
+			
+			final Location dest = GeoEngine.getInstance().getValidLocation(effected.getX(), effected.getY(), effected.getZ(), targetX, targetY, effector.getZ() + 20, effected.getInstanceWorld());
 			effected.broadcastPacket(new FlyToLocation(effected, dest, _type, _speed, _delay, _animationSpeed));
 			effected.setXYZ(dest);
 			effected.broadcastPacket(new ValidateLocation(effected), false);

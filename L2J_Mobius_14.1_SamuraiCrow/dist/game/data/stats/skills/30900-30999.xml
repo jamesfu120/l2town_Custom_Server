@@ -1850,10 +1850,10 @@
 			<effect name="PhysicalSkillPower">
 				<amount>
 					<value level="1">20</value>
-					<value level="2">22</value>
-					<value level="3">24</value>
-					<value level="4">27</value>
-					<value level="5">30</value>
+					<value level="2">25</value>
+					<value level="3">30</value>
+					<value level="4">35</value>
+					<value level="5">40</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
@@ -1955,7 +1955,16 @@
 			<value level="1">192</value>
 			<value level="2">222</value>
 		</mpConsume>
+		<itemConsumeCount>5</itemConsumeCount>
+		<itemConsumeId>1785</itemConsumeId> <!-- Soulstone -->
 		<reuseDelay>300000</reuseDelay>
+		<conditions>
+			<condition name="EquipWeapon">
+				<weaponType>
+					<item>SWORD</item>
+				</weaponType>
+			</condition>
+		</conditions>
 		<effects>
 			<effect name="PhysicalDefence">
 				<amount>200</amount>
@@ -2054,6 +2063,13 @@
 			<value level="2">222</value>
 		</mpConsume>
 		<reuseDelay>300000</reuseDelay>
+		<conditions>
+			<condition name="EquipWeapon">
+				<weaponType>
+					<item>SWORD</item>
+				</weaponType>
+			</condition>
+		</conditions>
 		<effects>
 			<effect name="PhysicalAttack">
 				<amount>15</amount>
@@ -2809,7 +2825,7 @@
 			</effect>
 			<effect name="Speed">
 				<amount>
-					<value level="1">-35</value>
+					<value level="1">-30</value>
 					<value level="2">-35</value>
 					<value level="3">-40</value>
 					<value level="4">-45</value>
@@ -3307,29 +3323,29 @@
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
 			</effect>
-			<effect name="DefenceCriticalDamage">
+			<effect name="DefencePhysicalSkillCriticalDamage">
 				<amount>
-					<value level="1">3</value>
-					<value level="2">4</value>
-					<value level="3">5</value>
-					<value level="4">6</value>
-					<value level="5">8</value>
-					<value level="6">10</value>
-					<value level="7">10</value>
-					<value level="8">10</value>
+					<value level="1">-3</value>
+					<value level="2">-4</value>
+					<value level="3">-5</value>
+					<value level="4">-6</value>
+					<value level="5">-8</value>
+					<value level="6">-10</value>
+					<value level="7">-10</value>
+					<value level="8">-10</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
-			<effect name="DefenceCriticalRate">
+			<effect name="DefencePhysicalSkillCriticalRate">
 				<amount>
-					<value level="1">3</value>
-					<value level="2">4</value>
-					<value level="3">5</value>
-					<value level="4">6</value>
-					<value level="5">8</value>
-					<value level="6">10</value>
-					<value level="7">10</value>
-					<value level="8">10</value>
+					<value level="1">-3</value>
+					<value level="2">-4</value>
+					<value level="3">-5</value>
+					<value level="4">-6</value>
+					<value level="5">-8</value>
+					<value level="6">-10</value>
+					<value level="7">-10</value>
+					<value level="8">-10</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
@@ -3775,7 +3791,7 @@
 			</effect>
 			<effect name="Speed">
 				<amount>
-					<value level="1">-35</value>
+					<value level="1">-30</value>
 					<value level="2">-35</value>
 					<value level="3">-40</value>
 					<value level="4">-45</value>
@@ -3957,6 +3973,19 @@
 					<value fromLevel="8" toLevel="11" fromSubLevel="1001" toSubLevel="1020">{base + (base / 100 * subIndex)}</value>
 				</criticalChance>
 				<overHit>true</overHit>
+				<pDefMod>
+					<value level="1">0.99</value>
+					<value level="2">0.99</value>
+					<value level="3">0.98</value>
+					<value level="4">0.97</value>
+					<value level="5">0.96</value>
+					<value level="6">0.95</value>
+					<value level="7">0.94</value>
+					<value level="8">0.93</value>
+					<value level="9">0.92</value>
+					<value level="10">0.91</value>
+					<value level="11">0.90</value>
+				</pDefMod>
 			</effect>
 		</effects>
 	</skill>
@@ -4751,7 +4780,7 @@
 		<icon>icon.skill30951</icon>
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
-		<abnormalTime>30</abnormalTime>
+		<abnormalTime>20</abnormalTime>
 		<abnormalType>DK2_ULTIMATE</abnormalType>
 		<abnormalVisualEffect>DK2_ULTIMATE_DEFENCE</abnormalVisualEffect>
 		<affectScope>SINGLE</affectScope>
@@ -4993,13 +5022,20 @@
 		<effectPoint>707</effectPoint>
 		<hitTime>2000</hitTime>
 		<itemConsumeCount>15</itemConsumeCount>
-		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
+		<itemConsumeId>1785</itemConsumeId> <!-- Soulstone -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<mpConsume>
 			<value level="1">44</value>
 			<value level="2">50</value>
 		</mpConsume>
 		<reuseDelay>30000</reuseDelay>
+		<conditions>
+			<condition name="EquipWeapon">
+				<weaponType>
+					<item>SWORD</item>
+				</weaponType>
+			</condition>
+		</conditions>
 		<effects>
 			<effect name="PhysicalAttack">
 				<amount>20</amount>
@@ -5073,6 +5109,9 @@
 			<effect name="PhysicalAttack">
 				<amount>30</amount>
 				<mode>PER</mode>
+				<weaponType>
+					<item>SWORD</item>
+				</weaponType>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>
@@ -5372,17 +5411,6 @@
 			</effect>
 			<effect name="StatUp">
 				<amount>2</amount>
-				<stat>STR</stat>
-			</effect>
-			<effect name="StatUp">
-				<amount>
-					<value fromLevel="1" toLevel="7">0</value>
-					<value level="8">12</value>
-					<value level="9">14</value>
-					<value level="10">16</value>
-					<value level="11">18</value>
-					<value level="12">20</value>
-				</amount>
 				<stat>STR</stat>
 			</effect>
 		</effects>
