@@ -62,7 +62,14 @@ public class FanPB implements IAffectScopeHandler
 				return false;
 			}
 			
-			if (Math.abs(LocationUtil.calculateAngleFrom(creature, c) - (headingAngle + fanStartAngle)) > fanHalfAngle)
+			// The angle difference wraps around 360 degrees, so a heading near 0 still faces targets near 360.
+			double angleDiff = Math.abs(LocationUtil.calculateAngleFrom(creature, c) - (headingAngle + fanStartAngle)) % 360;
+			if (angleDiff > 180)
+			{
+				angleDiff = 360 - angleDiff;
+			}
+			
+			if (angleDiff > fanHalfAngle)
 			{
 				return false;
 			}
