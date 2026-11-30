@@ -1458,7 +1458,10 @@ public abstract class Creature extends WorldObject
 			final double headingAngle = LocationUtil.convertHeadingToDegree(getHeading());
 			final int maxRadius = _stat.getPhysicalAttackRadius();
 			final int physicalAttackAngle = _stat.getPhysicalAttackAngle();
-			for (Creature obj : World.getVisibleObjectsInRange(this, Creature.class, maxRadius))
+			final boolean isFist = (WeaponType.FIST == weaponType) || (WeaponType.DUALFIST == weaponType);
+			// ponytail: fist targets with a collision radius above 100 are not searched.
+			final int searchRadius = isFist ? (maxRadius + (int) getCollisionRadius() + 100) : maxRadius;
+			for (Creature obj : World.getVisibleObjectsInRange(this, Creature.class, searchRadius))
 			{
 				// Skip main target.
 				if (obj == target)
@@ -1478,8 +1481,20 @@ public abstract class Creature extends WorldObject
 					continue;
 				}
 				
-				// Check if target is within attack angle.
-				if (Math.abs(calculateDirectionTo(obj) - headingAngle) > physicalAttackAngle)
+				// Fist reach counts from the edges of the attacker and of the target.
+				if (isFist && !LocationUtil.checkIfInRange(maxRadius, this, obj, false))
+				{
+					continue;
+				}
+				
+				// Check if target is within attack angle, which wraps around 360 degrees.
+				double angleDiff = Math.abs(calculateDirectionTo(obj) - headingAngle) % 360;
+				if (angleDiff > 180)
+				{
+					angleDiff = 360 - angleDiff;
+				}
+				
+				if (angleDiff > physicalAttackAngle)
 				{
 					continue;
 				}
