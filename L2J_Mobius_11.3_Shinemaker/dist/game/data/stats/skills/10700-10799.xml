@@ -3102,7 +3102,9 @@
 		<icon>icon.skill10760</icon>
 		<operateType>A1</operateType>
 		<targetType>ENEMY</targetType>
-		<affectScope>SINGLE</affectScope>
+		<affectLimit>5-12</affectLimit>
+		<affectObject>NOT_FRIEND</affectObject>
+		<affectScope>SQUARE</affectScope>
 		<castRange>800</castRange>
 		<coolTime>350</coolTime>
 		<effectPoint>
@@ -3123,6 +3125,7 @@
 			<value level="15">-728</value>
 		</effectPoint>
 		<effectRange>1500</effectRange>
+		<fanRange>0;0;1100;50</fanRange>
 		<hitTime>2200</hitTime>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
@@ -3588,8 +3591,7 @@
 			<value fromLevel="7" toLevel="15">90</value>
 			<value fromLevel="7" toLevel="15" fromSubLevel="2001" toSubLevel="2020">{base + (base / 100 * subIndex)}</value>
 		</activateRate>
-		<affectObject>NOT_FRIEND</affectObject>
-		<affectScope>SQUARE</affectScope>
+		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
 		<castRange>40</castRange>
 		<coolTime>350</coolTime>
@@ -3611,7 +3613,6 @@
 			<value level="15">-728</value>
 		</effectPoint>
 		<effectRange>400</effectRange>
-		<fanRange>0;0;1100;50</fanRange>
 		<hitTime>1200</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>20</lvlBonusRate>
