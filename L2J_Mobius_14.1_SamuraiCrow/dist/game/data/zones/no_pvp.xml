@@ -24,11 +24,7 @@
 		<node X="229176" Y="-98508" />
 		<node X="196880" Y="-98498" />
 	</zone>
-	
-	<zone name="samurai_start" type="NoPvPZone" shape="NPoly" minZ="-3500" maxZ="-1000">
-		<node X="145544" Y="214829" />
-		<node X="145959" Y="216010" />
-		<zone name="sakura_isle" type="NoPvPZone" shape="NPoly" minZ="-4000" maxZ="1000">
+	<zone name="sakura_isle" type="NoPvPZone" shape="NPoly" minZ="-4000" maxZ="1000">
 		<node X="160393" Y="226833" />
 		<node X="163712" Y="223639" />
 		<node X="163055" Y="214779" />
