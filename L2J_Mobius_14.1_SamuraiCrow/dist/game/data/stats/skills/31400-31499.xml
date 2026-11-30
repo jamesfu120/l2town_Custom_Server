@@ -4491,11 +4491,12 @@
 			<value level="3">3</value>
 		</abnormalLevel>
 		<abnormalTime>
-			<value level="1">5</value>
-			<value level="2">7</value>
-			<value level="3">9</value>
+			<value level="1">3</value>
+			<value level="2">5</value>
+			<value level="3">7</value>
 		</abnormalTime>
 		<abnormalType>STUN</abnormalType>
+		<abnormalVisualEffect>STUN</abnormalVisualEffect>
 		<activateRate>
 			<value fromLevel="1" toLevel="3">70</value>
 			<value fromLevel="1" toLevel="3" fromSubLevel="1001" toSubLevel="1020">{base + (base / 100 * subIndex)}</value>
@@ -4504,7 +4505,7 @@
 		<castRange>600</castRange>
 		<coolTime>500</coolTime>
 		<effectPoint>-379</effectPoint>
-		<hitTime>1500</hitTime>
+		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<itemConsumeCount>3</itemConsumeCount>
 		<itemConsumeId>1785</itemConsumeId> <!-- Soulstone -->
@@ -4527,7 +4528,9 @@
 			</condition>
 		</conditions>
 		<effects>
-			<effect name="BlockMove" />
+			<effect name="BlockActions">
+				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
+			</effect>
 		</effects>
 	</skill>
 	<skill id="31478" toLevel="3" name="Intimidating Cry">
