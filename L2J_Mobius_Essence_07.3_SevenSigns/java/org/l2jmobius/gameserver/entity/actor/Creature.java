@@ -1490,7 +1490,6 @@ public abstract class Creature extends WorldObject
 			final int maxRadius = _stat.getPhysicalAttackRadius();
 			final int physicalAttackAngle = _stat.getPhysicalAttackAngle();
 			final boolean isFist = (WeaponType.FIST == weaponType) || (WeaponType.DUALFIST == weaponType);
-			// ponytail: fist targets with a collision radius above 100 are not searched.
 			final int searchRadius = isFist ? (maxRadius + (int) getCollisionRadius() + 100) : maxRadius;
 			for (Creature obj : World.getVisibleObjectsInRange(this, Creature.class, searchRadius))
 			{

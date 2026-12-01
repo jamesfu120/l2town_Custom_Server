@@ -74,8 +74,23 @@
 			<value level="1">icon.dual_t_atkup</value>
 			<value level="2">icon.skill0485</value>
 		</icon>
-		<operateType>A1</operateType>
+		<operateType>
+			<value level="1">A2</value>
+			<value level="2">A1</value>
+		</operateType>
 		<targetType>ENEMY</targetType>
+		<abnormalLevel>
+			<value level="1">1</value>
+			<value level="2">0</value>
+		</abnormalLevel>
+		<abnormalTime>
+			<value level="1">15</value>
+			<value level="2">0</value>
+		</abnormalTime>
+		<abnormalType>
+			<value level="1">PD_DOWN</value>
+			<value level="2">NONE</value>
+		</abnormalType>
 		<affectScope>SINGLE</affectScope>
 		<castRange>
 			<value level="1">100</value>
@@ -92,10 +107,6 @@
 			<value level="1">0</value>
 			<value level="2">1000</value>
 		</reuseDelay>
-		<trait>
-			<value level="1">DEBILITATION</value>
-			<value level="2">NONE</value>
-		</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>100</power>
@@ -106,6 +117,10 @@
 				<pDefMod>0.01</pDefMod>
 				<ignoreShieldDefence>true</ignoreShieldDefence>
 				<overHit>true</overHit>
+			</effect>
+			<effect name="PhysicalDefence" fromLevel="1" toLevel="1">
+				<amount>-20</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
