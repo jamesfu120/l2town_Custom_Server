@@ -123,6 +123,8 @@ public class FakePlayerPopulationManager {
    private static final int MIN_GROUP_ANCHOR_DISTANCE = 2500;
    private static final long MONSTER_SNAPSHOT_REFRESH_MS = 15000L;
    private static volatile long MONSTER_SNAPSHOT_TIME;
+   private static volatile java.lang.reflect.Method CACHED_PARTY_SPELLED_ADD_SKILL;
+   private static volatile boolean PARTY_SPELLED_METHOD_SCANNED = false;
    private static volatile List<Monster> MONSTER_SNAPSHOT = List.of();
    private static volatile long RAID_RALLY_UNTIL = 0L;
    private static volatile Player RAID_RALLY_COMMANDER = null;
@@ -158,6 +160,9 @@ public class FakePlayerPopulationManager {
       }
       return pool[Rnd.get(pool.length)];
    }
+   
+   private static boolean isValidWorldCoordinates(int x, int y, int z) {
+   return x >= -120000 && x <= 190000 && y >= -150000 && y <= 240000 && z >= -5000 && z <= 8000;}
 
    private static final String[] GIVEN = new String[]{"天", "月", "星", "龍", "凰", "雪", "霜", "風", "雲", "雷", "夜", "晨", "玄", "紫", "青", "赤", "白", "金", "玉", "幽", "凌", "蘭", "羽", "墨", "寒", "烈", "影", "曦", "瑤", "玥"};
    private static final String[] SURNAME = new String[]{"無雙", "戰魂", "天命", "星河", "月影", "龍吟", "鳳舞", "蒼穹", "破軍", "流光", "霜華", "風痕", "夜行", "孤城", "凌霄", "玄武", "青冥", "紫電", "烈陽", "寒月"};
@@ -270,7 +275,7 @@ public class FakePlayerPopulationManager {
       }
       return false;
    }
-   
+        
          private static boolean isBlockedFakeSkill(Player player, Skill skill) {
       if (skill == null || skill.isTransformation() || isCrashRiskSkill(skill)) {
          return true;
@@ -295,12 +300,7 @@ public class FakePlayerPopulationManager {
       }
       return false;
    }
-
-	      public static void initialize() {
-      LOGGER.severe("【假人設定檢查】總人數=" + FakePlayersConfig.FAKE_PLAYER_TOTAL_COUNT + ", 商店=" + FakePlayersConfig.FAKE_PLAYER_SHOP_COUNT + ", 路徑=" + new java.io.File("./config/Custom/FakePlayers.ini").getAbsolutePath());
-      cleanupOrphanFakePlayerItems();
-      cleanupOrphanFakePlayerItems();
-      if (FakePlayersConfig.FAKE_PLAYERS_ENABLED && FakePlayersConfig.FAKE_PLAYER_TOTAL_COUNT > 0) {
+        public static void initialize() {
          int shop = Math.min(FakePlayersConfig.FAKE_PLAYER_SHOP_COUNT, FakePlayersConfig.FAKE_PLAYER_TOTAL_COUNT);
          int combat = Math.min(FakePlayersConfig.FAKE_PLAYER_COMBAT_COUNT, FakePlayersConfig.FAKE_PLAYER_TOTAL_COUNT - shop);
          if (shop + combat < FakePlayersConfig.FAKE_PLAYER_TOTAL_COUNT) {
@@ -353,7 +353,6 @@ public class FakePlayerPopulationManager {
          );
          LOGGER.fine("FakePlayerPopulationManager: spawned " + PLAYERS.size() + " in-memory fake players (shop=" + shop + ", combat=" + combat + ").");
       } 
-   }
 
    private static void broadcastFakePlayersToNearbyPlayers() {
       for (Player fake : PLAYERS) {
@@ -421,22 +420,7 @@ public class FakePlayerPopulationManager {
       if (FakePlayersConfig.FAKE_PLAYERS_ENABLED) {
          for(Player player : new ArrayList<Player>(PLAYERS)) {
             if (player != null && !player.isDead() && !DEATH_RESPAWN_PENDING.containsKey(player) && (!player.isOnline() || World.getPlayer(player.getObjectId()) != player)) {
-               MatchingRoomManager.getInstance().removeFromWaitingList(player);
-               PLAYERS.remove(player);
-			   AUTO_PARTY_ALLOWED.remove(player);
-               NEXT_AI_THINK_AT.remove(player);
-               NEXT_PARTY_SUPPORT_AT.remove(player);
-               NEXT_PARTY_MOVE_AT.remove(player);
-               PARTY_PATROL_POINTS.remove(player);
-               PARTY_PATROL_ANCHORS.remove(player);
-               PARTY_PATROL_STEPS.remove(player);
-               SUPPORT_ROLE_CACHE.remove(player);
-               NEXT_RESOURCE_SYNC_AT.remove(player);
-               NEXT_EQUIPMENT_CHECK_AT.remove(player);
-			   NEXT_LOOT_CHECK_AT.remove(player);
-               NEXT_PARTY_FORM_AT.remove(player);
-               CACHED_AOE_MONSTER_COUNT.remove(player);
-               NEXT_AOE_SCAN_AT.remove(player);
+               cleanupPlayerState(player);
             }
          }
 
@@ -483,21 +467,7 @@ public class FakePlayerPopulationManager {
          } catch (Exception e) {
             LOGGER.log(Level.WARNING, "Failed to remove excess fake player " + player.getName(), e);
          }
-
-         PLAYERS.remove(player);
-		 AUTO_PARTY_ALLOWED.remove(player);
-         NEXT_AI_THINK_AT.remove(player);
-         NEXT_PARTY_SUPPORT_AT.remove(player);
-         LAST_PARTY_SUPPORT_SKILL.remove(player);
-         LAST_OFFENSIVE_SKILL.remove(player);
-         SUPPORT_ROLE_CACHE.remove(player);
-         SUPPORT_ROLE_CACHE.remove(player);
-         NEXT_RESOURCE_SYNC_AT.remove(player);
-         NEXT_EQUIPMENT_CHECK_AT.remove(player);
-		 NEXT_LOOT_CHECK_AT.remove(player);
-         NEXT_PARTY_FORM_AT.remove(player);
-         CACHED_AOE_MONSTER_COUNT.remove(player);
-         NEXT_AOE_SCAN_AT.remove(player);
+                  cleanupPlayerState(player);
       }
 
    }
@@ -1608,12 +1578,10 @@ public class FakePlayerPopulationManager {
          return false;
       }
             // 1. 強制過濾所有超出地圖合法邊界（X/Y/Z）與水下的怪物（避開 Y < -150000 的極北無地形區域）
-      int x = monster.getX();
-      int y = monster.getY();
-      int z = monster.getZ();
-      if (x < -120000 || x > 190000 || y < -150000 || y > 240000 || z < -5000 || z > 8000) {
+            if (!isValidWorldCoordinates(monster.getX(), monster.getY(), monster.getZ())) {
          return false;
       }
+    
       if (monster.isInsideZone(org.l2jmobius.gameserver.entity.zone.ZoneId.WATER)) {
          return false;
       }
@@ -1911,10 +1879,7 @@ public class FakePlayerPopulationManager {
             if (player.isTeleporting()) player.setTeleporting(false, false);
             if (player.isOverloaded()) player.setOverloaded(false);
 			// 防呆：若假人超出地圖邊界（X/Y 越界，或掉進深淵/飛上高空），立即拉回安全地面並刷新視野
-            int px = player.getX();
-            int py = player.getY();
-            int pz = player.getZ();
-            if (px < -130000 || px > 220000 || py < -150000 || py > 260000 || pz < -6000 || pz > 10000) {
+            if (!isValidWorldCoordinates(player.getX(), player.getY(), player.getZ())) {
    player.setTarget(null);
    Location safeLoc = getSafeFallbackLocation(player);
    player.teleToLocation(safeLoc, true);
@@ -2189,7 +2154,7 @@ public class FakePlayerPopulationManager {
                int gx = globalTarget.getX();
                int gy = globalTarget.getY();
                int gz = globalTarget.getZ();
-               if (gx >= -130000 && gx <= 220000 && gy >= -260000 && gy <= 260000 && gz > -6000 && gz < 10000) {
+            if (isValidWorldCoordinates(gx, gy, gz)) {
                   reserveMonsterTarget(player, globalTarget);
                   player.teleToLocation(new Location(gx, gy, gz + 25), true);
                   player.revalidateZone(true);
@@ -2910,24 +2875,25 @@ if (targetMonster == null && player.isInParty() && player.getParty() != null) {
       return false;
    }
 
-        private static void broadcastFakePartyEffects(Player fake) {
+         private static void broadcastFakePartyEffects(Player fake) {
       if (fake == null || !fake.isFakePlayer() || !fake.isInParty() || fake.getParty() == null) {
          return;
       }
       try {
          org.l2jmobius.gameserver.network.serverpackets.PartySpelled ps = new org.l2jmobius.gameserver.network.serverpackets.PartySpelled(fake);
-         // 自動相容 Mobius 14.1 的 BuffInfo 寫入方法（若建構子未自動填入則透過反射補入）
-         java.lang.reflect.Method addSkillMethod = null;
-         for (java.lang.reflect.Method m : ps.getClass().getMethods()) {
-            if (m.getName().equals("addSkill") && m.getParameterCount() == 1) {
-               addSkillMethod = m;
-               break;
+         if (!PARTY_SPELLED_METHOD_SCANNED) {
+            for (java.lang.reflect.Method m : ps.getClass().getMethods()) {
+               if (m.getName().equals("addSkill") && m.getParameterCount() == 1) {
+                  CACHED_PARTY_SPELLED_ADD_SKILL = m;
+                  break;
+               }
             }
+            PARTY_SPELLED_METHOD_SCANNED = true;
          }
-         if (addSkillMethod != null) {
+         if (CACHED_PARTY_SPELLED_ADD_SKILL != null) {
             for (var info : fake.getEffectList().getEffects()) {
                if (info != null && info.isInUse() && !info.getSkill().isToggle()) {
-                  addSkillMethod.invoke(ps, info);
+                  CACHED_PARTY_SPELLED_ADD_SKILL.invoke(ps, info);
                }
             }
          }
@@ -2935,7 +2901,8 @@ if (targetMonster == null && player.isInParty() && player.getParty() != null) {
       } catch (Exception ignored) {
       }
    }
-      private static void exportFakePlayersStatusJson() {
+
+         private static void exportFakePlayersStatusJson() {
       try {
          StringBuilder sb = new StringBuilder();
          sb.append("{\"updatedAt\":").append(System.currentTimeMillis()).append(",\"players\":[");
@@ -2953,7 +2920,10 @@ if (targetMonster == null && player.isInParty() && player.getParty() != null) {
                : (p.isCastingNow() ? "施放技能中"
                : (p.isAttackingNow() ? "戰鬥輸出中"
                : (p.isMoving() ? "尋路移動中" : "巡邏警戒中"))));
-            String targetName = (p.getTarget() != null) ? p.getTarget().getName().replace("\"", "'") : "無";
+            WorldObject targetObj = p.getTarget();
+            String targetName = (targetObj != null && targetObj.getName() != null)
+               ? targetObj.getName().replace("\"", "'").replace("\\", "")
+               : "無";
             sb.append("{")
               .append("\"name\":\"").append(p.getName()).append("\",")
               .append("\"level\":").append(p.getLevel()).append(",")
@@ -2978,6 +2948,49 @@ if (targetMonster == null && player.isInParty() && player.getParty() != null) {
          );
       } catch (Exception ignored) {
       }
+   }
+
+   public static void shutdown() {
+      try {
+         java.nio.file.Files.writeString(
+            java.nio.file.Paths.get("D:/xampp/htdocs/fake_status.json"),
+            "{\"updatedAt\":" + System.currentTimeMillis() + ",\"players\":[]}",
+            java.nio.charset.StandardCharsets.UTF_8
+         );
+      } catch (Exception ignored) {
+      }
+   }
+      private static void cleanupPlayerState(Player player) {
+      if (player == null) {
+         return;
+      }
+      MatchingRoomManager.getInstance().removeFromWaitingList(player);
+      PLAYERS.remove(player);
+      AUTO_PARTY_ALLOWED.remove(player);
+      LAST_LEVELS.remove(player);
+      LAST_CHAT.remove(player);
+      NEXT_LOOT_CHECK_AT.remove(player);
+      NEXT_PARTY_FORM_AT.remove(player);
+      CACHED_AOE_MONSTER_COUNT.remove(player);
+      NEXT_AOE_SCAN_AT.remove(player);
+      NEXT_AI_THINK_AT.remove(player);
+      NEXT_PARTY_SUPPORT_AT.remove(player);
+      NEXT_PARTY_MOVE_AT.remove(player);
+      PARTY_PATROL_POINTS.remove(player);
+      PARTY_PATROL_ANCHORS.remove(player);
+      PARTY_PATROL_STEPS.remove(player);
+      LAST_PARTY_SUPPORT_SKILL.remove(player);
+      LAST_OFFENSIVE_SKILL.remove(player);
+      LEADER_LAST_COMBAT_AT.remove(player);
+      PARTY_HEALING_MODE.remove(player);
+      SUPPORT_ROLE_CACHE.remove(player);
+      NEXT_RESOURCE_SYNC_AT.remove(player);
+      NEXT_EQUIPMENT_CHECK_AT.remove(player);
+      DEATH_RESPAWN_PENDING.remove(player);
+
+      // 清理該假人專屬的技能冷卻鍵值
+      String prefix = player.getObjectId() + ":";
+      SUPPORT_SKILL_RETRY_AT.keySet().removeIf(key -> key.startsWith(prefix));
    }
    public static List<Player> getPlayers() {
       return PLAYERS;

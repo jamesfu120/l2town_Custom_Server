@@ -20,9 +20,6 @@
  */
 package ai.bosses.Beleth.Wormhole;
 
-import java.util.List;
-
-import org.l2jmobius.gameserver.config.GrandBossConfig;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -43,9 +40,6 @@ public class Wormhole extends Script
 	
 	// Location
 	private static final Location BELETH_LOCATION = new Location(16327, 209228, -9357);
-	
-	// TODO: New location
-	// private static final Location BELETH_LOCATION = new Location(-17551, 245949, -832);
 	
 	public Wormhole()
 	{
@@ -69,40 +63,26 @@ public class Wormhole extends Script
 				return "33901-5.html";
 			}
 			
-			if (!player.isInParty())
+			// 已刪除聯軍與最低人數限制：支援單人直接入場，或由隊長帶領一般隊伍入場
+			if (player.isInParty())
 			{
-				final NpcHtmlMessage packet = new NpcHtmlMessage(npc.getObjectId());
-				packet.setHtml(getHtm(player, "33901-2.html"));
-				packet.replace("%min%", Integer.toString(GrandBossConfig.BELETH_MIN_PLAYERS));
-				player.sendPacket(packet);
-				return null;
-			}
-			
-			final Party party = player.getParty();
-			final boolean isInCC = party.isInCommandChannel();
-			final boolean isPartyLeader = (isInCC) ? party.getCommandChannel().isLeader(player) : party.isLeader(player);
-			if (!isPartyLeader)
-			{
-				return "33901-3.html";
-			}
-			
-			final List<Player> members = (isInCC) ? party.getCommandChannel().getMembers() : party.getMembers();
-			if ((members.size() < GrandBossConfig.BELETH_MIN_PLAYERS) || (members.size() > GrandBossConfig.BELETH_MAX_PLAYERS))
-			{
-				final NpcHtmlMessage packet = new NpcHtmlMessage(npc.getObjectId());
-				packet.setHtml(getHtm(player, "33901-2.html"));
-				packet.replace("%min%", Integer.toString(GrandBossConfig.BELETH_MIN_PLAYERS));
-				player.sendPacket(packet);
-			}
-			else
-			{
-				for (Player member : members)
+				final Party party = player.getParty();
+				if (!party.isLeader(player))
+				{
+					return "33901-3.html";
+				}
+				
+				for (Player member : party.getMembers())
 				{
 					if (member.isInsideRadius3D(npc, 1000))
 					{
 						member.teleToLocation(BELETH_LOCATION, true);
 					}
 				}
+			}
+			else
+			{
+				player.teleToLocation(BELETH_LOCATION, true);
 			}
 		}
 		
@@ -114,8 +94,8 @@ public class Wormhole extends Script
 	{
 		final NpcHtmlMessage packet = new NpcHtmlMessage(npc.getObjectId());
 		packet.setHtml(getHtm(player, "33901-1.html"));
-		packet.replace("%min%", Integer.toString(GrandBossConfig.BELETH_MIN_PLAYERS));
-		packet.replace("%max%", Integer.toString(GrandBossConfig.BELETH_MAX_PLAYERS));
+		packet.replace("%min%", "1");
+		packet.replace("%max%", "7");
 		player.sendPacket(packet);
 		return null;
 	}

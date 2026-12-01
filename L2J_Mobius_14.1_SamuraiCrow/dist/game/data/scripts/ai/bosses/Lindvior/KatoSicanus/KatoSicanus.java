@@ -53,7 +53,7 @@ public class KatoSicanus extends Script
 		addTalkId(KATO_SICANUS);
 	}
 	
-	@Override
+		@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("teleport"))
@@ -77,64 +77,48 @@ public class KatoSicanus extends Script
 					return "33881-2.html";
 				}
 				
-				if (!player.isInParty())
+				// 已刪除聯軍與最低人數限制：支援單人或一般隊伍直接入場
+				if (player.isInParty())
 				{
-					return "33881-3.html";
-				}
-				
-				final Party party = player.getParty();
-				final boolean isInCC = party.isInCommandChannel();
-				final List<Player> members = (isInCC) ? party.getCommandChannel().getMembers() : party.getMembers();
-				final boolean isPartyLeader = (isInCC) ? party.getCommandChannel().isLeader(player) : party.isLeader(player);
-				for (Player member : members)
-				{
-					if (!member.isInsideRadius3D(npc, PlayerConfig.ALT_PARTY_RANGE))
+					final Party party = player.getParty();
+					if (!party.isLeader(player))
 					{
-						return "33881-4.html";
+						return "33881-3.html";
+					}
+					
+					final List<Player> members = party.getMembers();
+					for (Player member : members)
+					{
+						if (!member.isInsideRadius3D(npc, PlayerConfig.ALT_PARTY_RANGE))
+						{
+							return "33881-4.html";
+						}
+					}
+					
+					for (Player member : members)
+					{
+						if (member.isInsideRadius3D(npc, PlayerConfig.ALT_PARTY_RANGE))
+						{
+							member.teleToLocation(LINDVIOR_LOCATION, true);
+						}
 					}
 				}
-				
-				if (!isPartyLeader)
+				else
 				{
-					return "33881-3.html";
+					player.teleToLocation(LINDVIOR_LOCATION, true);
 				}
 				
-				if ((members.size() < GrandBossConfig.LINDVIOR_MIN_PLAYERS) || (members.size() > GrandBossConfig.LINDVIOR_MAX_PLAYERS))
+				if (status == 0)
 				{
-					final NpcHtmlMessage packet = new NpcHtmlMessage(npc.getObjectId());
-					packet.setHtml(getHtm(player, "33881-4.html"));
-					packet.replace("%min%", Integer.toString(GrandBossConfig.LINDVIOR_MIN_PLAYERS));
-					packet.replace("%max%", Integer.toString(GrandBossConfig.LINDVIOR_MAX_PLAYERS));
-					player.sendPacket(packet);
-					return null;
-				}
-				
-				for (Player member : members)
-				{
-					if (member.getLevel() < GrandBossConfig.LINDVIOR_MIN_PLAYER_LEVEL)
-					{
-						final NpcHtmlMessage packet = new NpcHtmlMessage(npc.getObjectId());
-						packet.setHtml(getHtm(player, "33881-5.html"));
-						packet.replace("%minLevel%", Integer.toString(GrandBossConfig.LINDVIOR_MIN_PLAYER_LEVEL));
-						player.sendPacket(packet);
-						return null;
-					}
-				}
-				
-				for (Player member : members)
-				{
-					if (member.isInsideRadius3D(npc, PlayerConfig.ALT_PARTY_RANGE))
-					{
-						member.teleToLocation(LINDVIOR_LOCATION, true);
-						addSpawn(INVISIBLE, 46707, -28586, -1400, 0, false, 0, false);
-						GrandBossManager.getInstance().setStatus(LINDVIOR_RAID, 1);
-					}
+					addSpawn(INVISIBLE, 46707, -28586, -1400, 0, false, 0, false);
+					GrandBossManager.getInstance().setStatus(LINDVIOR_RAID, 1);
 				}
 			}
 		}
 		
 		return null;
 	}
+
 	
 	@Override
 	public String onFirstTalk(Npc npc, Player player)

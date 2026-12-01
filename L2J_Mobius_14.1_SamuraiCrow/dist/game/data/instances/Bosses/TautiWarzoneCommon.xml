@@ -9,16 +9,6 @@
 		<exit type="ORIGIN" />
 	</locations>
 	<conditions>
-		<condition type="Party" showMessageAndHtml="true">
-			<param name="html" value="condNoGroup.html" />
-		</condition>
-		<condition type="GroupMin">
-			<param name="limit" value="2" />
-		</condition>
-		<condition type="GroupMax">
-			<param name="html" value="condBigGroup.html" />
-			<param name="limit" value="35" />
-		</condition>
 		<condition type="Level" showMessageAndHtml="true">
 			<param name="html" value="condNoLevelExtreme.html" />
 			<param name="min" value="95" />

@@ -14,13 +14,6 @@
 		<exit type="ORIGIN" />
 	</locations>
 	<conditions>
-		<condition type="Party" />
-		<condition type="GroupMin">
-			<param name="limit" value="2" />
-		</condition>
-		<condition type="GroupMax">
-			<param name="limit" value="21" />
-		</condition>
 		<condition type="Level">
 			<param name="min" value="103" />
 		</condition>

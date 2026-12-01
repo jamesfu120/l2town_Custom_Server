@@ -137,18 +137,18 @@ public class BalokWarzone extends InstanceScript
 		final Instance world = npc.getInstanceWorld();
 		if (isInInstance(world))
 		{
-			switch (event)
+						switch (event)
 			{
 				case "stage_1_start":
 				{
-					playMovie(world.getPlayers(), Movie.SI_BARLOG_STORY);
-					getTimers().addTimer("stage_1_balok_intro", 72500, npc, null);
+					// playMovie(world.getPlayers(), Movie.SI_BARLOG_STORY);
+					getTimers().addTimer("stage_1_balok_intro", 1000, npc, null);
 					break;
 				}
 				case "stage_1_balok_intro":
 				{
-					playMovie(world.getPlayers(), Movie.SI_BARLOG_OPENING);
-					getTimers().addTimer("stage_1_spawn_balok", 21300, npc, null);
+					// playMovie(world.getPlayers(), Movie.SI_BARLOG_OPENING);
+					getTimers().addTimer("stage_1_spawn_balok", 2000, npc, null);
 					break;
 				}
 				case "stage_1_spawn_balok":
@@ -310,7 +310,7 @@ public class BalokWarzone extends InstanceScript
 		if (isInInstance(world) && creature.isPlayer() && npc.isScriptValue(0))
 		{
 			npc.setScriptValue(1);
-			getTimers().addTimer("stage_1_start", 60000, npc, null);
+			getTimers().addTimer("stage_1_start", 2000, npc, null);
 		}
 	}
 	

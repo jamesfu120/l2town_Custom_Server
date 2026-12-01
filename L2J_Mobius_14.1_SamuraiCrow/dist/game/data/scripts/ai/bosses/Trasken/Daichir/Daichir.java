@@ -55,7 +55,7 @@ public class Daichir extends Script
 		addTalkId(DAICHIR);
 	}
 	
-	@Override
+		@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("enterEarthWyrnCave"))
@@ -78,50 +78,30 @@ public class Daichir extends Script
 					return "30537-2.html";
 				}
 				
-				if (!player.isInParty())
+				// 已刪除聯軍與最低人數限制：支援單人或一般隊伍直接入場
+				if (player.isInParty())
 				{
-					return "30537-3.html";
-				}
-				
-				final Party party = player.getParty();
-				final boolean isInCC = party.isInCommandChannel();
-				final boolean isPartyLeader = (isInCC) ? party.getCommandChannel().isLeader(player) : party.isLeader(player);
-				if (!isPartyLeader)
-				{
-					return "30537-3.html";
-				}
-				
-				final List<Player> members = (isInCC) ? party.getCommandChannel().getMembers() : party.getMembers();
-				if ((members.size() < GrandBossConfig.TRASKEN_MIN_PLAYERS) || (members.size() > GrandBossConfig.TRASKEN_MAX_PLAYERS))
-				{
-					final NpcHtmlMessage packet = new NpcHtmlMessage(npc.getObjectId());
-					packet.setHtml(getHtm(player, "30537-4.html"));
-					packet.replace("%min%", Integer.toString(GrandBossConfig.TRASKEN_MIN_PLAYERS));
-					packet.replace("%max%", Integer.toString(GrandBossConfig.TRASKEN_MAX_PLAYERS));
-					player.sendPacket(packet);
-					return null;
-				}
-				
-				for (Player member : members)
-				{
-					if (member.getLevel() < GrandBossConfig.TRASKEN_MIN_PLAYER_LEVEL)
+					final Party party = player.getParty();
+					if (!party.isLeader(player))
 					{
-						final NpcHtmlMessage packet = new NpcHtmlMessage(npc.getObjectId());
-						packet.setHtml(getHtm(player, "30537-5.html"));
-						packet.replace("%minLevel%", Integer.toString(GrandBossConfig.TRASKEN_MIN_PLAYER_LEVEL));
-						player.sendPacket(packet);
-						return null;
+						return "30537-3.html";
+					}
+					
+					final List<Player> members = party.getMembers();
+					for (Player member : members)
+					{
+						if (member.isInsideRadius3D(npc, PlayerConfig.ALT_PARTY_RANGE))
+						{
+							member.teleToLocation(ENTER_LOCATION, true);
+						}
 					}
 				}
-				
-				for (Player member : members)
+				else
 				{
-					if (member.isInsideRadius3D(npc, PlayerConfig.ALT_PARTY_RANGE))
-					{
-						member.teleToLocation(ENTER_LOCATION, true);
-						GrandBossManager.getInstance().setStatus(TRASKEN, FIGHTING);
-					}
+					player.teleToLocation(ENTER_LOCATION, true);
 				}
+				
+				GrandBossManager.getInstance().setStatus(TRASKEN, FIGHTING);
 			}
 		}
 		

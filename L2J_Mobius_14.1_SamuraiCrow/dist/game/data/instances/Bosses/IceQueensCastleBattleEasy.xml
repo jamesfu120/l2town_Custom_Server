@@ -15,15 +15,6 @@
 		<exit type="ORIGIN" />
 	</locations>
 	<conditions>
-		<condition type="Party" />
-		<condition type="CommandChannel" />
-		<condition type="CommandChannelLeader" />
-		<condition type="GroupMin">
-			<param name="limit" value="7" />
-		</condition>
-		<condition type="GroupMax">
-			<param name="limit" value="21" />
-		</condition>
 		<condition type="Level">
 			<param name="min" value="90" />
 		</condition>

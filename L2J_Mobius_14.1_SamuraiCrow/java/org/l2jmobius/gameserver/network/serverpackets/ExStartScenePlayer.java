@@ -36,7 +36,7 @@ public class ExStartScenePlayer extends ServerPacket
 	@Override
 	public void writeImpl(GameClient client, WriteBuffer buffer)
 	{
-		ServerPackets.EX_START_SCENE_PLAYER.writeId(this, buffer);
-		buffer.writeInt(_movie.getClientId());
+		//ServerPackets.EX_START_SCENE_PLAYER.writeId(this, buffer);
+		//buffer.writeInt(_movie.getClientId());
 	}
 }

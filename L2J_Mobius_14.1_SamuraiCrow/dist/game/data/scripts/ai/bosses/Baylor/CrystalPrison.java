@@ -57,11 +57,12 @@ public class CrystalPrison extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 320;
 	
-	public CrystalPrison()
+		public CrystalPrison()
 	{
 		super(TEMPLATE_ID);
-		addStartNpc(BENUSTA);
+		addStartNpc(BENUSTA, INNER_BENUSTA);
 		addFirstTalkId(INNER_BENUSTA);
+		addTalkId(BENUSTA, INNER_BENUSTA);
 		addAttackId(BAYLOR_105, BAYLOR_110, BAYLOR_115, BAYLOR_120);
 		addKillId(BAYLOR_105, BAYLOR_110, BAYLOR_115, BAYLOR_120);
 	}
@@ -76,7 +77,7 @@ public class CrystalPrison extends InstanceScript
 			{
 				return event;
 			}
-			case "enterInstance":
+						case "enterInstance":
 			{
 				if (player.isInParty())
 				{
@@ -84,12 +85,6 @@ public class CrystalPrison extends InstanceScript
 					if (!party.isLeader(player))
 					{
 						player.sendPacket(SystemMessageId.ONLY_A_PARTY_LEADER_CAN_MAKE_THE_REQUEST_TO_ENTER);
-						return null;
-					}
-					
-					if (player.isInCommandChannel())
-					{
-						player.sendPacket(SystemMessageId.YOU_CANNOT_ENTER_AS_YOU_DON_T_MEET_THE_REQUIREMENTS);
 						return null;
 					}
 					
@@ -108,13 +103,9 @@ public class CrystalPrison extends InstanceScript
 						enterInstance(member, npc, TEMPLATE_ID);
 					}
 				}
-				else if (player.isGM())
-				{
-					enterInstance(player, npc, TEMPLATE_ID);
-				}
 				else
 				{
-					player.sendPacket(SystemMessageId.YOU_ARE_NOT_IN_A_PARTY_SO_YOU_CANNOT_ENTER);
+					enterInstance(player, npc, TEMPLATE_ID);
 				}
 				
 				if (player.getInstanceWorld() != null)
@@ -123,6 +114,7 @@ public class CrystalPrison extends InstanceScript
 				}
 				break;
 			}
+
 			case "benusta_texts":
 			{
 				final Instance world = player.getInstanceWorld();
@@ -307,119 +299,50 @@ public class CrystalPrison extends InstanceScript
 		return null;
 	}
 	
-	@Override
+		@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		final Instance world = player.getInstanceWorld();
 		if (isInInstance(world))
 		{
-			if (player.isInParty())
+			if (player.isInParty() && !player.getParty().isLeader(player))
 			{
-				final Party party = player.getParty();
-				if (!party.isLeader(player))
-				{
-					return "34652-1.html";
-				}
-				
-				return "34652.html";
+				return "34652-1.html";
 			}
-			else if (player.isGM())
-			{
-				return "34652.html";
-			}
+			return "34652.html";
 		}
-		
 		return null;
 	}
 	
-	@Override
+		@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		final Instance world = npc.getInstanceWorld();
 		if (isInInstance(world))
 		{
 			final Party party = world.getFirstPlayer().getParty();
-			final Player randomPlayer = party != null ? party.getRandomPlayer() : null;
+			final Player randomPlayer = party != null ? party.getRandomPlayer() : world.getFirstPlayer();
 			final int killedBaylor = world.getParameters().getInt("KILLED_BAYLOR", 0);
-			if ((npc.getId() == BAYLOR_105) && (killedBaylor == 1))
+			if (killedBaylor == 1)
 			{
-				for (Player member : world.getPlayers())
+				ItemHolder reward = null;
+				if (npc.getId() == BAYLOR_105) reward = BENUSTAS_REWARD_BOX_105;
+				else if (npc.getId() == BAYLOR_110) reward = BENUSTAS_REWARD_BOX_110;
+				else if (npc.getId() == BAYLOR_115) reward = BENUSTAS_REWARD_BOX_115;
+				else if (npc.getId() == BAYLOR_120) reward = BENUSTAS_REWARD_BOX_120;
+
+				if (reward != null)
 				{
-					if ((member.getParty() != null) || (member.isGM()))
+					for (Player member : world.getPlayers())
 					{
-						giveItems(member, BENUSTAS_REWARD_BOX_105);
+						giveItems(member, reward);
 					}
-				}
-				
-				if ((randomPlayer != null) && (getRandom(100) < 80) && (world.getPlayersCount() == world.getParameters().getInt("INITIAL_PARTY_MEMBERS", 0)))
-				{
-					if (randomPlayer.getParty() != null)
+					if ((randomPlayer != null) && (getRandom(100) < 80) && (world.getPlayersCount() == world.getParameters().getInt("INITIAL_PARTY_MEMBERS", 0)))
 					{
 						giveItems(randomPlayer, BENUSTAS_SHINING_REWARD_BOX);
 					}
+					world.finishInstance();
 				}
-				
-				world.finishInstance();
-			}
-			else if ((npc.getId() == BAYLOR_110) && (killedBaylor == 1))
-			{
-				for (Player member : world.getPlayers())
-				{
-					if ((member.getParty() != null) || (member.isGM()))
-					{
-						giveItems(member, BENUSTAS_REWARD_BOX_110);
-					}
-				}
-				
-				if ((randomPlayer != null) && (getRandom(100) < 80) && (world.getPlayersCount() == world.getParameters().getInt("INITIAL_PARTY_MEMBERS", 0)))
-				{
-					if (randomPlayer.getParty() != null)
-					{
-						giveItems(randomPlayer, BENUSTAS_SHINING_REWARD_BOX);
-					}
-				}
-				
-				world.finishInstance();
-			}
-			else if ((npc.getId() == BAYLOR_115) && (killedBaylor == 1))
-			{
-				for (Player member : world.getPlayers())
-				{
-					if ((member.getParty() != null) || (member.isGM()))
-					{
-						giveItems(member, BENUSTAS_REWARD_BOX_115);
-					}
-				}
-				
-				if ((randomPlayer != null) && (getRandom(100) < 80) && (world.getPlayersCount() == world.getParameters().getInt("INITIAL_PARTY_MEMBERS", 0)))
-				{
-					if (randomPlayer.getParty() != null)
-					{
-						giveItems(randomPlayer, BENUSTAS_SHINING_REWARD_BOX);
-					}
-				}
-				
-				world.finishInstance();
-			}
-			else if ((npc.getId() == BAYLOR_120) && (killedBaylor == 1))
-			{
-				for (Player member : world.getPlayers())
-				{
-					if ((member.getParty() != null) || (member.isGM()))
-					{
-						giveItems(member, BENUSTAS_REWARD_BOX_120);
-					}
-				}
-				
-				if ((randomPlayer != null) && (getRandom(100) < 80) && (world.getPlayersCount() == world.getParameters().getInt("INITIAL_PARTY_MEMBERS", 0)))
-				{
-					if (randomPlayer.getParty() != null)
-					{
-						giveItems(randomPlayer, BENUSTAS_SHINING_REWARD_BOX);
-					}
-				}
-				
-				world.finishInstance();
 			}
 			else
 			{

@@ -320,7 +320,7 @@ public class Kelbim extends Script
 		return super.onFirstTalk(npc, player);
 	}
 	
-	@Override
+		@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		if (npc.getId() == ENTER_DEVICE)
@@ -331,53 +331,39 @@ public class Kelbim extends Script
 				return "34052-1.html";
 			}
 			
-			if (!player.isInParty())
+			// 已刪除聯軍與最低人數限制：支援單人或一般隊伍直接入場
+			if (player.isInParty())
 			{
-				final NpcHtmlMessage packet = new NpcHtmlMessage(npc.getObjectId());
-				packet.setHtml(getHtm(player, "34052-2.html"));
-				packet.replace("%min%", Integer.toString(GrandBossConfig.KELBIM_MIN_PLAYERS));
-				player.sendPacket(packet);
-				return null;
-			}
-			
-			final Party party = player.getParty();
-			final boolean isInCC = party.isInCommandChannel();
-			final List<Player> members = (isInCC) ? party.getCommandChannel().getMembers() : party.getMembers();
-			final boolean isPartyLeader = (isInCC) ? party.getCommandChannel().isLeader(player) : party.isLeader(player);
-			for (Player member : members)
-			{
-				if (!member.isInsideRadius3D(npc, 1000))
+				final Party party = player.getParty();
+				if (!party.isLeader(player))
 				{
-					return "34052-2.html";
+					return "34052-3.html";
 				}
-			}
-			
-			if (!isPartyLeader)
-			{
-				return "34052-3.html";
-			}
-			else if ((members.size() < GrandBossConfig.KELBIM_MIN_PLAYERS) || (members.size() > GrandBossConfig.KELBIM_MAX_PLAYERS))
-			{
-				final NpcHtmlMessage packet = new NpcHtmlMessage(npc.getObjectId());
-				packet.setHtml(getHtm(player, "34052-2.html"));
-				packet.replace("%min%", Integer.toString(GrandBossConfig.KELBIM_MIN_PLAYERS));
-				player.sendPacket(packet);
+				
+				final List<Player> members = party.getMembers();
+				for (Player member : members)
+				{
+					if (!member.isInsideRadius3D(npc, 1000))
+					{
+						return "34052-2.html";
+					}
+				}
+				
+				GrandBossManager.getInstance().setStatus(KELBIM, WAITING);
+				startQuestTimer("stage_1_start", GrandBossConfig.KELBIM_WAIT_TIME * 60 * 1000, null, null);
+				for (Player member : members)
+				{
+					if (member.isInsideRadius3D(npc, 1000))
+					{
+						member.teleToLocation(KELBIM_LOCATION, true);
+					}
+				}
 			}
 			else
 			{
-				for (Player member : members)
-				{
-					if ((status == ALIVE) && member.isInsideRadius3D(npc, 1000))
-					{
-						GrandBossManager.getInstance().setStatus(KELBIM, WAITING);
-						startQuestTimer("stage_1_start", GrandBossConfig.KELBIM_WAIT_TIME * 60 * 1000, null, null);
-						member.teleToLocation(KELBIM_LOCATION, true);
-					}
-					else
-					{
-						return "34052-3.html";
-					}
-				}
+				GrandBossManager.getInstance().setStatus(KELBIM, WAITING);
+				startQuestTimer("stage_1_start", GrandBossConfig.KELBIM_WAIT_TIME * 60 * 1000, null, null);
+				player.teleToLocation(KELBIM_LOCATION, true);
 			}
 		}
 		

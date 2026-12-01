@@ -11,22 +11,9 @@
 		</exit>
 	</locations>
 	<conditions>
-		<condition type="Party" showMessageAndHtml="true">
-			<param name="html" value="condNoEnter.html" />
-		</condition>
-		<condition type="PartyLeader" showMessageAndHtml="true">
-			<param name="html" value="condNoEnter.html" />
-		</condition>
-		<condition type="GroupMin">
-			<param name="html" value="condNoEnter.html" />
-			<param name="limit" value="2" />
-		</condition>
-		<condition type="GroupMax">
-			<param name="limit" value="7" />
-		</condition>
 		<condition type="Level" showMessageAndHtml="true">
 			<param name="html" value="condNoEnter.html" />
-			<param name="min" value="105" />
+			<param name="min" value="99" />
 		</condition>
 		<condition type="Distance" />
 		<condition type="Reenter" />

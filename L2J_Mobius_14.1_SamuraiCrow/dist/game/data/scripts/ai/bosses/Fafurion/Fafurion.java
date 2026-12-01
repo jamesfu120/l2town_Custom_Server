@@ -217,7 +217,7 @@ public class Fafurion extends Script
 				}
 				break;
 			}
-			case "enter_area":
+						case "enter_area":
 			{
 				final int status = GrandBossManager.getInstance().getStatus(FAFURION_GRANDBOSS_ID);
 				if (player.isGM())
@@ -236,52 +236,40 @@ public class Fafurion extends Script
 						return "34488-03.html";
 					}
 					
-					if (!player.isInParty())
-					{
-						return "34488-01.html";
-					}
-					
-					final Party party = player.getParty();
-					final boolean isInCC = party.isInCommandChannel();
-					final boolean isPartyLeader = (isInCC) ? party.getCommandChannel().isLeader(player) : party.isLeader(player);
-					if (!isPartyLeader)
-					{
-						return "34488-02.html";
-					}
-					
-					final List<Player> members = (isInCC) ? party.getCommandChannel().getMembers() : party.getMembers();
-					if ((members.size() < GrandBossConfig.FAFURION_MIN_PLAYERS) || (members.size() > GrandBossConfig.FAFURION_MAX_PLAYERS))
-					{
-						return "34488-01.html";
-					}
-					
-					if (members.size() > (MAX_PEOPLE - FAFURION_ZONE.getPlayersInside().size()))
-					{
-						return "34488-03.html";
-					}
-					
-					for (Player member : members)
-					{
-						if (member.getLevel() < GrandBossConfig.FAFURION_MIN_PLAYER_LEVEL)
-						{
-							return "34488-01.html";
-						}
-					}
-					
+					// 保留進場道具檢查（湧泉石 ID: 80322）
 					if (!hasQuestItems(player, FONDUS_STONE))
 					{
-						// TODO: Retail message.
 						player.sendMessage("You need to own a fondus stone.");
 						return null;
 					}
 					
-					takeItems(player, FONDUS_STONE, 1);
-					for (Player member : members)
+					if (player.isInParty())
 					{
-						if ((member.calculateDistance2D(npc) < 1000) && (npc.getId() == HEART_OF_TSUNAMI))
+						final Party party = player.getParty();
+						if (!party.isLeader(player))
 						{
-							member.teleToLocation(RAID_ENTER_LOC, true);
+							return "34488-02.html";
 						}
+						
+						final List<Player> members = party.getMembers();
+						if (members.size() > (MAX_PEOPLE - FAFURION_ZONE.getPlayersInside().size()))
+						{
+							return "34488-03.html";
+						}
+						
+						takeItems(player, FONDUS_STONE, 1);
+						for (Player member : members)
+						{
+							if ((member.calculateDistance2D(npc) < 1000) && (npc.getId() == HEART_OF_TSUNAMI))
+							{
+								member.teleToLocation(RAID_ENTER_LOC, true);
+							}
+						}
+					}
+					else
+					{
+						takeItems(player, FONDUS_STONE, 1);
+						player.teleToLocation(RAID_ENTER_LOC, true);
 					}
 				}
 				
@@ -293,6 +281,7 @@ public class Fafurion extends Script
 				}
 				break;
 			}
+
 			case "RESPAWN_FAFURION":
 			{
 				if (GrandBossManager.getInstance().getStatus(FAFURION_GRANDBOSS_ID) == DEAD)
