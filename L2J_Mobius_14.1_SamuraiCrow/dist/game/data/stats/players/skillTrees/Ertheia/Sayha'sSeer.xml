@@ -350,5 +350,9 @@
 		<skill skillName="Accuracy Bonus" skillId="62204" skillLevel="5" getLevel="126" autoGet="true" />
 		<skill skillName="Accuracy Bonus" skillId="62204" skillLevel="6" getLevel="128" autoGet="true" />
 		<skill skillName="Accuracy Bonus" skillId="62204" skillLevel="7" getLevel="130" autoGet="true" />
+		<!-- Wolf Waker -->
+		<skill skillName="Chain Lightning" skillId="31423" skillLevel="1" getLevel="120" levelUpSp="436393">
+			<item id="81453,82356" count="2" /> <!-- Enhanced Rune Stone -->
+		</skill>
 	</skillTree>
 </list>

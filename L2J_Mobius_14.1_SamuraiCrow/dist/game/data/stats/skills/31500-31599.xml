@@ -1378,7 +1378,7 @@
 			</condition>
 		</conditions>
 		<effects>
-			<effect name="PhysicalAttack">
+			<effect name="PhysicalDamage">
 				<pAtkMod>
 					<value level="1">1.2</value>
 					<value level="2">1.3</value>
@@ -1637,6 +1637,8 @@
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>0</isMagic>
+		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeId>1785</itemConsumeId> <!-- Soulstone -->
 		<mpConsume>
 			<value level="1">110</value>
 			<value level="2">121</value>
@@ -1644,6 +1646,13 @@
 			<value level="4">135</value>
 		</mpConsume>
 		<reuseDelay>60000</reuseDelay>
+		<conditions>
+			<condition name="EquipWeapon">
+				<weaponType>
+					<item>SWORD</item>
+				</weaponType>
+			</condition>
+		</conditions>
 		<effects>
 			<effect name="Detection" />
 			<effect name="DispelBySlot">
@@ -1767,10 +1776,7 @@
 		</effectPoint>
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
-		<isDebuff>true</isDebuff>
-		<itemConsumeCount>2</itemConsumeCount>
 		<itemConsumeCount>3</itemConsumeCount>
-		<itemConsumeId>1785</itemConsumeId>
 		<itemConsumeId>1785</itemConsumeId> <!-- Soulstone -->
 		<mpConsume>
 			<value level="1">110</value>
@@ -2789,11 +2795,11 @@
 			<effect name="AutoAttackDamageBonus">
 				<amount>
 					<value level="1">80</value>
-					<value level="2">82</value>
-					<value level="3">84</value>
-					<value level="4">86</value>
-					<value level="5">88</value>
-					<value level="6">90</value>
+					<value level="2">84</value>
+					<value level="3">88</value>
+					<value level="4">92</value>
+					<value level="5">96</value>
+					<value level="6">100</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
@@ -3082,6 +3088,110 @@
 				<rate>100</rate>
 				<max>20</max>
 			</effect>
+			<effect name="DefenceTrait">
+				<AGGRESSION>
+					<value level="1">100</value>
+					<value level="2">150</value>
+					<value level="3">200</value>
+					<value level="4">300</value>
+				</AGGRESSION>
+				<AIRBIND>
+					<value level="1">100</value>
+					<value level="2">150</value>
+					<value level="3">200</value>
+					<value level="4">300</value>
+				</AIRBIND>
+				<BLEED>
+					<value level="1">100</value>
+					<value level="2">150</value>
+					<value level="3">200</value>
+					<value level="4">300</value>
+				</BLEED>
+				<CHANGEBODY>
+					<value level="1">100</value>
+					<value level="2">150</value>
+					<value level="3">200</value>
+					<value level="4">300</value>
+				</CHANGEBODY>
+				<DEPORT>
+					<value level="1">100</value>
+					<value level="2">150</value>
+					<value level="3">200</value>
+					<value level="4">300</value>
+				</DEPORT>
+				<DERANGEMENT>
+					<value level="1">100</value>
+					<value level="2">150</value>
+					<value level="3">200</value>
+					<value level="4">300</value>
+				</DERANGEMENT>
+				<DISARM>
+					<value level="1">100</value>
+					<value level="2">150</value>
+					<value level="3">200</value>
+					<value level="4">300</value>
+				</DISARM>
+				<HOLD>
+					<value level="1">100</value>
+					<value level="2">150</value>
+					<value level="3">200</value>
+					<value level="4">300</value>
+				</HOLD>
+				<KNOCKBACK>
+					<value level="1">100</value>
+					<value level="2">150</value>
+					<value level="3">200</value>
+					<value level="4">300</value>
+				</KNOCKBACK>
+				<KNOCKDOWN>
+					<value level="1">100</value>
+					<value level="2">150</value>
+					<value level="3">200</value>
+					<value level="4">300</value>
+				</KNOCKDOWN>
+				<PARALYZE>
+					<value level="1">100</value>
+					<value level="2">150</value>
+					<value level="3">200</value>
+					<value level="4">300</value>
+				</PARALYZE>
+				<POISON>
+					<value level="1">100</value>
+					<value level="2">150</value>
+					<value level="3">200</value>
+					<value level="4">300</value>
+				</POISON>
+				<PULL>
+					<value level="1">100</value>
+					<value level="2">150</value>
+					<value level="3">200</value>
+					<value level="4">300</value>
+				</PULL>
+				<SHOCK>
+					<value level="1">100</value>
+					<value level="2">150</value>
+					<value level="3">200</value>
+					<value level="4">300</value>
+				</SHOCK>
+				<SLEEP>
+					<value level="1">100</value>
+					<value level="2">150</value>
+					<value level="3">200</value>
+					<value level="4">300</value>
+				</SLEEP>
+				<TURN_STONE>
+					<value level="1">100</value>
+					<value level="2">150</value>
+					<value level="3">200</value>
+					<value level="4">300</value>
+				</TURN_STONE>
+				<ZONE>
+					<value level="1">100</value>
+					<value level="2">150</value>
+					<value level="3">200</value>
+					<value level="4">300</value>
+				</ZONE>
+			</effect>
 			<effect name="PhysicalAttack" fromLevel="1" toLevel="4" fromSubLevel="1001" toSubLevel="1020">
 				<amount>
 					<value fromLevel="1" toLevel="4" fromSubLevel="1001" toSubLevel="1020">{0.6 + (0.4 * subIndex)}</value>
@@ -3295,7 +3405,7 @@
 		</passiveConditions>
 		<effects>
 			<effect name="TriggerSkillByDamageDealt">
-				<minDamage>100</minDamage>
+				<minDamage>1</minDamage>
 				<skillId>31545</skillId> <!-- Activation - Single Flash -->
 				<targetType>ENEMY_ONLY</targetType>
 				<allowSkillAttack>false</allowSkillAttack>
@@ -3578,7 +3688,14 @@
 		<!-- Level 8: Samurai's sword does not hit the enemy, it opens the way. <font color="ECECEC"><Maneuver (ranged)></font>. A basic attack. Charges toward the target stunning them for 3 sec. Deals damage equal to 190% of P. Atk. to the target and nearby enemies. Base success rate: 60%. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). <font color="ECECEC"><Clever Maneuver (melee)></font>. A basic attack. Deals damage equal to 190% of P. Atk. to nearby enemies. The enemies' received Critical Rate from basic attacks +10%. Base success rate: 60%. Inflicted status: Debilitation. Requires a one-handed sword. -->
 		<!-- Level 9: Samurai's sword does not hit the enemy, it opens the way. <font color="ECECEC"><Maneuver (ranged)></font>. A basic attack. Charges toward the target stunning them for 3 sec. Deals damage equal to 200% of P. Atk. to the target and nearby enemies. Base success rate: 60%. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). <font color="ECECEC"><Clever Maneuver (melee)></font>. A basic attack. Deals damage equal to 200% of P. Atk. to nearby enemies. The enemies' received Critical Rate from basic attacks +10%. Base success rate: 60%. Inflicted status: Debilitation. Requires a one-handed sword. -->
 		<icon>icon.s_crow_rush</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalTime>10</abnormalTime>
+		<activateRate>60</activateRate>
+		<affectLimit>5-12</affectLimit>
+		<affectObject>NOT_FRIEND</affectObject>
+		<affectRange>200</affectRange>
+		<affectScope>POINT_BLANK</affectScope>
 		<coolTime>500</coolTime>
 		<effectPoint>-507</effectPoint>
 		<hitTime>500</hitTime>
@@ -3595,6 +3712,34 @@
 			<value level="9">76</value>
 		</mpConsume>
 		<reuseDelay>7000</reuseDelay>
+		<conditions>
+			<condition name="EquipWeapon">
+				<weaponType>
+					<item>SWORD</item>
+				</weaponType>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="PhysicalDamage">
+				<pAtkMod>
+					<value level="1">1.2</value>
+					<value level="2">1.3</value>
+					<value level="3">1.4</value>
+					<value level="4">1.5</value>
+					<value level="5">1.6</value>
+					<value level="6">1.7</value>
+					<value level="7">1.8</value>
+					<value level="8">1.9</value>
+					<value level="9">2.0</value>
+				</pAtkMod>
+				<criticalChance>10</criticalChance>
+				<overHit>true</overHit>
+			</effect>
+			<effect name="DefenceCriticalRate">
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="31556" toLevel="5" name="Strike">
 		<!-- Level 1: Samurai's resilience manifests not in waiting, but in moving forward relentlessly. <font color="ECECEC"><Strike (ranged)></font>. A basic attack. Charges toward the target stunning them for 3 sec. Deals damage equal to 120% of P. Atk. Resets the Maneuver's cooldown. Base success rate: 70%. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). <font color="ECECEC"><Strke (melee)></font>. A basic attack. Deals damage equal to 220% of P. Atk. Resets the Maneuver's cooldown. Consumes 1 Soulstone. -->

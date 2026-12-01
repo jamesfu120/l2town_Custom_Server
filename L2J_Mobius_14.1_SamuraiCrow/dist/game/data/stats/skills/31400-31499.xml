@@ -761,6 +761,7 @@
 		<icon>icon.skill31411</icon>
 		<operateType>DA1</operateType>
 		<targetType>ENEMY</targetType>
+		<affectLimit>7-0</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>300</affectRange>
 		<affectScope>RANGE</affectScope>
@@ -3022,7 +3023,7 @@
 			<value level="5">115</value>
 		</magicLevel>
 		<effects>
-		<effect name="DefenceTrait">
+			<effect name="DefenceTrait">
 				<!-- Individual traits for the four advertised status resistance groups. -->
 				<BLEED>30</BLEED>
 				<POISON>30</POISON>
@@ -3339,10 +3340,19 @@
 		</conditions>
 		<effects>
 			<effect name="CallSkill">
+				<skillId>31464</skillId> <!-- Instinct Dash Position -->
+				<skillLevel>1</skillLevel>
+			</effect>
+			<effect name="CallSkill">
 				<skillId>31490</skillId> <!-- Instinct Activation - Demonstration 4 -->
 				<skillLevel>1</skillLevel>
 			</effect>
 		</effects>
+		<endEffects>
+			<effect name="DispelBySkillId">
+				<skillId>31464</skillId> <!-- Instinct Dash Position -->
+			</effect>
+		</endEffects>
 	</skill>
 	<skill id="31461" toLevel="6" name="Wolf Strike (Instinct)">
 		<!-- Ferocious Warg only needs one hit to strike down the target. On a basic attack, with a certain chance deals additional damage equal to 500% of your P. Atk. and ignores 10% of P. Def. <font color="ECECEC"><Hidden Instinct></font>. You can activate 1 Hidden Instinct. Requires a fist weapon. -->
@@ -3420,8 +3430,13 @@
 	<skill id="31464" toLevel="1" name="Instinct Dash Position">
 		<!-- Lets you use Instinct Dash. -->
 		<icon>icon.s_speed_charge</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>-1</abnormalTime>
+		<affectScope>SINGLE</affectScope>
 		<isMagic>4</isMagic>
+		<stayAfterDeath>false</stayAfterDeath>
 	</skill>
 	<skill id="31465" toLevel="6" name="Smell of Blood (Instinct)">
 		<!-- Level 1: Warg's animal nature takes over. Restores 2% HP when killing an enemy. Cooldown is fixed at 3 sec. <font color="ECECEC"><Hidden Instinct></font>. You can activate 1 Hidden Instinct. Requires a fist weapon. -->
@@ -3536,10 +3551,10 @@
 			<value level="2">100</value>
 		</activateRate>
 		<affectScope>SINGLE</affectScope>
-		<castRange>80</castRange>
+		<castRange>-1</castRange>
 		<effectPoint>-100</effectPoint>
-		<effectRange>400</effectRange>
-		<hitTime>500</hitTime>
+		<effectRange>-1</effectRange>
+		<hitTime>0</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>2</isMagic>
 		<isTriggeredSkill>true</isTriggeredSkill>
@@ -4293,10 +4308,10 @@
 		<abnormalTime>
 			<value fromLevel="1" toLevel="3">5</value>
 			<value fromLevel="1" toLevel="3" fromSubLevel="1001" toSubLevel="1010">{base + subIndex}</value>
-			<value fromLevel="1" toLevel="3" fromSubLevel="1011" toSubLevel="1020">{base + 10 + (subIndex - 10 * 0.5)}</value>
+			<value fromLevel="1" toLevel="3" fromSubLevel="1011" toSubLevel="1020">{base + 10 + ((subIndex - 10) * 0.5)}</value>
 		</abnormalTime>
 		<affectScope>SINGLE</affectScope>
-		<coolTime>500</coolTime>
+		<coolTime>0</coolTime>
 		<effectPoint>379</effectPoint>
 		<hitTime>200</hitTime>
 		<itemConsumeCount>3</itemConsumeCount>
@@ -4314,18 +4329,11 @@
 				</weaponType>
 			</condition>
 		</conditions>
-		<conditions>
-			<condition name="EquipWeapon">
-				<weaponType>
-					<item>DUALFIST</item>
-				</weaponType>
-			</condition>
-		</conditions>
 		<effects>
 			<effect name="DispelByCategory">
 				<slot>DEBUFF</slot>
 				<rate>100</rate>
-				<max>10</max>
+				<max>255</max>
 			</effect>
 			<effect name="DefenceTrait">
 				<PULL>
@@ -4396,6 +4404,11 @@
 			<condition name="OpAffectedBySkill">
 				<skillId>31460</skillId> <!-- Moon Jump (Instinct) -->
 				<skillLevel>1</skillLevel>
+			</condition>
+			<condition name="EquipWeapon">
+				<weaponType>
+					<item>DUALFIST</item>
+				</weaponType>
 			</condition>
 		</conditions>
 		<effects>
@@ -4478,11 +4491,12 @@
 			<value level="3">3</value>
 		</abnormalLevel>
 		<abnormalTime>
-			<value level="1">5</value>
-			<value level="2">7</value>
-			<value level="3">9</value>
+			<value level="1">3</value>
+			<value level="2">5</value>
+			<value level="3">7</value>
 		</abnormalTime>
 		<abnormalType>STUN</abnormalType>
+		<abnormalVisualEffect>STUN</abnormalVisualEffect>
 		<activateRate>
 			<value fromLevel="1" toLevel="3">70</value>
 			<value fromLevel="1" toLevel="3" fromSubLevel="1001" toSubLevel="1020">{base + (base / 100 * subIndex)}</value>
@@ -4491,8 +4505,10 @@
 		<castRange>600</castRange>
 		<coolTime>500</coolTime>
 		<effectPoint>-379</effectPoint>
-		<hitTime>1500</hitTime>
+		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
+		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeId>1785</itemConsumeId> <!-- Soulstone -->
 		<magicLevel>
 			<value level="1">85</value>
 			<value level="2">110</value>
@@ -4512,7 +4528,9 @@
 			</condition>
 		</conditions>
 		<effects>
-			<effect name="BlockMove" />
+			<effect name="BlockActions">
+				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
+			</effect>
 		</effects>
 	</skill>
 	<skill id="31478" toLevel="3" name="Intimidating Cry">
@@ -4595,7 +4613,7 @@
 		<abnormalType>CONFUSION</abnormalType>
 		<activateRate>
 			<value fromLevel="1" toLevel="3">60</value>
-			<value fromLevel="1" toLevel="3" fromSubLevel="2001" toSubLevel="2020">{base + (base / 100 * subIndex)}</value>
+			<value fromLevel="1" toLevel="3" fromSubLevel="1001" toSubLevel="1020">{base + (base / 100 * subIndex)}</value>
 		</activateRate>
 		<affectLimit>5-12</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
@@ -4607,6 +4625,8 @@
 		<effectRange>400</effectRange>
 		<hitTime>2500</hitTime>
 		<isDebuff>true</isDebuff>
+		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeId>1785</itemConsumeId> <!-- Soulstone -->
 		<magicLevel>
 			<value level="1">85</value>
 			<value level="2">110</value>
@@ -4722,23 +4742,83 @@
 	<skill id="31481" toLevel="1" name="Wolf Sprint">
 		<!-- Get ready for a wild race. -->
 		<icon>icon.s_werewolf_evolving_potential</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>TRANSFORM</abnormalType>
+		<abnormalVisualEffect>SPEED_BUFF_WOLF_AVE</abnormalVisualEffect>
+		<affectScope>SINGLE</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<blockedInOlympiad>true</blockedInOlympiad>
 		<effectPoint>1</effectPoint>
+		<hitCancelTime>0</hitCancelTime>
 		<hitTime>1000</hitTime>
+		<specialLevel>-1</specialLevel>
+		<conditions>
+			<condition name="CanTransform">
+				<transformId>185</transformId>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="Transformation">
+				<transformationId>185</transformationId>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="31482" toLevel="1" name="Wolf Sprint">
 		<!-- Get ready for a wild race. -->
 		<icon>icon.s_werewolf_evolving_potential</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>TRANSFORM</abnormalType>
+		<abnormalVisualEffect>SPEED_BUFF_WOLF_AVE</abnormalVisualEffect>
+		<affectScope>SINGLE</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<blockedInOlympiad>true</blockedInOlympiad>
 		<effectPoint>1</effectPoint>
+		<hitCancelTime>0</hitCancelTime>
 		<hitTime>1000</hitTime>
+		<specialLevel>-1</specialLevel>
+		<conditions>
+			<condition name="CanTransform">
+				<transformId>186</transformId>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="Transformation">
+				<transformationId>186</transformationId>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="31483" toLevel="1" name="Wolf Sprint">
 		<!-- Get ready for a wild race. -->
 		<icon>icon.s_werewolf_evolving_potential</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>TRANSFORM</abnormalType>
+		<abnormalVisualEffect>SPEED_BUFF_WOLF_AVE</abnormalVisualEffect>
+		<affectScope>SINGLE</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<blockedInOlympiad>true</blockedInOlympiad>
 		<effectPoint>1</effectPoint>
+		<hitCancelTime>0</hitCancelTime>
 		<hitTime>1000</hitTime>
+		<specialLevel>-1</specialLevel>
+		<conditions>
+			<condition name="CanTransform">
+				<transformId>187</transformId>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="Transformation">
+				<transformationId>187</transformationId>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="31484" toLevel="6" name="Enhanced Mark (Instinct)">
 		<!-- Enhanced mark activation. -->
