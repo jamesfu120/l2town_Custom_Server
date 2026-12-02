@@ -59,17 +59,21 @@ public class MpRewardTask
 			}
 		}
 		
-		return template.getMpRewardValue() / template.getMpRewardTicks();
+		return (double) template.getMpRewardValue() / template.getMpRewardTicks();
 	}
 	
 	private void run()
 	{
-		if ((--_count <= 0) || (_creature.isPlayer() && !_creature.asPlayer().isOnline()))
+		if ((_count-- <= 0) || (_creature.isPlayer() && !_creature.asPlayer().isOnline()))
 		{
 			_task.cancel(false);
 			return;
 		}
 		
 		_creature.setCurrentMp(_creature.getCurrentMp() + _value);
+		if (_count == 0)
+		{
+			_task.cancel(false);
+		}
 	}
 }
