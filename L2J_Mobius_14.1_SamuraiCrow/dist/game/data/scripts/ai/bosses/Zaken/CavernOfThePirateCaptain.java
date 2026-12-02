@@ -240,17 +240,18 @@ public class CavernOfThePirateCaptain extends InstanceScript
 						}
 						break;
 					}
-					case "SHOW_ZAKEN":
+										case "SHOW_ZAKEN":
 					{
-						if (world.getTemplateId() == ZAKEN_83)
+						if (world.getTemplateId() == TEMPLATE_ID_83)
 						{
 							showOnScreenMsg(world, NpcStringId.WHO_DARES_AWAKEN_THE_MIGHTY_ZAKEN, ExShowScreenMessage.MIDDLE_CENTER, 6000);
 						}
-						
+
 						final int zakenRoom = params.getInt("zakenRoom");
 						final Npc zaken = params.getObject("zaken", Npc.class);
 						zaken.setInvisible(false);
 						zaken.setBlockActions(false);
+						zaken.broadcastInfo();
 						spawnNpc(templParams.getInt("DollBlader"), zakenRoom, player, world);
 						spawnNpc(templParams.getInt("PiratesZombie"), zakenRoom, player, world);
 						spawnNpc(templParams.getInt("PiratesZombieCaptain"), zakenRoom, player, world);

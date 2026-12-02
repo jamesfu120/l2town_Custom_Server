@@ -32,7 +32,7 @@ public class Sirra extends Script
 	
 	// Misc
 	private static final int FREYA_INSTID = 139;
-	private static final int FREYA_HARD_INSTID = 144;
+	private static final int FREYA_HARD_INSTID = 288;
 	
 	private Sirra()
 	{

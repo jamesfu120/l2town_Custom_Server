@@ -131,7 +131,7 @@ public class IceQueensCastleBattle extends InstanceScript
 	
 	// Misc
 	private static final int TEMPLATE_ID_EASY = 139; // Ice Queen's Castle
-	private static final int TEMPLATE_ID_HARD = 144; // Ice Queen's Castle (Epic)
+	private static final int TEMPLATE_ID_HARD = 288; // Ice Queen's Castle (Epic)
 	private static final int DOOR_ID = 23140101;
 	private static final int[] EMMITERS =
 	{
@@ -205,7 +205,7 @@ public class IceQueensCastleBattle extends InstanceScript
 					{
 						world.getNpc(SUPP_KEGOR).deleteMe();
 						freya.decayMe();
-						manageMovie(world, Movie.SC_BOSS_FREYA_ENDING_B);
+						//manageMovie(world, Movie.SC_BOSS_FREYA_ENDING_B);
 						cancelQuestTimer("FINISH_WORLD", controller, null);
 						startQuestTimer("FINISH_WORLD", 58500, controller, null);
 						break;
@@ -218,7 +218,7 @@ public class IceQueensCastleBattle extends InstanceScript
 					{
 						world.setStatus(1);
 						world.openCloseDoor(DOOR_ID, false);
-						manageMovie(world, Movie.SC_BOSS_FREYA_OPENING);
+						//manageMovie(world, Movie.SC_BOSS_FREYA_OPENING);
 						startQuestTimer("STAGE_1_START", 53500, controller, null);
 						break;
 					}
@@ -244,7 +244,7 @@ public class IceQueensCastleBattle extends InstanceScript
 							world.setParameter("freya", null);
 							freya.deleteMe();
 							manageDespawnMinions(world);
-							manageMovie(world, Movie.SC_BOSS_FREYA_PHASECH_A);
+							//manageMovie(world, Movie.SC_BOSS_FREYA_PHASECH_A);
 							startQuestTimer("STAGE_1_PAUSE", 24100 - 1000, controller, null);
 						}
 						break;
@@ -277,7 +277,7 @@ public class IceQueensCastleBattle extends InstanceScript
 					}
 					case "STAGE_2_MOVIE":
 					{
-						manageMovie(world, Movie.SC_ICE_HEAVYKNIGHT_SPAWN);
+						//manageMovie(world, Movie.SC_ICE_HEAVYKNIGHT_SPAWN);
 						startQuestTimer("STAGE_2_GLAKIAS", 7000, controller, null);
 						break;
 					}
@@ -304,7 +304,7 @@ public class IceQueensCastleBattle extends InstanceScript
 					}
 					case "STAGE_2_FAILED":
 					{
-						manageMovie(world, Movie.SC_BOSS_FREYA_DEFEAT);
+						//manageMovie(world, Movie.SC_BOSS_FREYA_DEFEAT);
 						startQuestTimer("STAGE_2_FAILED2", 22000, npc, null);
 						break;
 					}
@@ -316,7 +316,7 @@ public class IceQueensCastleBattle extends InstanceScript
 					case "STAGE_3_MOVIE":
 					{
 						freya.deleteMe();
-						manageMovie(world, Movie.SC_BOSS_FREYA_PHASECH_B);
+						//manageMovie(world, Movie.SC_BOSS_FREYA_PHASECH_B);
 						startQuestTimer("STAGE_3_START", 21500, controller, null);
 						break;
 					}
@@ -821,7 +821,7 @@ public class IceQueensCastleBattle extends InstanceScript
 							players.abortAttack();
 						}
 						
-						manageMovie(world, Movie.SC_BOSS_KEGOR_INTRUSION);
+						//manageMovie(world, Movie.SC_BOSS_KEGOR_INTRUSION);
 						startQuestTimer("SPAWN_SUPPORT", 27000, controller, null);
 					}
 					
@@ -1084,7 +1084,7 @@ public class IceQueensCastleBattle extends InstanceScript
 						world.getNpc(SUPP_KEGOR).teleToLocation(KEGOR_FINISH);
 					}
 					
-					manageMovie(world, Movie.SC_BOSS_FREYA_ENDING_A);
+					//manageMovie(world, Movie.SC_BOSS_FREYA_ENDING_A);
 					manageDespawnMinions(world);
 					world.finishInstance();
 					DecayTaskManager.getInstance().cancel(npc);
@@ -1141,7 +1141,7 @@ public class IceQueensCastleBattle extends InstanceScript
 		}
 	}
 	
-	@Override
+		@Override
 	protected void onEnter(Player player, Instance instance, boolean firstEnter)
 	{
 		super.onEnter(player, instance, firstEnter);
@@ -1153,12 +1153,17 @@ public class IceQueensCastleBattle extends InstanceScript
 			{
 				player.sendPacket(new OnEventTrigger(emmiterId, false));
 			}
+			final Npc sirra = instance.getNpc(SIRRA);
+			if (sirra != null)
+			{
+				notifyEvent("openDoor", sirra, player);
+			}
 		}
 	}
 	
-	private void manageRandomAttack(Instance world, Npc mob)
+		private void manageRandomAttack(Instance world, Npc mob)
 	{
-		final List<Player> players = world.getPlayers().stream().filter(p -> !p.isDead() && !p.isInvisible()).toList();
+		final List<Player> players = world.getPlayers().stream().filter(p -> !p.isDead() && !p.isInvisible()).collect(java.util.stream.Collectors.toList());
 		Collections.shuffle(players);
 		
 		final Player target = (!players.isEmpty()) ? players.get(0) : null;

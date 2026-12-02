@@ -213,10 +213,11 @@ public class ScarletVanHalisha extends Script
 		}
 	}
 	
-	private Creature getRandomTarget(Npc npc, Skill skill)
+		private Creature getRandomTarget(Npc npc, Skill skill)
 	{
 		final List<Creature> result = new ArrayList<>();
-		for (Player obj : npc.getInstanceWorld().getPlayers())
+		final java.util.Collection<Player> players = (npc.getInstanceWorld() != null) ? npc.getInstanceWorld().getPlayers() : org.l2jmobius.gameserver.entity.World.getVisibleObjectsInRange(npc, Player.class, 2000);
+		for (Player obj : players)
 		{
 			if (obj.isPlayer() && obj.asPlayer().isInvisible())
 			{

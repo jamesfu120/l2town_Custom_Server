@@ -57,7 +57,50 @@ public class Camille extends InstanceScript
 		addFirstTalkId(TRANSMISSION_UNIT);
 		addKillId(CAMILLE, MAMUT, ISBURG);
 	}
-	
+		@Override
+	public String onFirstTalk(Npc npc, Player player)
+	{
+		if (npc.getId() == TRANSMISSION_UNIT)
+		{
+			final Instance world = npc.getInstanceWorld();
+			if (isInInstance(world))
+			{
+				// 1. 強制把「玩家自己隊伍」的所有成員（含指定補師）一起傳送上樓
+				if (player.isInParty())
+				{
+					for (Player member : player.getParty().getMembers())
+					{
+						member.setInstance(world);
+						member.teleToLocation(CAMILLE_LOCATION);
+					}
+					// 如果有開聯軍（另外3隊），連同聯軍所有隊伍一起傳送上樓
+					if (player.getParty().isInCommandChannel())
+					{
+						for (Player ccMember : player.getParty().getCommandChannel().getMembers())
+						{
+							ccMember.setInstance(world);
+							ccMember.teleToLocation(CAMILLE_LOCATION);
+						}
+					}
+				}
+				else
+				{
+					player.setInstance(world);
+					player.teleToLocation(CAMILLE_LOCATION);
+				}
+
+				// 2. 補抓周圍 5000 範圍內尚未入隊的假人，確保一個都不漏
+				for (Player p : org.l2jmobius.gameserver.entity.World.getVisibleObjectsInRange(npc, Player.class, 5000))
+				{
+					p.setInstance(world);
+					p.teleToLocation(CAMILLE_LOCATION);
+				}
+				world.getDoors().forEach(Door::closeMe);
+			}
+		}
+		return null;
+	}
+
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -112,7 +155,7 @@ public class Camille extends InstanceScript
 				}
 				case CAMILLE:
 				{
-					playMovie(world, Movie.SC_CAMILLE_ENDING);
+					//playMovie(world, Movie.SC_CAMILLE_ENDING);
 					world.finishInstance();
 					break;
 				}
