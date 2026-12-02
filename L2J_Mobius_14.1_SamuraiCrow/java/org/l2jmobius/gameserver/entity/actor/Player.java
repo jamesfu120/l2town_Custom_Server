@@ -12051,7 +12051,13 @@ public class Player extends Playable
 			getEffectList().updateEffectList();
 		}
 		
-		clearDamageTaken();
+				clearDamageTaken();
+		
+		// 🔥 復活後強制解除行動鎖定並刷新區域，避免接受假人復活後定身不能動
+		setBlockActions(false);
+		revalidateZone(true);
+		sendPacket(ActionFailed.STATIC_PACKET);
+		broadcastUserInfo();
 	}
 	
 	@Override

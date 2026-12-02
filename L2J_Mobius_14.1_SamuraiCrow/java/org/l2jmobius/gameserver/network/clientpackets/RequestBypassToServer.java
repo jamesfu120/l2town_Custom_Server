@@ -269,6 +269,23 @@ public class RequestBypassToServer extends ClientPacket
 				final int multisellId = Integer.parseInt(_command.substring(10).trim());
 				MultisellData.getInstance().separateAndSend(multisellId, player, null, false);
 			}
+			else if (_command.startsWith("Quest"))
+			{
+				final String questBypass = _command.substring(5).trim();
+				final int spaceIndex = questBypass.indexOf(' ');
+				if (spaceIndex > 0)
+				{
+					final String questName = questBypass.substring(0, spaceIndex);
+					final String event = questBypass.substring(spaceIndex + 1);
+					final Quest quest = ScriptManager.getInstance().getScript(questName);
+					if (quest != null)
+					{
+						final Npc lastNpc = player.getLastFolkNPC();
+						quest.notifyEvent(event, lastNpc, player);
+					}
+				}
+				return;
+			}
 			else if (_command.equals("pledgegame?command=apply"))
 			{
 				final Quest quest = ScriptManager.getInstance().getScript("CeremonyOfChaos");

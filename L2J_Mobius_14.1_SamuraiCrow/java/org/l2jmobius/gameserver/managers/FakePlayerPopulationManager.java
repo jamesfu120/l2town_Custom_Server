@@ -717,6 +717,12 @@ public class FakePlayerPopulationManager {
       if (FakePlayersConfig.FAKE_PLAYERS_ENABLED && FakePlayersConfig.FAKE_PLAYER_AUTO_HUNT) {
          for(Player player : PLAYERS) {
             if (player != null && player.isSpawned() && !player.isDead() && !isShopPlayer(player)) {
+				               // 🔥 討伐令期間，在指揮官身邊的聯軍嚴禁被系統傳送回野外！
+               if (System.currentTimeMillis() < RAID_RALLY_UNTIL && RAID_RALLY_COMMANDER != null
+                  && player.getInstanceId() == RAID_RALLY_COMMANDER.getInstanceId()
+                  && player.calculateDistance3D(RAID_RALLY_COMMANDER) <= 3000.0) {
+                  continue;
+               }
                try {
                   Location town = MapRegionData.getInstance().getTeleToLocation(player, TeleportWhereType.TOWN);
                   if (town != null && isInsideTown(player, town)) {
@@ -1879,7 +1885,7 @@ public class FakePlayerPopulationManager {
             if (player.isTeleporting()) player.setTeleporting(false, false);
             if (player.isOverloaded()) player.setOverloaded(false);
 			// 防呆：若假人超出地圖邊界（X/Y 越界，或掉進深淵/飛上高空），立即拉回安全地面並刷新視野
-            if (!isValidWorldCoordinates(player.getX(), player.getY(), player.getZ())) {
+                        if (player.getInstanceId() == 0 && !isValidWorldCoordinates(player.getX(), player.getY(), player.getZ())) {
    player.setTarget(null);
    Location safeLoc = getSafeFallbackLocation(player);
    player.teleToLocation(safeLoc, true);
@@ -1888,6 +1894,7 @@ public class FakePlayerPopulationManager {
    player.broadcastUserInfo();
    continue;
 }
+
                         // 1. 定期補充物資、開啟靈魂彈，並同步假人組隊狀態圖示給隊友
             if (now >= NEXT_RESOURCE_SYNC_AT.getOrDefault(player, 0L)) {
                NEXT_RESOURCE_SYNC_AT.put(player, now + RESOURCE_SYNC_INTERVAL_MS);
@@ -2030,7 +2037,7 @@ public class FakePlayerPopulationManager {
                      bossTarget = cmdTarget;
                   } else {
                      // 2. 若指揮官瞬間失去目標，自動搜尋指揮官周圍 2500 碼內活著的首領 (isRaid) 繼續圍毆！
-                     List<Monster> nearbyBosses = World.getVisibleObjectsInRange(RAID_RALLY_COMMANDER, Monster.class, 2500, m -> m != null && !m.isDead() && m.isRaid());
+                     List<Monster> nearbyBosses = World.getVisibleObjectsInRange(RAID_RALLY_COMMANDER, Monster.class, 2500, m -> m != null && !m.isDead() && (m.isRaid() || RAID_RALLY_COMMANDER.getInstanceId() > 0));
                      if (!nearbyBosses.isEmpty()) {
                         bossTarget = nearbyBosses.get(0);
                      }
@@ -2076,10 +2083,14 @@ public class FakePlayerPopulationManager {
 
       // 跨副本自動傳送跟隨隊長
       if (player.getInstanceId() != leader.getInstanceId() && !player.isCastingNow()) {
-         player.setInstance(leader.getInstanceWorld());
-         player.teleToLocation(new Location(leader.getX() + Rnd.get(-100, 100), leader.getY() + Rnd.get(-100, 100), leader.getZ()), false);
-         return true;
-      }
+   var inst = leader.getInstanceWorld();
+   if (inst != null) {
+      inst.addAllowed(player);
+   }
+   player.setInstance(inst);
+   player.teleToLocation(new Location(leader.getX() + Rnd.get(-100, 100), leader.getY() + Rnd.get(-100, 100), leader.getZ()), false);
+   return true;
+}
 
       // 距離隊長超過 2500 碼直接傳送至隊長身邊，避免卡地形
       double distToLeader = player.calculateDistance3D(leader);
@@ -2117,6 +2128,12 @@ public class FakePlayerPopulationManager {
       private static boolean handleAutonomousHunting(Player player) {
       boolean followingRealLeader = player.isInParty() && player.getParty() != null && player.getParty().getLeader() != null && !player.getParty().getLeader().isFakePlayer();
       Player leader = followingRealLeader ? player.getParty().getLeader() : null;
+   // 🔥 討伐令期間，在總指揮官 3000 碼內的聯軍（包含外圍分隊）嚴禁觸發全圖找怪傳送飛走！
+   if (System.currentTimeMillis() < RAID_RALLY_UNTIL && RAID_RALLY_COMMANDER != null
+      && player.getInstanceId() == RAID_RALLY_COMMANDER.getInstanceId()
+      && player.calculateDistance3D(RAID_RALLY_COMMANDER) <= 3000.0) {
+      return true;
+   }
 	  // 只要隊長有選取/攻擊活著的怪物，立刻放棄原本的怪，轉火隊長的目標
       if (leader != null && !leader.isInvisible() && leader.getTarget() instanceof Monster leaderTarget && !leaderTarget.isDead() && isAnyNormalCombatMonster(leaderTarget, player)) {
          reserveMonsterTarget(player, leaderTarget);
@@ -2467,8 +2484,12 @@ public class FakePlayerPopulationManager {
                   member.abortCast();
                   member.setTarget(null);
                   if (member.getInstanceId() != speaker.getInstanceId()) {
-                     member.setInstance(speaker.getInstanceWorld());
-                  }
+   var inst = speaker.getInstanceWorld();
+   if (inst != null) {
+      inst.addAllowed(member);
+   }
+   member.setInstance(inst);
+}
                   member.teleToLocation(new Location(speaker.getX() + Rnd.get(-100, 100), speaker.getY() + Rnd.get(-100, 100), speaker.getZ()), true);
                   member.onTeleported();
                   member.revalidateZone(true);
@@ -2530,8 +2551,12 @@ public class FakePlayerPopulationManager {
                if (member != null && member.isFakePlayer() && !member.isDead()) {
                   member.setTarget(null);
                   if (member.getInstanceId() != speaker.getInstanceId()) {
-                     member.setInstance(speaker.getInstanceWorld());
-                  }
+   var inst = speaker.getInstanceWorld();
+   if (inst != null) {
+      inst.addAllowed(member);
+   }
+   member.setInstance(inst);
+}
                   member.teleToLocation(new Location(speaker.getX() + Rnd.get(-120, 120), speaker.getY() + Rnd.get(-120, 120), speaker.getZ()), true);
                   member.onTeleported();
                   member.revalidateZone(true);
@@ -2621,13 +2646,18 @@ public class FakePlayerPopulationManager {
                   NEXT_AI_THINK_AT.remove(fake);
                   NEXT_PARTY_SUPPORT_AT.remove(fake);
                   if (fake.getInstanceId() != speaker.getInstanceId()) {
-                     fake.setInstance(speaker.getInstanceWorld());
-                  }
+                     var inst = speaker.getInstanceWorld();
+                     if (inst != null) {
+                        inst.addAllowed(fake); // 🔥 關鍵！正式把假人登記進副本合法名單，絕不被踢出！
+                    }
+                    fake.setInstance(inst);
+                } 
                   fake.teleToLocation(dropLoc, true);
                   fake.onTeleported();
                   fake.revalidateZone(true);
                   fake.broadcastInfo();
                   fake.broadcastUserInfo();
+				  fake.sendInfo(speaker);
                   fake.getAI().setIntentionActive();
 				                   if (fake.getParty() == finalMainParty) {
    finalMainParty.broadcastToPartyMembers(fake, new org.l2jmobius.gameserver.network.serverpackets.PartySmallWindowUpdate(fake, true));

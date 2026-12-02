@@ -1576,14 +1576,14 @@
 		<effects>
 			<effect name="Reuse">
 				<amount>
-					<value level="1">10</value>
-					<value level="2">10</value>
+					<value level="1">-10</value>
+					<value level="2">-10</value>
 				</amount>
 				<mode>PER</mode>
 				<weaponType>
 					<item>SWORD</item>
 					<item>BOW</item>
-					<item>DUALBLUNT</item>
+					<item>ANCIENTSWORD</item>
 				</weaponType>
 			</effect>
 			<effect name="MagicalSkillPower">
@@ -1595,7 +1595,7 @@
 				<weaponType>
 					<item>SWORD</item>
 					<item>BOW</item>
-					<item>DUALBLUNT</item>
+					<item>ANCIENTSWORD</item>
 				</weaponType>
 			</effect>
 		</effects>
@@ -1637,9 +1637,11 @@
 		<reuseDelay>300000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
-			<effect name="HealEffect">
-				<amount>30</amount>
-				<mode>PER</mode>
+			<effect name="HealPercent">
+				<power>30</power>
+			</effect>
+			<effect name="ManaHealPercent">
+				<power>30</power>
 			</effect>
 		</effects>
 	</skill>

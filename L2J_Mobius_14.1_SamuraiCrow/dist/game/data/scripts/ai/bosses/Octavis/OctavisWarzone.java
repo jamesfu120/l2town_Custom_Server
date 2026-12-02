@@ -181,7 +181,7 @@ public class OctavisWarzone extends InstanceScript
 				world.openCloseDoor(MAIN_DOOR_1, false);
 				world.setParameter("TELEPORT_ACTIVE", true);
 				npc.teleToLocation(BATTLE_LOC);
-				playMovie(world, Movie.SC_OCTABIS_OPENING);
+				//playMovie(world, Movie.SC_OCTABIS_OPENING);
 				getTimers().addTimer("START_STAGE_1", 26500, npc, null);
 				break;
 			}
@@ -261,7 +261,7 @@ public class OctavisWarzone extends InstanceScript
 					return;
 				}
 				
-				playMovie(world, Movie.SC_OCTABIS_PHASECH_A);
+				//playMovie(world, Movie.SC_OCTABIS_PHASECH_A);
 				getTimers().addTimer("START_STAGE_2", 12000, null, player);
 				break;
 			}
@@ -284,7 +284,7 @@ public class OctavisWarzone extends InstanceScript
 					return;
 				}
 				
-				playMovie(world, Movie.SC_OCTABIS_PHASECH_B);
+				//playMovie(world, Movie.SC_OCTABIS_PHASECH_B);
 				getTimers().addTimer("START_STAGE_3", 15000, null, player);
 				break;
 			}
@@ -307,7 +307,7 @@ public class OctavisWarzone extends InstanceScript
 					return;
 				}
 				
-				playMovie(world, Movie.SC_OCTABIS_ENDING);
+				//playMovie(world, Movie.SC_OCTABIS_ENDING);
 				getTimers().addTimer("USM_SCENE_TIMER", 40000, null, player);
 				break;
 			}

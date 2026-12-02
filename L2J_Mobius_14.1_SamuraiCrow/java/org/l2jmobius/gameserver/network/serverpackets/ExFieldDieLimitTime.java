@@ -40,6 +40,7 @@ public class ExFieldDieLimitTime extends ServerPacket
 	public void writeImpl(GameClient client, WriteBuffer buffer)
 	{
 		ServerPackets.EX_FIELD_DIE_LIMT_TIME.writeId(this, buffer);
+		buffer.writeByte(_seconds > 0 ? 1 : 0); // 1 = 開啟倒數框, 0 = 強制關閉倒數框
 		buffer.writeInt(_seconds);
 	}
 }

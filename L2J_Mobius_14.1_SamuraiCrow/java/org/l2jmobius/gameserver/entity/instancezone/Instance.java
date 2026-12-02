@@ -254,9 +254,13 @@ public class Instance
 	 * @return {@code true} when can enter, otherwise {@code false}
 	 */
 	public boolean isAllowed(Player player)
-	{
-		return _allowed.contains(player.getObjectId());
-	}
+{
+   if (player != null && player.isFakePlayer())
+   {
+      return true;
+   }
+   return _allowed.contains(player.getObjectId());
+}
 	
 	/**
 	 * Returns all players who can enter to instance.
@@ -918,8 +922,12 @@ public class Instance
 	 * @param player player that should be moved out
 	 */
 	public void ejectPlayer(Player player)
-	{
-		final Instance world = player.getInstanceWorld();
+{
+   if (player != null && player.isFakePlayer() && (_cleanUpTask != null || _endTime == -1 || System.currentTimeMillis() < _endTime))
+   {
+      return;
+   }
+   final Instance world = player.getInstanceWorld();
 		if ((world != null) && world.equals(this))
 		{
 			final Location loc = _template.getExitLocation(player);

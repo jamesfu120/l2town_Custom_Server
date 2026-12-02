@@ -12,7 +12,7 @@
  * General Public License for more details.
  * 
  * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * along with this program. If not, see <http://gnu.org>.
  */
 package ai.bosses.Istina;
 
@@ -389,7 +389,12 @@ public class IstinaCavern extends InstanceScript
 					getTimers().addTimer("NPC_DELETE", 2000, event -> npc.deleteMe());
 					if (isExtremeMode(instance) && (getRandom(100) < 30))
 					{
-						addAttackPlayerDesire(addSpawn(EXTREME_MINION, npc, false, 0, false, instance.getId()), npc.getVariables().getObject("ERUPTION_TARGET", Player.class), 23);
+						final Npc minion = addSpawn(EXTREME_MINION, npc, false, 0, false, instance.getId());
+						final Creature target = npc.getVariables().getObject("ERUPTION_TARGET", Creature.class);
+						if ((minion != null) && (target != null) && target.isPlayable())
+						{
+							addAttackPlayerDesire(minion, target.asPlayable(), 23);
+						}
 					}
 				}
 			}

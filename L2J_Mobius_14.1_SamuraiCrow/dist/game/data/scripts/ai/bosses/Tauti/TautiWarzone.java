@@ -28,7 +28,6 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.instance.Monster;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
-import org.l2jmobius.gameserver.network.enums.Movie;
 import org.l2jmobius.gameserver.network.serverpackets.OnEventTrigger;
 
 /**
@@ -61,6 +60,7 @@ public class TautiWarzone extends InstanceScript
 	public TautiWarzone()
 	{
 		super(TEMPLATE_ID, EXTREME_TEMPLATE_ID);
+		addStartNpc(FINARIA);
 		addTalkId(FINARIA, TELEPORTER);
 		addFirstTalkId(FINARIA, TELEPORTER);
 		addAttackId(TAUTI_COMMON, TAUTI_EXTREME);
@@ -77,7 +77,7 @@ public class TautiWarzone extends InstanceScript
 				enterInstance(player, npc, TEMPLATE_ID);
 				if (player.getInstanceWorld() != null)
 				{
-					startQuestTimer("WORLD_STATUS_CHECK", 5000, player.getInstanceWorld().getNpc(FINARIA), null);
+					startQuestTimer("WORLD_STATUS_CHECK", 3000, null, player);
 				}
 				break;
 			}
@@ -86,7 +86,7 @@ public class TautiWarzone extends InstanceScript
 				enterInstance(player, npc, EXTREME_TEMPLATE_ID);
 				if (player.getInstanceWorld() != null)
 				{
-					startQuestTimer("WORLD_STATUS_CHECK", 5000, player.getInstanceWorld().getNpc(FINARIA), null);
+					startQuestTimer("WORLD_STATUS_CHECK", 3000, null, player);
 				}
 				break;
 			}
@@ -111,18 +111,9 @@ public class TautiWarzone extends InstanceScript
 				for (Player member : world.getPlayers())
 				{
 					member.teleToLocation(TAUTI_TELEPORT, world);
-					if ((world.getAliveNpcCount(TAUTI_EXTREME) == 0) && (world.getAliveNpcCount(TAUTI_EXTREME_AXE) == 0))
-					{
-						startQuestTimer("PLAY_OPENING_B_MOVIE", 5000, null, member, false);
-					}
 				}
 				
-				startQuestTimer("SPAWN_TAUTI", 60000, npc, null, false);
-				break;
-			}
-			case "PLAY_OPENING_B_MOVIE":
-			{
-				playMovie(player, Movie.SC_TAUTI_OPENING_B);
+				startQuestTimer("SPAWN_TAUTI", 10000, npc, null, false);
 				break;
 			}
 			case "SPAWN_TAUTI":
@@ -147,7 +138,7 @@ public class TautiWarzone extends InstanceScript
 			}
 			case "WORLD_STATUS_CHECK":
 			{
-				final Instance world = npc.getInstanceWorld();
+				final Instance world = (player != null) ? player.getInstanceWorld() : (npc != null ? npc.getInstanceWorld() : null);
 				if (world == null)
 				{
 					return null;
@@ -157,13 +148,12 @@ public class TautiWarzone extends InstanceScript
 				{
 					world.setStatus(1);
 					world.spawnGroup("room1");
-					playMovie(world.getPlayers(), Movie.SC_TAUTI_OPENING);
 					for (Player member : world.getPlayers())
 					{
 						takeItems(member, KEY_OF_DARKNESS, -1);
 					}
 					
-					startQuestTimer("WORLD_STATUS_CHECK", 5000, npc, null);
+					startQuestTimer("WORLD_STATUS_CHECK", 5000, null, player);
 				}
 				else if (world.isStatus(1))
 				{
@@ -177,7 +167,7 @@ public class TautiWarzone extends InstanceScript
 						}
 					}
 					
-					startQuestTimer("WORLD_STATUS_CHECK", 5000, npc, null);
+					startQuestTimer("WORLD_STATUS_CHECK", 5000, null, player);
 				}
 				
 				return null;
@@ -193,9 +183,12 @@ public class TautiWarzone extends InstanceScript
 		String htmltext = "";
 		switch (npc.getId())
 		{
-			case FINARIA:
+            case FINARIA:
 			{
-				htmltext = "33675.htm";
+				htmltext = "<html><body>皮拿利亞：<br>塔武提正在深處醞釀黑暗力量，請選擇你要挑戰的難度：<br><br>"
+					+ "<button ALIGN=LEFT ICON=\"NORMAL\" action=\"bypass -h Quest TautiWarzone enterEasyInstance\">進入塔武提副本（一般模式）</button>"
+					+ "<button ALIGN=LEFT ICON=\"NORMAL\" action=\"bypass -h Quest TautiWarzone enterExtremeInstance\">進入塔武提副本（極限模式）</button>"
+					+ "</body></html>";
 				break;
 			}
 			case TELEPORTER:
@@ -229,8 +222,7 @@ public class TautiWarzone extends InstanceScript
 			world.setStatus(6);
 			world.setParameter("AXE_LOCATION", npc.getLocation());
 			npc.deleteMe();
-			startQuestTimer("SPAWN_AXE", 15000, null, attacker, false);
-			playMovie(world.getPlayers(), Movie.SC_TAUTI_PHASE);
+			startQuestTimer("SPAWN_AXE", 5000, null, attacker, false);
 		}
 		
 		if (world.isStatus(4))
@@ -251,7 +243,6 @@ public class TautiWarzone extends InstanceScript
 		else
 		{
 			final Instance world = npc.getInstanceWorld();
-			playMovie(world.getPlayers(), Movie.SC_TAUTI_ENDING);
 			npc.deleteMe();
 			world.finishInstance();
 		}
