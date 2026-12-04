@@ -1611,7 +1611,7 @@ public class Formulas
 	public static double calculatePvpPveBonus(Creature attacker, Creature target, Skill skill, boolean crit)
 	{
 		final Player attackerPlayer = attacker.asPlayer();
-		final Player targetPlayer = attacker.asPlayer();
+		final Player targetPlayer = target.asPlayer();
 		
 		// PvP bonus
 		if (attacker.isPlayable() && target.isPlayable())

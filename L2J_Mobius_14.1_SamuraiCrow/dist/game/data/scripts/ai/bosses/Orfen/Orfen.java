@@ -77,8 +77,8 @@ public class Orfen extends Script
 	private static final ArenaZone ARENA_ZONE = ZoneManager.getInstance().getZoneByName("Orfen_Arima_Monster_pvp", ArenaZone.class);
 	private static final ScriptZone FOG_SCRIPT_ZONE = ZoneManager.getInstance().getZoneById(FOG_TRIGGER_ZONE_ID, ScriptZone.class);
 	
-	// Requirement Constants
-	private static final int ORFEN_MIN_LEVEL = 110;
+		// Requirement Constants
+	private static final int ORFEN_MIN_LEVEL = 85;
 	
 	/**
 	 * Minimum members in Command Channel to enter the zone.<br>
@@ -88,7 +88,7 @@ public class Orfen extends Script
 	private static final int ORFEN_REQUIRED_CC_MEMBERS = 21;
 	
 	// Button to deactivate "false" and activate "true" the Party and CC requirement
-	private static final boolean REQUIRE_CC_CHECK = true;
+	private static final boolean REQUIRE_CC_CHECK = false;
 	
 	// Speech and Voices
 	private static final NpcStringId FIRST_ATTACK_MESSAGE = NpcStringId.YOU_RE_ALL_FOOLS;
@@ -165,8 +165,8 @@ public class Orfen extends Script
 	
 	// Barrier
 	// Hits to break down barriers
-	private static final int ORFEN_BARRIER_HIT_COUNT = 2000; // Hits to break 29518 (Boss' Protection)
-	private static final int ORFEN_BARRIER_HIT_COUNT_2 = 2000; // Hits to break 29515 (Barrier)
+	private static final int ORFEN_BARRIER_HIT_COUNT = 50; // 原本 2000，改為 50 下破第一層盾
+    private static final int ORFEN_BARRIER_HIT_COUNT_2 = 50; // 原本 2000，改為 50 下破第二層盾
 	private static final long ORFEN_BARRIER_TIMEOUT_MS = 600000; // 10 minutos (Timeout do 29515)
 	
 	// Vulnerable Window

@@ -161,8 +161,9 @@ public class FakePlayerPopulationManager {
       return pool[Rnd.get(pool.length)];
    }
    
-   private static boolean isValidWorldCoordinates(int x, int y, int z) {
-   return x >= -120000 && x <= 190000 && y >= -150000 && y <= 240000 && z >= -5000 && z <= 8000;}
+      private static boolean isValidWorldCoordinates(int x, int y, int z) {
+      return x >= -280000 && x <= 260000 && y >= -260000 && y <= 260000 && z >= -16500 && z <= 16500;
+   }
 
    private static final String[] GIVEN = new String[]{"天", "月", "星", "龍", "凰", "雪", "霜", "風", "雲", "雷", "夜", "晨", "玄", "紫", "青", "赤", "白", "金", "玉", "幽", "凌", "蘭", "羽", "墨", "寒", "烈", "影", "曦", "瑤", "玥"};
    private static final String[] SURNAME = new String[]{"無雙", "戰魂", "天命", "星河", "月影", "龍吟", "鳳舞", "蒼穹", "破軍", "流光", "霜華", "風痕", "夜行", "孤城", "凌霄", "玄武", "青冥", "紫電", "烈陽", "寒月"};

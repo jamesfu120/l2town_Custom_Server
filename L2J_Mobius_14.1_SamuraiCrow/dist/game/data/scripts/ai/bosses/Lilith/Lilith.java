@@ -61,7 +61,7 @@ public class Lilith extends Script
 	private static final int LILITH_CUBIC = 31118;
 	
 	// General Configs
-	private static final int MIN_LEVEL_TO_ATTACK = 110;
+	private static final int MIN_LEVEL_TO_ATTACK = 85;
 	
 	// Minions
 	// @formatter:off
@@ -87,7 +87,7 @@ public class Lilith extends Script
 	private static final SkillHolder BARRIER_TIMED = new SkillHolder(29515, 1);
 	
 	// Barrier Configuration
-	private static final int HITS_TO_BREAK_INITIAL = 2000; // Hits to break immunity
+	private static final int HITS_TO_BREAK_INITIAL = 50; // Hits to break immunity
 	private static final int HITS_TO_BREAK_TIMED = 2000; // Hits to break timed barrier
 	private static final long TIME_VULNERABLE = 3 * 60000; // Vulnerable duration (3 min)
 	private static final long TIME_BARRIER_LIMIT = 10 * 60000; // Max barrier duration (10 min)

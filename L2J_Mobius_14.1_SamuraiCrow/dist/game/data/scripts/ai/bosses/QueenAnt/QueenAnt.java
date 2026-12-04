@@ -68,7 +68,7 @@ public class QueenAnt extends Script
 	
 	// Barrier
 	private static final int BARRIER_DURATION_MILLIS = 600000; // 10 minutes.
-	private static final int HIT_COUNT = 2000; // 2000 Number of attacks needed to destroy the barrier.
+	private static final int HIT_COUNT = 50; // 2000 Number of attacks needed to destroy the barrier.
 	private static final int HIT_COUNT_RENEW = 500; // 500 hits in 60 seconds to continue without the barrier, not confirmed.
 	private static final int RENEW_DURATION_MILLIS = 600000; // 60 seconds of vulnerability, Not confirmed.
 	// Locations
@@ -256,33 +256,17 @@ public class QueenAnt extends Script
 		_lastAttackTime = System.currentTimeMillis();
 		_bossInCombat = true;
 		
-		if (!_hp85Reached && (npc.getCurrentHp() < (npc.getMaxHp() * 0.85)))
+				if (!_hp85Reached && (npc.getCurrentHp() < (npc.getMaxHp() * 0.85)))
 		{
 			_hp85Reached = true;
 			activateSpecialMechanics(npc);
 		}
 		
-		if (isPlayerInValidCommandChannel(attacker))
-		{
-			final CommandChannel cc = attacker.getParty().getCommandChannel();
-			for (Player member : cc.getMembers())
-			{
-				if (member.getLevel() < 110)
-				{
-					attacker.teleToLocation(GLUDIO_LOCATION, false);
-					return;
-				}
-			}
-		}
-		else if (attacker.getLevel() < 110)
+				// 移除聯軍人數限制，僅保留 85 級以上門檻（與其他首領一致）
+		if (attacker.getLevel() < 85)
 		{
 			attacker.teleToLocation(GLUDIO_LOCATION, false);
 			return;
-		}
-		
-		if (!isPlayerInValidCommandChannel(attacker))
-		{
-			attacker.teleToLocation(GLUDIO_LOCATION, false);
 		}
 	}
 	

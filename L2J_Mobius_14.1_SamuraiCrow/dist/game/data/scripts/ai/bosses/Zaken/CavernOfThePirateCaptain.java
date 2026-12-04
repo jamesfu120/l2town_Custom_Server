@@ -249,9 +249,10 @@ public class CavernOfThePirateCaptain extends InstanceScript
 
 						final int zakenRoom = params.getInt("zakenRoom");
 						final Npc zaken = params.getObject("zaken", Npc.class);
-						zaken.setInvisible(false);
-						zaken.setBlockActions(false);
-						zaken.broadcastInfo();
+                          zaken.setInvisible(false);
+                          zaken.setBlockActions(false);
+                          zaken.broadcastInfo();
+                          zaken.teleToLocation(zaken.getLocation(), false); // 強制讓客戶端重新載入 3D 模型
 						spawnNpc(templParams.getInt("DollBlader"), zakenRoom, player, world);
 						spawnNpc(templParams.getInt("PiratesZombie"), zakenRoom, player, world);
 						spawnNpc(templParams.getInt("PiratesZombieCaptain"), zakenRoom, player, world);
