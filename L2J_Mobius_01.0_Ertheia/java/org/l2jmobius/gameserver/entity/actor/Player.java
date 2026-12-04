@@ -9490,7 +9490,7 @@ public class Player extends Playable
 		
 		// Update active Ruby jewel.
 		setActiveRubyJewel(null);
-		for (int i = broochJewels.length - 1; i > 0; i--)
+		for (int i = broochJewels.length - 1; i >= 0; i--)
 		{
 			final BroochJewel jewel = broochJewels[i];
 			if (jewel.isRuby() && _inventory.isItemEquipped(jewel.getItemId()))
@@ -9502,7 +9502,7 @@ public class Player extends Playable
 		
 		// Update active Sapphire jewel.
 		setActiveShappireJewel(null);
-		for (int i = broochJewels.length - 1; i > 0; i--)
+		for (int i = broochJewels.length - 1; i >= 0; i--)
 		{
 			final BroochJewel jewel = broochJewels[i];
 			if (jewel.isSapphire() && _inventory.isItemEquipped(jewel.getItemId()))
