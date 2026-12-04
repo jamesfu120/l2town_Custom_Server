@@ -1,51 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="xsd/VirtualItemData.xsd">
-	<!-- SKILLS -->
+	<!-- Generated from the VirtualItemSystem file of the client, which decides the index and the price of every entry. -->
 	<virtualItem indexMain="1"> <!-- XP - Illusory Equipment -->
-		<virtualItemStat slot="0" indexSub="1" itemId="29630" enchant="1" costVISPoint="20" /> <!-- Level 1: Acquired XP/ SP +1% -->
-		<virtualItemStat slot="0" indexSub="2" itemId="29630" enchant="2" costVISPoint="20" /> <!-- Level 2: Acquired XP/ SP +2% -->
-		<virtualItemStat slot="0" indexSub="3" itemId="29630" enchant="3" costVISPoint="40" /> <!-- Level 3: Acquired XP/ SP +3% -->
-		<virtualItemStat slot="0" indexSub="4" itemId="29630" enchant="4" costVISPoint="40" /> <!-- Level 4: Acquired XP/ SP +4% -->
-		<virtualItemStat slot="0" indexSub="5" itemId="29630" enchant="5" costVISPoint="60" /> <!-- Level 5: Acquired XP/ SP +5% -->
-		<virtualItemStat slot="0" indexSub="6" itemId="29630" enchant="6" costVISPoint="60" /> <!-- Level 6: Acquired XP/ SP +6% -->
-		<virtualItemStat slot="0" indexSub="7" itemId="29630" enchant="7" costVISPoint="80" /> <!-- Level 7: Acquired XP/ SP +7% -->
-		<virtualItemStat slot="0" indexSub="8" itemId="29630" enchant="8" costVISPoint="80" /> <!-- Level 8: Acquired XP/ SP +8% -->
-		<virtualItemStat slot="0" indexSub="9" itemId="29630" enchant="9" costVISPoint="100" /> <!-- Level 9: Acquired XP/ SP +9% -->
-		<virtualItemStat slot="0" indexSub="10" itemId="29630" enchant="10" costVISPoint="100" /> <!-- Level 10: Acquired XP/ SP +10% -->
+		<virtualItemStat slot="0" indexSub="1" itemId="29630" enchant="1" costVISPoint="20" />
+		<virtualItemStat slot="0" indexSub="2" itemId="29630" enchant="2" costVISPoint="20" />
+		<virtualItemStat slot="0" indexSub="3" itemId="29630" enchant="3" costVISPoint="40" />
+		<virtualItemStat slot="0" indexSub="4" itemId="29630" enchant="4" costVISPoint="40" />
+		<virtualItemStat slot="0" indexSub="5" itemId="29630" enchant="5" costVISPoint="60" />
+		<virtualItemStat slot="0" indexSub="6" itemId="29630" enchant="6" costVISPoint="60" />
+		<virtualItemStat slot="0" indexSub="7" itemId="29630" enchant="7" costVISPoint="80" />
+		<virtualItemStat slot="0" indexSub="8" itemId="29630" enchant="8" costVISPoint="80" />
+		<virtualItemStat slot="0" indexSub="9" itemId="29630" enchant="9" costVISPoint="100" />
+		<virtualItemStat slot="0" indexSub="10" itemId="29630" enchant="10" costVISPoint="100" />
 	</virtualItem>
 	<virtualItem indexMain="2"> <!-- Weapon Upgrade - Illusory Equipment -->
-		<virtualItemStat slot="0" indexSub="1" itemId="29631" enchant="1" costVISPoint="20" /> <!-- Level 1: Weapon P./ M. Atk. +5. -->
-		<virtualItemStat slot="0" indexSub="2" itemId="29631" enchant="2" costVISPoint="20" /> <!-- Level 2: Weapon P./ M. Atk. +10. -->
-		<virtualItemStat slot="0" indexSub="3" itemId="29631" enchant="3" costVISPoint="40" /> <!-- Level 3: Weapon P./ M. Atk. +15. -->
-		<virtualItemStat slot="0" indexSub="4" itemId="29631" enchant="4" costVISPoint="40" /> <!-- Level 4: Weapon P./ M. Atk. +20. -->
-		<virtualItemStat slot="0" indexSub="5" itemId="29631" enchant="5" costVISPoint="60" /> <!-- Level 5: Weapon P./ M. Atk. +25. -->
-		<virtualItemStat slot="0" indexSub="6" itemId="29631" enchant="6" costVISPoint="60" /> <!-- Level 6: Weapon P./ M. Atk. +30. -->
-		<virtualItemStat slot="0" indexSub="7" itemId="29631" enchant="7" costVISPoint="80" /> <!-- Level 7: Weapon P./ M. Atk. +35. -->
-		<virtualItemStat slot="0" indexSub="8" itemId="29631" enchant="8" costVISPoint="80" /> <!-- Level 8: Weapon P./ M. Atk. +40. -->
-		<virtualItemStat slot="0" indexSub="9" itemId="29631" enchant="9" costVISPoint="100" /> <!-- Level 9: Weapon P./ M. Atk. +45. -->
-		<virtualItemStat slot="0" indexSub="10" itemId="29631" enchant="10" costVISPoint="100" /> <!-- Level 10: Weapon P./ M. Atk. +50. -->
+		<virtualItemStat slot="0" indexSub="1" itemId="29631" enchant="1" costVISPoint="20" />
+		<virtualItemStat slot="0" indexSub="2" itemId="29631" enchant="2" costVISPoint="20" />
+		<virtualItemStat slot="0" indexSub="3" itemId="29631" enchant="3" costVISPoint="40" />
+		<virtualItemStat slot="0" indexSub="4" itemId="29631" enchant="4" costVISPoint="40" />
+		<virtualItemStat slot="0" indexSub="5" itemId="29631" enchant="5" costVISPoint="60" />
+		<virtualItemStat slot="0" indexSub="6" itemId="29631" enchant="6" costVISPoint="60" />
+		<virtualItemStat slot="0" indexSub="7" itemId="29631" enchant="7" costVISPoint="80" />
+		<virtualItemStat slot="0" indexSub="8" itemId="29631" enchant="8" costVISPoint="80" />
+		<virtualItemStat slot="0" indexSub="9" itemId="29631" enchant="9" costVISPoint="100" />
+		<virtualItemStat slot="0" indexSub="10" itemId="29631" enchant="10" costVISPoint="100" />
 	</virtualItem>
 	<virtualItem indexMain="3"> <!-- Defense - Illusory Equipment -->
-		<virtualItemStat slot="0" indexSub="1" itemId="29632" enchant="1" costVISPoint="20" /> <!-- Level 1: P./ M. Def. +1%. -->
-		<virtualItemStat slot="0" indexSub="2" itemId="29632" enchant="2" costVISPoint="20" /> <!-- Level 2: P./ M. Def. +2%. -->
-		<virtualItemStat slot="0" indexSub="3" itemId="29632" enchant="3" costVISPoint="40" /> <!-- Level 3: P./ M. Def. +3% -->
-		<virtualItemStat slot="0" indexSub="4" itemId="29632" enchant="4" costVISPoint="40" /> <!-- Level 4: P./ M. Def. +4% -->
-		<virtualItemStat slot="0" indexSub="5" itemId="29632" enchant="5" costVISPoint="60" /> <!-- Level 5: P./ M. Def. +5% -->
-		<virtualItemStat slot="0" indexSub="6" itemId="29632" enchant="6" costVISPoint="60" /> <!-- Level 6: P./ M. Def. +6% -->
-		<virtualItemStat slot="0" indexSub="7" itemId="29632" enchant="7" costVISPoint="80" /> <!-- Level 7: P./ M. Def. +7% -->
-		<virtualItemStat slot="0" indexSub="8" itemId="29632" enchant="8" costVISPoint="80" /> <!-- Level 8: P./ M. Def. +8% -->
-		<virtualItemStat slot="0" indexSub="9" itemId="29632" enchant="9" costVISPoint="100" /> <!-- Level 9: P./ M. Def. +9% -->
-		<virtualItemStat slot="0" indexSub="10" itemId="29632" enchant="10" costVISPoint="100" /> <!-- Level 10: P./ M. Def. +10% -->
+		<virtualItemStat slot="0" indexSub="1" itemId="29632" enchant="1" costVISPoint="20" />
+		<virtualItemStat slot="0" indexSub="2" itemId="29632" enchant="2" costVISPoint="20" />
+		<virtualItemStat slot="0" indexSub="3" itemId="29632" enchant="3" costVISPoint="40" />
+		<virtualItemStat slot="0" indexSub="4" itemId="29632" enchant="4" costVISPoint="40" />
+		<virtualItemStat slot="0" indexSub="5" itemId="29632" enchant="5" costVISPoint="60" />
+		<virtualItemStat slot="0" indexSub="6" itemId="29632" enchant="6" costVISPoint="60" />
+		<virtualItemStat slot="0" indexSub="7" itemId="29632" enchant="7" costVISPoint="80" />
+		<virtualItemStat slot="0" indexSub="8" itemId="29632" enchant="8" costVISPoint="80" />
+		<virtualItemStat slot="0" indexSub="9" itemId="29632" enchant="9" costVISPoint="100" />
+		<virtualItemStat slot="0" indexSub="10" itemId="29632" enchant="10" costVISPoint="100" />
 	</virtualItem>
 	<virtualItem indexMain="4"> <!-- Stats - Illusory Equipment -->
-		<virtualItemStat slot="0" indexSub="1" itemId="29633" enchant="1" costVISPoint="80" /> <!-- Level 1: All stats +1 -->
-		<virtualItemStat slot="0" indexSub="2" itemId="29633" enchant="2" costVISPoint="100" /> <!-- Level 2: All stats +1 -->
-		<virtualItemStat slot="0" indexSub="3" itemId="29633" enchant="3" costVISPoint="120" /> <!-- Level 3: All stats +2 -->
-		<virtualItemStat slot="0" indexSub="4" itemId="29633" enchant="4" costVISPoint="140" /> <!-- Level 4: All stats +2 -->
-		<virtualItemStat slot="0" indexSub="5" itemId="29633" enchant="5" costVISPoint="160" /> <!-- Level 5: All stats +3 -->
+		<virtualItemStat slot="0" indexSub="1" itemId="29633" enchant="1" costVISPoint="80" />
+		<virtualItemStat slot="0" indexSub="2" itemId="29633" enchant="2" costVISPoint="100" />
+		<virtualItemStat slot="0" indexSub="3" itemId="29633" enchant="3" costVISPoint="120" />
+		<virtualItemStat slot="0" indexSub="4" itemId="29633" enchant="4" costVISPoint="140" />
+		<virtualItemStat slot="0" indexSub="5" itemId="29633" enchant="5" costVISPoint="160" />
 	</virtualItem>
-	<!-- WEAPONS -->
-	<virtualItem indexMain="5">
+	<virtualItem indexMain="5"> <!-- Bloody Krishna Shaper -->
 		<virtualItemStat slot="128" indexSub="1" itemId="80147" enchant="0" costVISPoint="4" />
 		<virtualItemStat slot="128" indexSub="2" itemId="80147" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="128" indexSub="3" itemId="80147" enchant="2" costVISPoint="1" />
@@ -58,7 +57,7 @@
 		<virtualItemStat slot="128" indexSub="10" itemId="80147" enchant="9" costVISPoint="6" />
 		<virtualItemStat slot="128" indexSub="11" itemId="80147" enchant="10" costVISPoint="12" />
 		<virtualItemStat slot="128" indexSub="12" itemId="80147" enchant="11" costVISPoint="8" />
-		<virtualItemStat slot="128" indexSub="13" itemId="80147" enchant="12" costVISPoint="12" />
+		<virtualItemStat slot="128" indexSub="13" itemId="80147" enchant="12" costVISPoint="8" />
 		<virtualItemStat slot="128" indexSub="14" itemId="80147" enchant="13" costVISPoint="12" />
 		<virtualItemStat slot="128" indexSub="15" itemId="80147" enchant="14" costVISPoint="12" />
 		<virtualItemStat slot="128" indexSub="16" itemId="80147" enchant="15" costVISPoint="12" />
@@ -78,7 +77,7 @@
 		<virtualItemStat slot="128" indexSub="30" itemId="80147" enchant="29" costVISPoint="12" />
 		<virtualItemStat slot="128" indexSub="31" itemId="80147" enchant="30" costVISPoint="12" />
 	</virtualItem>
-	<virtualItem indexMain="6">
+	<virtualItem indexMain="6"> <!-- Bloody Krishna Cutter -->
 		<virtualItemStat slot="128" indexSub="1" itemId="80148" enchant="0" costVISPoint="4" />
 		<virtualItemStat slot="128" indexSub="2" itemId="80148" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="128" indexSub="3" itemId="80148" enchant="2" costVISPoint="1" />
@@ -91,7 +90,7 @@
 		<virtualItemStat slot="128" indexSub="10" itemId="80148" enchant="9" costVISPoint="6" />
 		<virtualItemStat slot="128" indexSub="11" itemId="80148" enchant="10" costVISPoint="12" />
 		<virtualItemStat slot="128" indexSub="12" itemId="80148" enchant="11" costVISPoint="8" />
-		<virtualItemStat slot="128" indexSub="13" itemId="80148" enchant="12" costVISPoint="12" />
+		<virtualItemStat slot="128" indexSub="13" itemId="80148" enchant="12" costVISPoint="8" />
 		<virtualItemStat slot="128" indexSub="14" itemId="80148" enchant="13" costVISPoint="12" />
 		<virtualItemStat slot="128" indexSub="15" itemId="80148" enchant="14" costVISPoint="12" />
 		<virtualItemStat slot="128" indexSub="16" itemId="80148" enchant="15" costVISPoint="12" />
@@ -111,7 +110,7 @@
 		<virtualItemStat slot="128" indexSub="30" itemId="80148" enchant="29" costVISPoint="12" />
 		<virtualItemStat slot="128" indexSub="31" itemId="80148" enchant="30" costVISPoint="12" />
 	</virtualItem>
-	<virtualItem indexMain="7">
+	<virtualItem indexMain="7"> <!-- Bloody Krishna Slasher -->
 		<virtualItemStat slot="16384" indexSub="1" itemId="80149" enchant="0" costVISPoint="4" />
 		<virtualItemStat slot="16384" indexSub="2" itemId="80149" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="16384" indexSub="3" itemId="80149" enchant="2" costVISPoint="1" />
@@ -124,7 +123,7 @@
 		<virtualItemStat slot="16384" indexSub="10" itemId="80149" enchant="9" costVISPoint="6" />
 		<virtualItemStat slot="16384" indexSub="11" itemId="80149" enchant="10" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="12" itemId="80149" enchant="11" costVISPoint="8" />
-		<virtualItemStat slot="16384" indexSub="13" itemId="80149" enchant="12" costVISPoint="12" />
+		<virtualItemStat slot="16384" indexSub="13" itemId="80149" enchant="12" costVISPoint="8" />
 		<virtualItemStat slot="16384" indexSub="14" itemId="80149" enchant="13" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="15" itemId="80149" enchant="14" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="16" itemId="80149" enchant="15" costVISPoint="12" />
@@ -144,7 +143,7 @@
 		<virtualItemStat slot="16384" indexSub="30" itemId="80149" enchant="29" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="31" itemId="80149" enchant="30" costVISPoint="12" />
 	</virtualItem>
-	<virtualItem indexMain="8">
+	<virtualItem indexMain="8"> <!-- Bloody Krishna Avenger -->
 		<virtualItemStat slot="128" indexSub="1" itemId="80150" enchant="0" costVISPoint="4" />
 		<virtualItemStat slot="128" indexSub="2" itemId="80150" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="128" indexSub="3" itemId="80150" enchant="2" costVISPoint="1" />
@@ -157,7 +156,7 @@
 		<virtualItemStat slot="128" indexSub="10" itemId="80150" enchant="9" costVISPoint="6" />
 		<virtualItemStat slot="128" indexSub="11" itemId="80150" enchant="10" costVISPoint="12" />
 		<virtualItemStat slot="128" indexSub="12" itemId="80150" enchant="11" costVISPoint="8" />
-		<virtualItemStat slot="128" indexSub="13" itemId="80150" enchant="12" costVISPoint="12" />
+		<virtualItemStat slot="128" indexSub="13" itemId="80150" enchant="12" costVISPoint="8" />
 		<virtualItemStat slot="128" indexSub="14" itemId="80150" enchant="13" costVISPoint="12" />
 		<virtualItemStat slot="128" indexSub="15" itemId="80150" enchant="14" costVISPoint="12" />
 		<virtualItemStat slot="128" indexSub="16" itemId="80150" enchant="15" costVISPoint="12" />
@@ -177,7 +176,7 @@
 		<virtualItemStat slot="128" indexSub="30" itemId="80150" enchant="29" costVISPoint="12" />
 		<virtualItemStat slot="128" indexSub="31" itemId="80150" enchant="30" costVISPoint="12" />
 	</virtualItem>
-	<virtualItem indexMain="9">
+	<virtualItem indexMain="9"> <!-- Bloody Krishna Fighter -->
 		<virtualItemStat slot="16384" indexSub="1" itemId="80151" enchant="0" costVISPoint="4" />
 		<virtualItemStat slot="16384" indexSub="2" itemId="80151" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="16384" indexSub="3" itemId="80151" enchant="2" costVISPoint="1" />
@@ -190,7 +189,7 @@
 		<virtualItemStat slot="16384" indexSub="10" itemId="80151" enchant="9" costVISPoint="6" />
 		<virtualItemStat slot="16384" indexSub="11" itemId="80151" enchant="10" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="12" itemId="80151" enchant="11" costVISPoint="8" />
-		<virtualItemStat slot="16384" indexSub="13" itemId="80151" enchant="12" costVISPoint="12" />
+		<virtualItemStat slot="16384" indexSub="13" itemId="80151" enchant="12" costVISPoint="8" />
 		<virtualItemStat slot="16384" indexSub="14" itemId="80151" enchant="13" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="15" itemId="80151" enchant="14" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="16" itemId="80151" enchant="15" costVISPoint="12" />
@@ -210,7 +209,7 @@
 		<virtualItemStat slot="16384" indexSub="30" itemId="80151" enchant="29" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="31" itemId="80151" enchant="30" costVISPoint="12" />
 	</virtualItem>
-	<virtualItem indexMain="10">
+	<virtualItem indexMain="10"> <!-- Bloody Krishna Stormer -->
 		<virtualItemStat slot="16384" indexSub="1" itemId="80152" enchant="0" costVISPoint="4" />
 		<virtualItemStat slot="16384" indexSub="2" itemId="80152" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="16384" indexSub="3" itemId="80152" enchant="2" costVISPoint="1" />
@@ -223,7 +222,7 @@
 		<virtualItemStat slot="16384" indexSub="10" itemId="80152" enchant="9" costVISPoint="6" />
 		<virtualItemStat slot="16384" indexSub="11" itemId="80152" enchant="10" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="12" itemId="80152" enchant="11" costVISPoint="8" />
-		<virtualItemStat slot="16384" indexSub="13" itemId="80152" enchant="12" costVISPoint="12" />
+		<virtualItemStat slot="16384" indexSub="13" itemId="80152" enchant="12" costVISPoint="8" />
 		<virtualItemStat slot="16384" indexSub="14" itemId="80152" enchant="13" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="15" itemId="80152" enchant="14" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="16" itemId="80152" enchant="15" costVISPoint="12" />
@@ -243,7 +242,7 @@
 		<virtualItemStat slot="16384" indexSub="30" itemId="80152" enchant="29" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="31" itemId="80152" enchant="30" costVISPoint="12" />
 	</virtualItem>
-	<virtualItem indexMain="11">
+	<virtualItem indexMain="11"> <!-- Bloody Krishna Thrower -->
 		<virtualItemStat slot="16384" indexSub="1" itemId="80153" enchant="0" costVISPoint="4" />
 		<virtualItemStat slot="16384" indexSub="2" itemId="80153" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="16384" indexSub="3" itemId="80153" enchant="2" costVISPoint="1" />
@@ -256,7 +255,7 @@
 		<virtualItemStat slot="16384" indexSub="10" itemId="80153" enchant="9" costVISPoint="6" />
 		<virtualItemStat slot="16384" indexSub="11" itemId="80153" enchant="10" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="12" itemId="80153" enchant="11" costVISPoint="8" />
-		<virtualItemStat slot="16384" indexSub="13" itemId="80153" enchant="12" costVISPoint="12" />
+		<virtualItemStat slot="16384" indexSub="13" itemId="80153" enchant="12" costVISPoint="8" />
 		<virtualItemStat slot="16384" indexSub="14" itemId="80153" enchant="13" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="15" itemId="80153" enchant="14" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="16" itemId="80153" enchant="15" costVISPoint="12" />
@@ -276,7 +275,7 @@
 		<virtualItemStat slot="16384" indexSub="30" itemId="80153" enchant="29" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="31" itemId="80153" enchant="30" costVISPoint="12" />
 	</virtualItem>
-	<virtualItem indexMain="12">
+	<virtualItem indexMain="12"> <!-- Bloody Krishna Guardian -->
 		<virtualItemStat slot="16384" indexSub="1" itemId="80154" enchant="0" costVISPoint="4" />
 		<virtualItemStat slot="16384" indexSub="2" itemId="80154" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="16384" indexSub="3" itemId="80154" enchant="2" costVISPoint="1" />
@@ -289,7 +288,7 @@
 		<virtualItemStat slot="16384" indexSub="10" itemId="80154" enchant="9" costVISPoint="6" />
 		<virtualItemStat slot="16384" indexSub="11" itemId="80154" enchant="10" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="12" itemId="80154" enchant="11" costVISPoint="8" />
-		<virtualItemStat slot="16384" indexSub="13" itemId="80154" enchant="12" costVISPoint="12" />
+		<virtualItemStat slot="16384" indexSub="13" itemId="80154" enchant="12" costVISPoint="8" />
 		<virtualItemStat slot="16384" indexSub="14" itemId="80154" enchant="13" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="15" itemId="80154" enchant="14" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="16" itemId="80154" enchant="15" costVISPoint="12" />
@@ -309,7 +308,7 @@
 		<virtualItemStat slot="16384" indexSub="30" itemId="80154" enchant="29" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="31" itemId="80154" enchant="30" costVISPoint="12" />
 	</virtualItem>
-	<virtualItem indexMain="13">
+	<virtualItem indexMain="13"> <!-- Bloody Krishna Buster -->
 		<virtualItemStat slot="128" indexSub="1" itemId="80155" enchant="0" costVISPoint="4" />
 		<virtualItemStat slot="128" indexSub="2" itemId="80155" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="128" indexSub="3" itemId="80155" enchant="2" costVISPoint="1" />
@@ -322,7 +321,7 @@
 		<virtualItemStat slot="128" indexSub="10" itemId="80155" enchant="9" costVISPoint="6" />
 		<virtualItemStat slot="128" indexSub="11" itemId="80155" enchant="10" costVISPoint="12" />
 		<virtualItemStat slot="128" indexSub="12" itemId="80155" enchant="11" costVISPoint="8" />
-		<virtualItemStat slot="128" indexSub="13" itemId="80155" enchant="12" costVISPoint="12" />
+		<virtualItemStat slot="128" indexSub="13" itemId="80155" enchant="12" costVISPoint="8" />
 		<virtualItemStat slot="128" indexSub="14" itemId="80155" enchant="13" costVISPoint="12" />
 		<virtualItemStat slot="128" indexSub="15" itemId="80155" enchant="14" costVISPoint="12" />
 		<virtualItemStat slot="128" indexSub="16" itemId="80155" enchant="15" costVISPoint="12" />
@@ -342,7 +341,7 @@
 		<virtualItemStat slot="128" indexSub="30" itemId="80155" enchant="29" costVISPoint="12" />
 		<virtualItemStat slot="128" indexSub="31" itemId="80155" enchant="30" costVISPoint="12" />
 	</virtualItem>
-	<virtualItem indexMain="14">
+	<virtualItem indexMain="14"> <!-- Bloody Krishna Caster -->
 		<virtualItemStat slot="128" indexSub="1" itemId="80156" enchant="0" costVISPoint="4" />
 		<virtualItemStat slot="128" indexSub="2" itemId="80156" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="128" indexSub="3" itemId="80156" enchant="2" costVISPoint="1" />
@@ -355,7 +354,7 @@
 		<virtualItemStat slot="128" indexSub="10" itemId="80156" enchant="9" costVISPoint="6" />
 		<virtualItemStat slot="128" indexSub="11" itemId="80156" enchant="10" costVISPoint="12" />
 		<virtualItemStat slot="128" indexSub="12" itemId="80156" enchant="11" costVISPoint="8" />
-		<virtualItemStat slot="128" indexSub="13" itemId="80156" enchant="12" costVISPoint="12" />
+		<virtualItemStat slot="128" indexSub="13" itemId="80156" enchant="12" costVISPoint="8" />
 		<virtualItemStat slot="128" indexSub="14" itemId="80156" enchant="13" costVISPoint="12" />
 		<virtualItemStat slot="128" indexSub="15" itemId="80156" enchant="14" costVISPoint="12" />
 		<virtualItemStat slot="128" indexSub="16" itemId="80156" enchant="15" costVISPoint="12" />
@@ -375,7 +374,7 @@
 		<virtualItemStat slot="128" indexSub="30" itemId="80156" enchant="29" costVISPoint="12" />
 		<virtualItemStat slot="128" indexSub="31" itemId="80156" enchant="30" costVISPoint="12" />
 	</virtualItem>
-	<virtualItem indexMain="15">
+	<virtualItem indexMain="15"> <!-- Bloody Krishna Retributer -->
 		<virtualItemStat slot="16384" indexSub="1" itemId="80157" enchant="0" costVISPoint="4" />
 		<virtualItemStat slot="16384" indexSub="2" itemId="80157" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="16384" indexSub="3" itemId="80157" enchant="2" costVISPoint="1" />
@@ -388,7 +387,7 @@
 		<virtualItemStat slot="16384" indexSub="10" itemId="80157" enchant="9" costVISPoint="6" />
 		<virtualItemStat slot="16384" indexSub="11" itemId="80157" enchant="10" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="12" itemId="80157" enchant="11" costVISPoint="8" />
-		<virtualItemStat slot="16384" indexSub="13" itemId="80157" enchant="12" costVISPoint="12" />
+		<virtualItemStat slot="16384" indexSub="13" itemId="80157" enchant="12" costVISPoint="8" />
 		<virtualItemStat slot="16384" indexSub="14" itemId="80157" enchant="13" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="15" itemId="80157" enchant="14" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="16" itemId="80157" enchant="15" costVISPoint="12" />
@@ -408,7 +407,7 @@
 		<virtualItemStat slot="16384" indexSub="30" itemId="80157" enchant="29" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="31" itemId="80157" enchant="30" costVISPoint="12" />
 	</virtualItem>
-	<virtualItem indexMain="16">
+	<virtualItem indexMain="16"> <!-- Bloody Krishna Dual Swords -->
 		<virtualItemStat slot="16384" indexSub="1" itemId="80158" enchant="0" costVISPoint="4" />
 		<virtualItemStat slot="16384" indexSub="2" itemId="80158" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="16384" indexSub="3" itemId="80158" enchant="2" costVISPoint="1" />
@@ -421,7 +420,7 @@
 		<virtualItemStat slot="16384" indexSub="10" itemId="80158" enchant="9" costVISPoint="6" />
 		<virtualItemStat slot="16384" indexSub="11" itemId="80158" enchant="10" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="12" itemId="80158" enchant="11" costVISPoint="8" />
-		<virtualItemStat slot="16384" indexSub="13" itemId="80158" enchant="12" costVISPoint="12" />
+		<virtualItemStat slot="16384" indexSub="13" itemId="80158" enchant="12" costVISPoint="8" />
 		<virtualItemStat slot="16384" indexSub="14" itemId="80158" enchant="13" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="15" itemId="80158" enchant="14" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="16" itemId="80158" enchant="15" costVISPoint="12" />
@@ -441,7 +440,7 @@
 		<virtualItemStat slot="16384" indexSub="30" itemId="80158" enchant="29" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="31" itemId="80158" enchant="30" costVISPoint="12" />
 	</virtualItem>
-	<virtualItem indexMain="17">
+	<virtualItem indexMain="17"> <!-- Bloody Krishna Dual Daggers -->
 		<virtualItemStat slot="16384" indexSub="1" itemId="80159" enchant="0" costVISPoint="4" />
 		<virtualItemStat slot="16384" indexSub="2" itemId="80159" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="16384" indexSub="3" itemId="80159" enchant="2" costVISPoint="1" />
@@ -454,7 +453,7 @@
 		<virtualItemStat slot="16384" indexSub="10" itemId="80159" enchant="9" costVISPoint="6" />
 		<virtualItemStat slot="16384" indexSub="11" itemId="80159" enchant="10" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="12" itemId="80159" enchant="11" costVISPoint="8" />
-		<virtualItemStat slot="16384" indexSub="13" itemId="80159" enchant="12" costVISPoint="12" />
+		<virtualItemStat slot="16384" indexSub="13" itemId="80159" enchant="12" costVISPoint="8" />
 		<virtualItemStat slot="16384" indexSub="14" itemId="80159" enchant="13" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="15" itemId="80159" enchant="14" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="16" itemId="80159" enchant="15" costVISPoint="12" />
@@ -474,7 +473,7 @@
 		<virtualItemStat slot="16384" indexSub="30" itemId="80159" enchant="29" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="31" itemId="80159" enchant="30" costVISPoint="12" />
 	</virtualItem>
-	<virtualItem indexMain="18">
+	<virtualItem indexMain="18"> <!-- Bloody Krishna Dual Blunt Weapons -->
 		<virtualItemStat slot="16384" indexSub="1" itemId="80160" enchant="0" costVISPoint="4" />
 		<virtualItemStat slot="16384" indexSub="2" itemId="80160" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="16384" indexSub="3" itemId="80160" enchant="2" costVISPoint="1" />
@@ -487,7 +486,7 @@
 		<virtualItemStat slot="16384" indexSub="10" itemId="80160" enchant="9" costVISPoint="6" />
 		<virtualItemStat slot="16384" indexSub="11" itemId="80160" enchant="10" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="12" itemId="80160" enchant="11" costVISPoint="8" />
-		<virtualItemStat slot="16384" indexSub="13" itemId="80160" enchant="12" costVISPoint="12" />
+		<virtualItemStat slot="16384" indexSub="13" itemId="80160" enchant="12" costVISPoint="8" />
 		<virtualItemStat slot="16384" indexSub="14" itemId="80160" enchant="13" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="15" itemId="80160" enchant="14" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="16" itemId="80160" enchant="15" costVISPoint="12" />
@@ -507,8 +506,7 @@
 		<virtualItemStat slot="16384" indexSub="30" itemId="80160" enchant="29" costVISPoint="12" />
 		<virtualItemStat slot="16384" indexSub="31" itemId="80160" enchant="30" costVISPoint="12" />
 	</virtualItem>
-	<!-- ARMORS -->
-	<virtualItem indexMain="19">
+	<virtualItem indexMain="19"> <!-- Enchanted Leviathan Shield -->
 		<virtualItemStat slot="256" indexSub="1" itemId="80194" enchant="0" costVISPoint="2" />
 		<virtualItemStat slot="256" indexSub="2" itemId="80194" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="256" indexSub="3" itemId="80194" enchant="2" costVISPoint="1" />
@@ -523,7 +521,7 @@
 		<virtualItemStat slot="256" indexSub="12" itemId="80194" enchant="11" costVISPoint="8" />
 		<virtualItemStat slot="256" indexSub="13" itemId="80194" enchant="12" costVISPoint="8" />
 	</virtualItem>
-	<virtualItem indexMain="20">
+	<virtualItem indexMain="20"> <!-- Enhanced Leviathan Sigil -->
 		<virtualItemStat slot="256" indexSub="1" itemId="80319" enchant="0" costVISPoint="2" />
 		<virtualItemStat slot="256" indexSub="2" itemId="80319" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="256" indexSub="3" itemId="80319" enchant="2" costVISPoint="1" />
@@ -538,7 +536,7 @@
 		<virtualItemStat slot="256" indexSub="12" itemId="80319" enchant="11" costVISPoint="8" />
 		<virtualItemStat slot="256" indexSub="13" itemId="80319" enchant="12" costVISPoint="8" />
 	</virtualItem>
-	<virtualItem indexMain="21">
+	<virtualItem indexMain="21"> <!-- Bloody Leviathan Helmet -->
 		<virtualItemStat slot="64" indexSub="1" itemId="80205" enchant="0" costVISPoint="2" />
 		<virtualItemStat slot="64" indexSub="2" itemId="80205" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="64" indexSub="3" itemId="80205" enchant="2" costVISPoint="1" />
@@ -553,7 +551,7 @@
 		<virtualItemStat slot="64" indexSub="12" itemId="80205" enchant="11" costVISPoint="8" />
 		<virtualItemStat slot="64" indexSub="13" itemId="80205" enchant="12" costVISPoint="8" />
 	</virtualItem>
-	<virtualItem indexMain="22">
+	<virtualItem indexMain="22"> <!-- Bloody Leviathan Leather Helmet -->
 		<virtualItemStat slot="64" indexSub="1" itemId="80210" enchant="0" costVISPoint="2" />
 		<virtualItemStat slot="64" indexSub="2" itemId="80210" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="64" indexSub="3" itemId="80210" enchant="2" costVISPoint="1" />
@@ -568,7 +566,7 @@
 		<virtualItemStat slot="64" indexSub="12" itemId="80210" enchant="11" costVISPoint="8" />
 		<virtualItemStat slot="64" indexSub="13" itemId="80210" enchant="12" costVISPoint="8" />
 	</virtualItem>
-	<virtualItem indexMain="23">
+	<virtualItem indexMain="23"> <!-- Bloody Leviathan Circlet -->
 		<virtualItemStat slot="64" indexSub="1" itemId="80215" enchant="0" costVISPoint="2" />
 		<virtualItemStat slot="64" indexSub="2" itemId="80215" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="64" indexSub="3" itemId="80215" enchant="2" costVISPoint="1" />
@@ -583,7 +581,7 @@
 		<virtualItemStat slot="64" indexSub="12" itemId="80215" enchant="11" costVISPoint="8" />
 		<virtualItemStat slot="64" indexSub="13" itemId="80215" enchant="12" costVISPoint="8" />
 	</virtualItem>
-	<virtualItem indexMain="24">
+	<virtualItem indexMain="24"> <!-- Bloody Leviathan Breastplate -->
 		<virtualItemStat slot="1024" indexSub="1" itemId="80206" enchant="0" costVISPoint="2" />
 		<virtualItemStat slot="1024" indexSub="2" itemId="80206" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="1024" indexSub="3" itemId="80206" enchant="2" costVISPoint="1" />
@@ -598,7 +596,7 @@
 		<virtualItemStat slot="1024" indexSub="12" itemId="80206" enchant="11" costVISPoint="8" />
 		<virtualItemStat slot="1024" indexSub="13" itemId="80206" enchant="12" costVISPoint="8" />
 	</virtualItem>
-	<virtualItem indexMain="25">
+	<virtualItem indexMain="25"> <!-- Bloody Leviathan Leather Armor -->
 		<virtualItemStat slot="1024" indexSub="1" itemId="80211" enchant="0" costVISPoint="2" />
 		<virtualItemStat slot="1024" indexSub="2" itemId="80211" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="1024" indexSub="3" itemId="80211" enchant="2" costVISPoint="1" />
@@ -613,7 +611,7 @@
 		<virtualItemStat slot="1024" indexSub="12" itemId="80211" enchant="11" costVISPoint="8" />
 		<virtualItemStat slot="1024" indexSub="13" itemId="80211" enchant="12" costVISPoint="8" />
 	</virtualItem>
-	<virtualItem indexMain="26">
+	<virtualItem indexMain="26"> <!-- Bloody Leviathan Tunic -->
 		<virtualItemStat slot="1024" indexSub="1" itemId="80216" enchant="0" costVISPoint="2" />
 		<virtualItemStat slot="1024" indexSub="2" itemId="80216" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="1024" indexSub="3" itemId="80216" enchant="2" costVISPoint="1" />
@@ -628,7 +626,7 @@
 		<virtualItemStat slot="1024" indexSub="12" itemId="80216" enchant="11" costVISPoint="8" />
 		<virtualItemStat slot="1024" indexSub="13" itemId="80216" enchant="12" costVISPoint="8" />
 	</virtualItem>
-	<virtualItem indexMain="27">
+	<virtualItem indexMain="27"> <!-- Bloody Leviathan Gaiters -->
 		<virtualItemStat slot="2048" indexSub="1" itemId="80207" enchant="0" costVISPoint="2" />
 		<virtualItemStat slot="2048" indexSub="2" itemId="80207" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="2048" indexSub="3" itemId="80207" enchant="2" costVISPoint="1" />
@@ -643,7 +641,7 @@
 		<virtualItemStat slot="2048" indexSub="12" itemId="80207" enchant="11" costVISPoint="8" />
 		<virtualItemStat slot="2048" indexSub="13" itemId="80207" enchant="12" costVISPoint="8" />
 	</virtualItem>
-	<virtualItem indexMain="28">
+	<virtualItem indexMain="28"> <!-- Bloody Leviathan Leather Leggings -->
 		<virtualItemStat slot="2048" indexSub="1" itemId="80212" enchant="0" costVISPoint="2" />
 		<virtualItemStat slot="2048" indexSub="2" itemId="80212" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="2048" indexSub="3" itemId="80212" enchant="2" costVISPoint="1" />
@@ -658,7 +656,7 @@
 		<virtualItemStat slot="2048" indexSub="12" itemId="80212" enchant="11" costVISPoint="8" />
 		<virtualItemStat slot="2048" indexSub="13" itemId="80212" enchant="12" costVISPoint="8" />
 	</virtualItem>
-	<virtualItem indexMain="29">
+	<virtualItem indexMain="29"> <!-- Bloody Leviathan Stockings -->
 		<virtualItemStat slot="2048" indexSub="1" itemId="80217" enchant="0" costVISPoint="2" />
 		<virtualItemStat slot="2048" indexSub="2" itemId="80217" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="2048" indexSub="3" itemId="80217" enchant="2" costVISPoint="1" />
@@ -673,7 +671,7 @@
 		<virtualItemStat slot="2048" indexSub="12" itemId="80217" enchant="11" costVISPoint="8" />
 		<virtualItemStat slot="2048" indexSub="13" itemId="80217" enchant="12" costVISPoint="8" />
 	</virtualItem>
-	<virtualItem indexMain="30">
+	<virtualItem indexMain="30"> <!-- Bloody Leviathan Gauntlets -->
 		<virtualItemStat slot="512" indexSub="1" itemId="80208" enchant="0" costVISPoint="2" />
 		<virtualItemStat slot="512" indexSub="2" itemId="80208" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="512" indexSub="3" itemId="80208" enchant="2" costVISPoint="1" />
@@ -688,7 +686,7 @@
 		<virtualItemStat slot="512" indexSub="12" itemId="80208" enchant="11" costVISPoint="8" />
 		<virtualItemStat slot="512" indexSub="13" itemId="80208" enchant="12" costVISPoint="8" />
 	</virtualItem>
-	<virtualItem indexMain="31">
+	<virtualItem indexMain="31"> <!-- Bloody Leviathan Leather Gloves -->
 		<virtualItemStat slot="512" indexSub="1" itemId="80213" enchant="0" costVISPoint="2" />
 		<virtualItemStat slot="512" indexSub="2" itemId="80213" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="512" indexSub="3" itemId="80213" enchant="2" costVISPoint="1" />
@@ -703,7 +701,7 @@
 		<virtualItemStat slot="512" indexSub="12" itemId="80213" enchant="11" costVISPoint="8" />
 		<virtualItemStat slot="512" indexSub="13" itemId="80213" enchant="12" costVISPoint="8" />
 	</virtualItem>
-	<virtualItem indexMain="32">
+	<virtualItem indexMain="32"> <!-- Bloody Leviathan Gloves -->
 		<virtualItemStat slot="512" indexSub="1" itemId="80218" enchant="0" costVISPoint="2" />
 		<virtualItemStat slot="512" indexSub="2" itemId="80218" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="512" indexSub="3" itemId="80218" enchant="2" costVISPoint="1" />
@@ -718,7 +716,7 @@
 		<virtualItemStat slot="512" indexSub="12" itemId="80218" enchant="11" costVISPoint="8" />
 		<virtualItemStat slot="512" indexSub="13" itemId="80218" enchant="12" costVISPoint="8" />
 	</virtualItem>
-	<virtualItem indexMain="33">
+	<virtualItem indexMain="33"> <!-- Bloody Leviathan Boots -->
 		<virtualItemStat slot="4096" indexSub="1" itemId="80209" enchant="0" costVISPoint="2" />
 		<virtualItemStat slot="4096" indexSub="2" itemId="80209" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="4096" indexSub="3" itemId="80209" enchant="2" costVISPoint="1" />
@@ -733,7 +731,7 @@
 		<virtualItemStat slot="4096" indexSub="12" itemId="80209" enchant="11" costVISPoint="8" />
 		<virtualItemStat slot="4096" indexSub="13" itemId="80209" enchant="12" costVISPoint="8" />
 	</virtualItem>
-	<virtualItem indexMain="34">
+	<virtualItem indexMain="34"> <!-- Bloody Leviathan Leather Boots -->
 		<virtualItemStat slot="4096" indexSub="1" itemId="80214" enchant="0" costVISPoint="2" />
 		<virtualItemStat slot="4096" indexSub="2" itemId="80214" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="4096" indexSub="3" itemId="80214" enchant="2" costVISPoint="1" />
@@ -748,7 +746,7 @@
 		<virtualItemStat slot="4096" indexSub="12" itemId="80214" enchant="11" costVISPoint="8" />
 		<virtualItemStat slot="4096" indexSub="13" itemId="80214" enchant="12" costVISPoint="8" />
 	</virtualItem>
-	<virtualItem indexMain="35">
+	<virtualItem indexMain="35"> <!-- Bloody Leviathan Shoes -->
 		<virtualItemStat slot="4096" indexSub="1" itemId="80219" enchant="0" costVISPoint="2" />
 		<virtualItemStat slot="4096" indexSub="2" itemId="80219" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="4096" indexSub="3" itemId="80219" enchant="2" costVISPoint="1" />
@@ -763,8 +761,7 @@
 		<virtualItemStat slot="4096" indexSub="12" itemId="80219" enchant="11" costVISPoint="8" />
 		<virtualItemStat slot="4096" indexSub="13" itemId="80219" enchant="12" costVISPoint="8" />
 	</virtualItem>
-	<!-- CLOAKS -->
-	<virtualItem indexMain="36">
+	<virtualItem indexMain="36"> <!-- Elmoreden Cloak -->
 		<virtualItemStat slot="8192" indexSub="1" itemId="28585" enchant="0" costVISPoint="12" />
 		<virtualItemStat slot="8192" indexSub="2" itemId="28585" enchant="1" costVISPoint="14" />
 		<virtualItemStat slot="8192" indexSub="3" itemId="28585" enchant="2" costVISPoint="14" />
@@ -777,7 +774,7 @@
 		<virtualItemStat slot="8192" indexSub="10" itemId="28585" enchant="9" costVISPoint="50" />
 		<virtualItemStat slot="8192" indexSub="11" itemId="28585" enchant="10" costVISPoint="50" />
 	</virtualItem>
-	<virtualItem indexMain="37">
+	<virtualItem indexMain="37"> <!-- Aden Cloak -->
 		<virtualItemStat slot="8192" indexSub="1" itemId="28586" enchant="0" costVISPoint="12" />
 		<virtualItemStat slot="8192" indexSub="2" itemId="28586" enchant="1" costVISPoint="14" />
 		<virtualItemStat slot="8192" indexSub="3" itemId="28586" enchant="2" costVISPoint="14" />
@@ -790,7 +787,7 @@
 		<virtualItemStat slot="8192" indexSub="10" itemId="28586" enchant="9" costVISPoint="50" />
 		<virtualItemStat slot="8192" indexSub="11" itemId="28586" enchant="10" costVISPoint="50" />
 	</virtualItem>
-	<virtualItem indexMain="38">
+	<virtualItem indexMain="38"> <!-- Elmore Cloak -->
 		<virtualItemStat slot="8192" indexSub="1" itemId="28587" enchant="0" costVISPoint="12" />
 		<virtualItemStat slot="8192" indexSub="2" itemId="28587" enchant="1" costVISPoint="14" />
 		<virtualItemStat slot="8192" indexSub="3" itemId="28587" enchant="2" costVISPoint="14" />
@@ -803,7 +800,7 @@
 		<virtualItemStat slot="8192" indexSub="10" itemId="28587" enchant="9" costVISPoint="50" />
 		<virtualItemStat slot="8192" indexSub="11" itemId="28587" enchant="10" costVISPoint="50" />
 	</virtualItem>
-	<virtualItem indexMain="39">
+	<virtualItem indexMain="39"> <!-- Ferios Cloak -->
 		<virtualItemStat slot="8192" indexSub="1" itemId="28588" enchant="0" costVISPoint="12" />
 		<virtualItemStat slot="8192" indexSub="2" itemId="28588" enchant="1" costVISPoint="14" />
 		<virtualItemStat slot="8192" indexSub="3" itemId="28588" enchant="2" costVISPoint="14" />
@@ -816,8 +813,7 @@
 		<virtualItemStat slot="8192" indexSub="10" itemId="28588" enchant="9" costVISPoint="50" />
 		<virtualItemStat slot="8192" indexSub="11" itemId="28588" enchant="10" costVISPoint="50" />
 	</virtualItem>
-	<!-- SHIRTS -->
-	<virtualItem indexMain="40">
+	<virtualItem indexMain="40"> <!-- Dragon Leather Shirt -->
 		<virtualItemStat slot="1" indexSub="1" itemId="48492" enchant="0" costVISPoint="40" />
 		<virtualItemStat slot="1" indexSub="2" itemId="48492" enchant="1" costVISPoint="10" />
 		<virtualItemStat slot="1" indexSub="3" itemId="48492" enchant="2" costVISPoint="10" />
@@ -831,12 +827,10 @@
 		<virtualItemStat slot="1" indexSub="11" itemId="48493" enchant="4" costVISPoint="40" />
 		<virtualItemStat slot="1" indexSub="12" itemId="48493" enchant="5" costVISPoint="50" />
 	</virtualItem>
-	<!-- RULER BELT -->
-	<virtualItem indexMain="41">
+	<virtualItem indexMain="41"> <!-- Ruler's Authority -->
 		<virtualItemStat slot="268435456" indexSub="1" itemId="35564" enchant="0" costVISPoint="700" />
 	</virtualItem>
-	<!-- CIRCLETS -->
-	<virtualItem indexMain="42">
+	<virtualItem indexMain="42"> <!-- Noble Warrior's Circlet -->
 		<virtualItemStat slot="262144" indexSub="1" itemId="48203" enchant="0" costVISPoint="10" />
 		<virtualItemStat slot="262144" indexSub="2" itemId="48203" enchant="1" costVISPoint="20" />
 		<virtualItemStat slot="262144" indexSub="3" itemId="48203" enchant="2" costVISPoint="10" />
@@ -850,7 +844,7 @@
 		<virtualItemStat slot="262144" indexSub="11" itemId="48204" enchant="4" costVISPoint="50" />
 		<virtualItemStat slot="262144" indexSub="12" itemId="48204" enchant="5" costVISPoint="60" />
 	</virtualItem>
-	<virtualItem indexMain="43">
+	<virtualItem indexMain="43"> <!-- Noble Wizard's Circlet -->
 		<virtualItemStat slot="262144" indexSub="1" itemId="48206" enchant="0" costVISPoint="10" />
 		<virtualItemStat slot="262144" indexSub="2" itemId="48206" enchant="1" costVISPoint="20" />
 		<virtualItemStat slot="262144" indexSub="3" itemId="48206" enchant="2" costVISPoint="10" />
@@ -864,7 +858,7 @@
 		<virtualItemStat slot="262144" indexSub="11" itemId="48207" enchant="4" costVISPoint="50" />
 		<virtualItemStat slot="262144" indexSub="12" itemId="48207" enchant="5" costVISPoint="60" />
 	</virtualItem>
-	<virtualItem indexMain="44">
+	<virtualItem indexMain="44"> <!-- Noble Knight's Circlet -->
 		<virtualItemStat slot="262144" indexSub="1" itemId="48209" enchant="0" costVISPoint="10" />
 		<virtualItemStat slot="262144" indexSub="2" itemId="48209" enchant="1" costVISPoint="20" />
 		<virtualItemStat slot="262144" indexSub="3" itemId="48209" enchant="2" costVISPoint="10" />
@@ -878,8 +872,7 @@
 		<virtualItemStat slot="262144" indexSub="11" itemId="48210" enchant="4" costVISPoint="50" />
 		<virtualItemStat slot="262144" indexSub="12" itemId="48210" enchant="5" costVISPoint="60" />
 	</virtualItem>
-	<!-- KALIEL BRACELETS -->
-	<virtualItem indexMain="45">
+	<virtualItem indexMain="45"> <!-- Kaliel's Greater Bracelet -->
 		<virtualItemStat slot="1048576" indexSub="1" itemId="80836" enchant="0" costVISPoint="40" />
 		<virtualItemStat slot="1048576" indexSub="2" itemId="80836" enchant="1" costVISPoint="10" />
 		<virtualItemStat slot="1048576" indexSub="3" itemId="80836" enchant="2" costVISPoint="12" />
@@ -893,8 +886,7 @@
 		<virtualItemStat slot="1048576" indexSub="11" itemId="80837" enchant="4" costVISPoint="36" />
 		<virtualItemStat slot="1048576" indexSub="12" itemId="80837" enchant="5" costVISPoint="50" />
 	</virtualItem>
-	<!-- SUPERIOR SEED BRACELETS -->
-	<virtualItem indexMain="46">
+	<virtualItem indexMain="46"> <!-- Superior Seed Bracelet Lv. 1 -->
 		<virtualItemStat slot="2097152" indexSub="1" itemId="48064" enchant="0" costVISPoint="50" />
 		<virtualItemStat slot="2097152" indexSub="2" itemId="48575" enchant="0" costVISPoint="50" />
 		<virtualItemStat slot="2097152" indexSub="3" itemId="48576" enchant="0" costVISPoint="50" />
@@ -905,8 +897,7 @@
 		<virtualItemStat slot="2097152" indexSub="8" itemId="48577" enchant="4" costVISPoint="20" />
 		<virtualItemStat slot="2097152" indexSub="9" itemId="48577" enchant="5" costVISPoint="20" />
 	</virtualItem>
-	<!-- LA VIE EN ROSE'S BROOCH -->
-	<virtualItem indexMain="47">
+	<virtualItem indexMain="47"> <!-- Enhanced La Vie En Rose's Brooch -->
 		<virtualItemStat slot="536870912" indexSub="1" itemId="29546" enchant="0" costVISPoint="40" />
 		<virtualItemStat slot="536870912" indexSub="2" itemId="29546" enchant="1" costVISPoint="10" />
 		<virtualItemStat slot="536870912" indexSub="3" itemId="29546" enchant="2" costVISPoint="12" />
@@ -920,8 +911,7 @@
 		<virtualItemStat slot="536870912" indexSub="11" itemId="29547" enchant="4" costVISPoint="32" />
 		<virtualItemStat slot="536870912" indexSub="12" itemId="29547" enchant="5" costVISPoint="46" />
 	</virtualItem>
-	<!-- AGATHION CHARMS -->
-	<virtualItem indexMain="48">
+	<virtualItem indexMain="48"> <!-- Agathion Virgo Charm -->
 		<virtualItemStat slot="68719476736" indexSub="1" itemId="48048" enchant="0" costVISPoint="2" />
 		<virtualItemStat slot="68719476736" indexSub="2" itemId="48048" enchant="1" costVISPoint="4" />
 		<virtualItemStat slot="68719476736" indexSub="3" itemId="48048" enchant="2" costVISPoint="6" />
@@ -934,7 +924,7 @@
 		<virtualItemStat slot="68719476736" indexSub="10" itemId="48048" enchant="9" costVISPoint="50" />
 		<virtualItemStat slot="68719476736" indexSub="11" itemId="48048" enchant="10" costVISPoint="50" />
 	</virtualItem>
-	<virtualItem indexMain="49">
+	<virtualItem indexMain="49"> <!-- Agathion Capricorn Charm -->
 		<virtualItemStat slot="68719476736" indexSub="1" itemId="48049" enchant="0" costVISPoint="2" />
 		<virtualItemStat slot="68719476736" indexSub="2" itemId="48049" enchant="1" costVISPoint="4" />
 		<virtualItemStat slot="68719476736" indexSub="3" itemId="48049" enchant="2" costVISPoint="6" />
@@ -947,7 +937,7 @@
 		<virtualItemStat slot="68719476736" indexSub="10" itemId="48049" enchant="9" costVISPoint="50" />
 		<virtualItemStat slot="68719476736" indexSub="11" itemId="48049" enchant="10" costVISPoint="50" />
 	</virtualItem>
-	<virtualItem indexMain="59">
+	<virtualItem indexMain="59"> <!-- Agathion Cancer Charm -->
 		<virtualItemStat slot="68719476736" indexSub="1" itemId="48059" enchant="0" costVISPoint="2" />
 		<virtualItemStat slot="68719476736" indexSub="2" itemId="48059" enchant="1" costVISPoint="4" />
 		<virtualItemStat slot="68719476736" indexSub="3" itemId="48059" enchant="2" costVISPoint="6" />
@@ -960,8 +950,7 @@
 		<virtualItemStat slot="68719476736" indexSub="10" itemId="48059" enchant="9" costVISPoint="50" />
 		<virtualItemStat slot="68719476736" indexSub="11" itemId="48059" enchant="10" costVISPoint="50" />
 	</virtualItem>
-	<!-- TALISMAN OF PROTECTION -->
-	<virtualItem indexMain="65">
+	<virtualItem indexMain="65"> <!-- Talisman of Protection Lv. 1 -->
 		<virtualItemStat slot="4194304" indexSub="1" itemId="80637" enchant="0" costVISPoint="10" />
 		<virtualItemStat slot="4194304" indexSub="2" itemId="80638" enchant="0" costVISPoint="10" />
 		<virtualItemStat slot="4194304" indexSub="3" itemId="80639" enchant="0" costVISPoint="15" />
@@ -973,8 +962,7 @@
 		<virtualItemStat slot="4194304" indexSub="9" itemId="80645" enchant="0" costVISPoint="30" />
 		<virtualItemStat slot="4194304" indexSub="10" itemId="80646" enchant="0" costVISPoint="30" />
 	</virtualItem>
-	<!-- BROOCH JEWELS -->
-	<virtualItem indexMain="66">
+	<virtualItem indexMain="66"> <!-- Red Cat's Eye Lv. 1 -->
 		<virtualItemStat slot="1073741824" indexSub="1" itemId="47677" enchant="0" costVISPoint="4" />
 		<virtualItemStat slot="1073741824" indexSub="2" itemId="47678" enchant="0" costVISPoint="4" />
 		<virtualItemStat slot="1073741824" indexSub="3" itemId="47679" enchant="0" costVISPoint="4" />
@@ -986,7 +974,7 @@
 		<virtualItemStat slot="1073741824" indexSub="9" itemId="48817" enchant="0" costVISPoint="26" />
 		<virtualItemStat slot="1073741824" indexSub="10" itemId="48818" enchant="0" costVISPoint="26" />
 	</virtualItem>
-	<virtualItem indexMain="67">
+	<virtualItem indexMain="67"> <!-- Blue Cat's Eye Lv. 1 -->
 		<virtualItemStat slot="1073741824" indexSub="1" itemId="47682" enchant="0" costVISPoint="4" />
 		<virtualItemStat slot="1073741824" indexSub="2" itemId="47683" enchant="0" costVISPoint="4" />
 		<virtualItemStat slot="1073741824" indexSub="3" itemId="47684" enchant="0" costVISPoint="4" />
@@ -998,7 +986,7 @@
 		<virtualItemStat slot="1073741824" indexSub="9" itemId="48821" enchant="0" costVISPoint="26" />
 		<virtualItemStat slot="1073741824" indexSub="10" itemId="48822" enchant="0" costVISPoint="26" />
 	</virtualItem>
-	<virtualItem indexMain="68">
+	<virtualItem indexMain="68"> <!-- Diamond Lv. 1 -->
 		<virtualItemStat slot="1073741824" indexSub="1" itemId="38890" enchant="0" costVISPoint="4" />
 		<virtualItemStat slot="1073741824" indexSub="2" itemId="38891" enchant="0" costVISPoint="4" />
 		<virtualItemStat slot="1073741824" indexSub="3" itemId="38892" enchant="0" costVISPoint="4" />
@@ -1010,7 +998,7 @@
 		<virtualItemStat slot="1073741824" indexSub="9" itemId="48797" enchant="0" costVISPoint="26" />
 		<virtualItemStat slot="1073741824" indexSub="10" itemId="48798" enchant="0" costVISPoint="26" />
 	</virtualItem>
-	<virtualItem indexMain="69">
+	<virtualItem indexMain="69"> <!-- Vital Stone Lv. 1 -->
 		<virtualItemStat slot="1073741824" indexSub="1" itemId="46670" enchant="0" costVISPoint="4" />
 		<virtualItemStat slot="1073741824" indexSub="2" itemId="46671" enchant="0" costVISPoint="4" />
 		<virtualItemStat slot="1073741824" indexSub="3" itemId="46672" enchant="0" costVISPoint="4" />
@@ -1022,8 +1010,7 @@
 		<virtualItemStat slot="1073741824" indexSub="9" itemId="48805" enchant="0" costVISPoint="26" />
 		<virtualItemStat slot="1073741824" indexSub="10" itemId="48806" enchant="0" costVISPoint="26" />
 	</virtualItem>
-	<!-- ITEM SA'S -->
-	<virtualItem indexMain="70">
+	<virtualItem indexMain="70"> <!-- Illusory Might: Kain's Soul Crystal - Lv. 1 -->
 		<virtualItemStat slot="0" indexSub="1" itemId="29673" enchant="1" costVISPoint="70" />
 		<virtualItemStat slot="0" indexSub="2" itemId="29673" enchant="2" costVISPoint="70" />
 		<virtualItemStat slot="0" indexSub="3" itemId="29673" enchant="3" costVISPoint="80" />
@@ -1032,7 +1019,7 @@
 		<virtualItemStat slot="0" indexSub="6" itemId="29673" enchant="6" costVISPoint="80" />
 		<virtualItemStat slot="0" indexSub="7" itemId="29673" enchant="7" costVISPoint="80" />
 	</virtualItem>
-	<virtualItem indexMain="71">
+	<virtualItem indexMain="71"> <!-- Illusory Fire: Kain's Soul Crystal - Lv. 1 -->
 		<virtualItemStat slot="0" indexSub="1" itemId="29674" enchant="1" costVISPoint="70" />
 		<virtualItemStat slot="0" indexSub="2" itemId="29674" enchant="2" costVISPoint="70" />
 		<virtualItemStat slot="0" indexSub="3" itemId="29674" enchant="3" costVISPoint="80" />
@@ -1041,7 +1028,7 @@
 		<virtualItemStat slot="0" indexSub="6" itemId="29674" enchant="6" costVISPoint="80" />
 		<virtualItemStat slot="0" indexSub="7" itemId="29674" enchant="7" costVISPoint="80" />
 	</virtualItem>
-	<virtualItem indexMain="72">
+	<virtualItem indexMain="72"> <!-- Illusory Empower: Mermoden's Soul Crystal - Lv. 1 -->
 		<virtualItemStat slot="0" indexSub="1" itemId="29675" enchant="1" costVISPoint="70" />
 		<virtualItemStat slot="0" indexSub="2" itemId="29675" enchant="2" costVISPoint="70" />
 		<virtualItemStat slot="0" indexSub="3" itemId="29675" enchant="3" costVISPoint="80" />
@@ -1050,7 +1037,7 @@
 		<virtualItemStat slot="0" indexSub="6" itemId="29675" enchant="6" costVISPoint="80" />
 		<virtualItemStat slot="0" indexSub="7" itemId="29675" enchant="7" costVISPoint="80" />
 	</virtualItem>
-	<virtualItem indexMain="73">
+	<virtualItem indexMain="73"> <!-- Illusory Mystic: Mermoden's Soul Crystal - Lv. 1 -->
 		<virtualItemStat slot="0" indexSub="1" itemId="29676" enchant="1" costVISPoint="70" />
 		<virtualItemStat slot="0" indexSub="2" itemId="29676" enchant="2" costVISPoint="70" />
 		<virtualItemStat slot="0" indexSub="3" itemId="29676" enchant="3" costVISPoint="80" />
@@ -1059,71 +1046,69 @@
 		<virtualItemStat slot="0" indexSub="6" itemId="29676" enchant="6" costVISPoint="80" />
 		<virtualItemStat slot="0" indexSub="7" itemId="29676" enchant="7" costVISPoint="80" />
 	</virtualItem>
-	<!-- ITEM AUGMENTS -->
-	<virtualItem indexMain="74">
+	<virtualItem indexMain="74"> <!-- Illusory Superior Augment Effect: P. Critical Damage -->
 		<virtualItemStat slot="0" indexSub="1" itemId="29677" enchant="1" costVISPoint="100" />
 		<virtualItemStat slot="0" indexSub="2" itemId="29677" enchant="2" costVISPoint="100" />
 		<virtualItemStat slot="0" indexSub="3" itemId="29677" enchant="3" costVISPoint="100" />
 		<virtualItemStat slot="0" indexSub="4" itemId="29677" enchant="4" costVISPoint="100" />
 		<virtualItemStat slot="0" indexSub="5" itemId="29677" enchant="5" costVISPoint="100" />
 	</virtualItem>
-	<virtualItem indexMain="75">
+	<virtualItem indexMain="75"> <!-- Illusory Superior Augment Effect: P. Skill Critical Damage -->
 		<virtualItemStat slot="0" indexSub="1" itemId="29678" enchant="1" costVISPoint="100" />
 		<virtualItemStat slot="0" indexSub="2" itemId="29678" enchant="2" costVISPoint="100" />
 		<virtualItemStat slot="0" indexSub="3" itemId="29678" enchant="3" costVISPoint="100" />
 		<virtualItemStat slot="0" indexSub="4" itemId="29678" enchant="4" costVISPoint="100" />
 		<virtualItemStat slot="0" indexSub="5" itemId="29678" enchant="5" costVISPoint="100" />
 	</virtualItem>
-	<virtualItem indexMain="76">
+	<virtualItem indexMain="76"> <!-- Illusory Superior Augment Effect: M. Skill Critical Damage -->
 		<virtualItemStat slot="0" indexSub="1" itemId="29679" enchant="1" costVISPoint="100" />
 		<virtualItemStat slot="0" indexSub="2" itemId="29679" enchant="2" costVISPoint="100" />
 		<virtualItemStat slot="0" indexSub="3" itemId="29679" enchant="3" costVISPoint="100" />
 		<virtualItemStat slot="0" indexSub="4" itemId="29679" enchant="4" costVISPoint="100" />
 		<virtualItemStat slot="0" indexSub="5" itemId="29679" enchant="5" costVISPoint="100" />
 	</virtualItem>
-	<virtualItem indexMain="77">
-		<virtualItemStat slot="0" indexSub="1" itemId="29680" enchant="1" costVISPoint="200" />
-		<virtualItemStat slot="0" indexSub="2" itemId="29680" enchant="2" costVISPoint="200" />
+	<virtualItem indexMain="77"> <!-- Illusory Red Cat's Eye Augmentation -->
+		<virtualItemStat slot="0" indexSub="1" itemId="29680" enchant="1" costVISPoint="120" />
+		<virtualItemStat slot="0" indexSub="2" itemId="29680" enchant="2" costVISPoint="180" />
 		<virtualItemStat slot="0" indexSub="3" itemId="29680" enchant="3" costVISPoint="200" />
 	</virtualItem>
-	<virtualItem indexMain="78">
-		<virtualItemStat slot="0" indexSub="1" itemId="29681" enchant="1" costVISPoint="200" />
-		<virtualItemStat slot="0" indexSub="2" itemId="29681" enchant="2" costVISPoint="200" />
+	<virtualItem indexMain="78"> <!-- Illusory Blue Cat's Eye Augmentation -->
+		<virtualItemStat slot="0" indexSub="1" itemId="29681" enchant="1" costVISPoint="120" />
+		<virtualItemStat slot="0" indexSub="2" itemId="29681" enchant="2" costVISPoint="180" />
 		<virtualItemStat slot="0" indexSub="3" itemId="29681" enchant="3" costVISPoint="200" />
 	</virtualItem>
-	<virtualItem indexMain="79">
-		<virtualItemStat slot="0" indexSub="1" itemId="29682" enchant="1" costVISPoint="200" />
-		<virtualItemStat slot="0" indexSub="2" itemId="29682" enchant="2" costVISPoint="200" />
+	<virtualItem indexMain="79"> <!-- Illusory Ruby Augmentation -->
+		<virtualItemStat slot="0" indexSub="1" itemId="29682" enchant="1" costVISPoint="120" />
+		<virtualItemStat slot="0" indexSub="2" itemId="29682" enchant="2" costVISPoint="180" />
 		<virtualItemStat slot="0" indexSub="3" itemId="29682" enchant="3" costVISPoint="200" />
 	</virtualItem>
-	<virtualItem indexMain="80">
-		<virtualItemStat slot="0" indexSub="1" itemId="29683" enchant="1" costVISPoint="200" />
-		<virtualItemStat slot="0" indexSub="2" itemId="29683" enchant="2" costVISPoint="200" />
+	<virtualItem indexMain="80"> <!-- Illusory Sapphire Augmentation -->
+		<virtualItemStat slot="0" indexSub="1" itemId="29683" enchant="1" costVISPoint="120" />
+		<virtualItemStat slot="0" indexSub="2" itemId="29683" enchant="2" costVISPoint="180" />
 		<virtualItemStat slot="0" indexSub="3" itemId="29683" enchant="3" costVISPoint="200" />
 	</virtualItem>
-	<virtualItem indexMain="81">
+	<virtualItem indexMain="81"> <!-- Illusory Artifact Book Augmentation: Basic Attack Power -->
 		<virtualItemStat slot="0" indexSub="1" itemId="29684" enchant="1" costVISPoint="100" />
 		<virtualItemStat slot="0" indexSub="2" itemId="29684" enchant="2" costVISPoint="100" />
 		<virtualItemStat slot="0" indexSub="3" itemId="29684" enchant="3" costVISPoint="100" />
 		<virtualItemStat slot="0" indexSub="4" itemId="29684" enchant="4" costVISPoint="100" />
 		<virtualItemStat slot="0" indexSub="5" itemId="29684" enchant="5" costVISPoint="100" />
 	</virtualItem>
-	<virtualItem indexMain="82">
+	<virtualItem indexMain="82"> <!-- Illusory Artifact Book Augmentation: P. Skill Power -->
 		<virtualItemStat slot="0" indexSub="1" itemId="29685" enchant="1" costVISPoint="100" />
 		<virtualItemStat slot="0" indexSub="2" itemId="29685" enchant="2" costVISPoint="100" />
 		<virtualItemStat slot="0" indexSub="3" itemId="29685" enchant="3" costVISPoint="100" />
 		<virtualItemStat slot="0" indexSub="4" itemId="29685" enchant="4" costVISPoint="100" />
 		<virtualItemStat slot="0" indexSub="5" itemId="29685" enchant="5" costVISPoint="100" />
 	</virtualItem>
-	<virtualItem indexMain="83">
+	<virtualItem indexMain="83"> <!-- Illusory Artifact Book Augmentation: M. Skill Power -->
 		<virtualItemStat slot="0" indexSub="1" itemId="29686" enchant="1" costVISPoint="100" />
 		<virtualItemStat slot="0" indexSub="2" itemId="29686" enchant="2" costVISPoint="100" />
 		<virtualItemStat slot="0" indexSub="3" itemId="29686" enchant="3" costVISPoint="100" />
 		<virtualItemStat slot="0" indexSub="4" itemId="29686" enchant="4" costVISPoint="100" />
 		<virtualItemStat slot="0" indexSub="5" itemId="29686" enchant="5" costVISPoint="100" />
 	</virtualItem>
-	<!-- NAVARI MASK -->
-	<virtualItem indexMain="84">
+	<virtualItem indexMain="84"> <!-- Navari's Mask -->
 		<virtualItemStat slot="65536" indexSub="1" itemId="81153" enchant="0" costVISPoint="10" />
 		<virtualItemStat slot="65536" indexSub="2" itemId="81153" enchant="1" costVISPoint="10" />
 		<virtualItemStat slot="65536" indexSub="3" itemId="81153" enchant="2" costVISPoint="10" />
@@ -1135,8 +1120,7 @@
 		<virtualItemStat slot="65536" indexSub="9" itemId="81153" enchant="8" costVISPoint="50" />
 		<virtualItemStat slot="65536" indexSub="10" itemId="81153" enchant="9" costVISPoint="50" />
 	</virtualItem>
-	<!-- ANGEL JEWELS -->
-	<virtualItem indexMain="85">
+	<virtualItem indexMain="85"> <!-- Angel's Necklace -->
 		<virtualItemStat slot="8" indexSub="1" itemId="48669" enchant="0" costVISPoint="5" />
 		<virtualItemStat slot="8" indexSub="2" itemId="48669" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="8" indexSub="3" itemId="48669" enchant="2" costVISPoint="1" />
@@ -1148,7 +1132,7 @@
 		<virtualItemStat slot="8" indexSub="9" itemId="48669" enchant="8" costVISPoint="50" />
 		<virtualItemStat slot="8" indexSub="10" itemId="48669" enchant="9" costVISPoint="60" />
 	</virtualItem>
-	<virtualItem indexMain="86">
+	<virtualItem indexMain="86"> <!-- Angel's Ring -->
 		<virtualItemStat slot="16" indexSub="1" itemId="81154" enchant="0" costVISPoint="5" />
 		<virtualItemStat slot="16" indexSub="2" itemId="81154" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="16" indexSub="3" itemId="81154" enchant="2" costVISPoint="1" />
@@ -1160,7 +1144,7 @@
 		<virtualItemStat slot="16" indexSub="9" itemId="81154" enchant="8" costVISPoint="50" />
 		<virtualItemStat slot="16" indexSub="10" itemId="81154" enchant="9" costVISPoint="60" />
 	</virtualItem>
-	<virtualItem indexMain="87">
+	<virtualItem indexMain="87"> <!-- Angel's Earring -->
 		<virtualItemStat slot="2" indexSub="1" itemId="48841" enchant="0" costVISPoint="5" />
 		<virtualItemStat slot="2" indexSub="2" itemId="48841" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="2" indexSub="3" itemId="48841" enchant="2" costVISPoint="1" />
@@ -1172,7 +1156,7 @@
 		<virtualItemStat slot="2" indexSub="9" itemId="48841" enchant="8" costVISPoint="50" />
 		<virtualItemStat slot="2" indexSub="10" itemId="48841" enchant="9" costVISPoint="60" />
 	</virtualItem>
-	<virtualItem indexMain="88">
+	<virtualItem indexMain="88"> <!-- Fallen Angel's Ring -->
 		<virtualItemStat slot="32" indexSub="1" itemId="48864" enchant="0" costVISPoint="5" />
 		<virtualItemStat slot="32" indexSub="2" itemId="48864" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="32" indexSub="3" itemId="48864" enchant="2" costVISPoint="1" />
@@ -1184,7 +1168,7 @@
 		<virtualItemStat slot="32" indexSub="9" itemId="48864" enchant="8" costVISPoint="50" />
 		<virtualItemStat slot="32" indexSub="10" itemId="48864" enchant="9" costVISPoint="60" />
 	</virtualItem>
-	<virtualItem indexMain="89">
+	<virtualItem indexMain="89"> <!-- Fallen Angel's Earring -->
 		<virtualItemStat slot="4" indexSub="1" itemId="82216" enchant="0" costVISPoint="5" />
 		<virtualItemStat slot="4" indexSub="2" itemId="82216" enchant="1" costVISPoint="1" />
 		<virtualItemStat slot="4" indexSub="3" itemId="82216" enchant="2" costVISPoint="1" />

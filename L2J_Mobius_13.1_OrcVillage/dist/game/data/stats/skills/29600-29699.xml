@@ -703,7 +703,11 @@
 		<!-- Level 9: Acquired XP/ SP +9% -->
 		<!-- Level 10: Acquired XP/ SP +10% -->
 		<icon>icon.skilltransform4</icon>
-		<operateType>P</operateType>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<abnormalTime>-1</abnormalTime>
+		<isMagic>4</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
 		<effects>
@@ -749,7 +753,11 @@
 		<!-- Level 9: Weapon P./ M. Atk. +45. -->
 		<!-- Level 10: Weapon P./ M. Atk. +50. -->
 		<icon>icon.skilltransform2</icon>
-		<operateType>P</operateType>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<abnormalTime>-1</abnormalTime>
+		<isMagic>4</isMagic>
 		<effects>
 			<effect name="WeaponBonusPhysicalAttack">
 				<amount>
@@ -793,7 +801,11 @@
 		<!-- Level 9: P./ M. Def. +9%. -->
 		<!-- Level 10: P./ M. Def. +10%. -->
 		<icon>icon.skilltransform1</icon>
-		<operateType>P</operateType>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<abnormalTime>-1</abnormalTime>
+		<isMagic>4</isMagic>
 		<effects>
 			<effect name="PhysicalDefence">
 				<amount>
@@ -834,7 +846,11 @@
 		<!-- Level 4: All stats +2 -->
 		<!-- Level 5: All stats +3 -->
 		<icon>icon.skilltransform3</icon>
-		<operateType>P</operateType>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<abnormalTime>-1</abnormalTime>
+		<isMagic>4</isMagic>
 		<effects>
 			<effect name="StatUp">
 				<amount>
@@ -1634,10 +1650,55 @@
 		<!-- Level 6: P. Atk. +7%, PvP damage +5%. Required level: 1-115. -->
 		<!-- Level 7: P. Atk. +8%, PvP damage +5%. Required level: 1-115. -->
 		<icon>icon.ensoul_big_p</icon>
-		<operateType>A1</operateType>
-		<coolTime>500</coolTime>
-		<hitTime>1500</hitTime>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<abnormalTime>-1</abnormalTime>
 		<isMagic>4</isMagic>
+		<conditions>
+			<condition name="CheckLevel">
+				<minLevel>1</minLevel>
+				<maxLevel>115</maxLevel>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="PhysicalAttack">
+				<amount>
+					<value level="1">2</value>
+					<value level="2">3</value>
+					<value level="3">4</value>
+					<value level="4">5</value>
+					<value level="5">6</value>
+					<value level="6">7</value>
+					<value level="7">8</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PvpPhysicalAttackDamageBonus">
+				<amount>
+					<value level="1">0</value>
+					<value level="2">0</value>
+					<value level="3">5</value>
+					<value level="4">5</value>
+					<value level="5">5</value>
+					<value level="6">5</value>
+					<value level="7">5</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PvpPhysicalSkillDamageBonus">
+				<amount>
+					<value level="1">0</value>
+					<value level="2">0</value>
+					<value level="3">5</value>
+					<value level="4">5</value>
+					<value level="5">5</value>
+					<value level="6">5</value>
+					<value level="7">5</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="29674" toLevel="7" name="Illusory Fire: Kain's Soul Crystal - Lv. 1">
 		<!-- Level 1: P. Skill Critical Damage +6%. Required level: 1-115. -->
@@ -1648,10 +1709,55 @@
 		<!-- Level 6: P. Skill Critical Damage +11%, PvP damage +5%. Required level: 1-115. -->
 		<!-- Level 7: P. Skill Critical Damage +12%, PvP damage +5%. Required level: 1-115. -->
 		<icon>icon.ensoul_big_p</icon>
-		<operateType>A1</operateType>
-		<coolTime>500</coolTime>
-		<hitTime>1500</hitTime>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<abnormalTime>-1</abnormalTime>
 		<isMagic>4</isMagic>
+		<conditions>
+			<condition name="CheckLevel">
+				<minLevel>1</minLevel>
+				<maxLevel>115</maxLevel>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="PhysicalSkillCriticalDamage">
+				<amount>
+					<value level="1">6</value>
+					<value level="2">7</value>
+					<value level="3">8</value>
+					<value level="4">9</value>
+					<value level="5">10</value>
+					<value level="6">11</value>
+					<value level="7">12</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PvpPhysicalAttackDamageBonus">
+				<amount>
+					<value level="1">0</value>
+					<value level="2">0</value>
+					<value level="3">5</value>
+					<value level="4">5</value>
+					<value level="5">5</value>
+					<value level="6">5</value>
+					<value level="7">5</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PvpPhysicalSkillDamageBonus">
+				<amount>
+					<value level="1">0</value>
+					<value level="2">0</value>
+					<value level="3">5</value>
+					<value level="4">5</value>
+					<value level="5">5</value>
+					<value level="6">5</value>
+					<value level="7">5</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="29675" toLevel="7" name="Illusory Empower: Mermoden's Soul Crystal - Lv. 1">
 		<!-- Level 1: M. Atk. +2%. Required level: 1-115. -->
@@ -1662,10 +1768,43 @@
 		<!-- Level 6: M. Atk. +7%, PvP damage +5%. Required level: 1-115. -->
 		<!-- Level 7: M. Atk. +8%, PvP damage +5%. Required level: 1-115. -->
 		<icon>icon.ensoul_big_m</icon>
-		<operateType>A1</operateType>
-		<coolTime>500</coolTime>
-		<hitTime>1500</hitTime>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<abnormalTime>-1</abnormalTime>
 		<isMagic>4</isMagic>
+		<conditions>
+			<condition name="CheckLevel">
+				<minLevel>1</minLevel>
+				<maxLevel>115</maxLevel>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="MagicalAttack">
+				<amount>
+					<value level="1">2</value>
+					<value level="2">3</value>
+					<value level="3">4</value>
+					<value level="4">5</value>
+					<value level="5">6</value>
+					<value level="6">7</value>
+					<value level="7">8</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PvpMagicalSkillDamageBonus">
+				<amount>
+					<value level="1">0</value>
+					<value level="2">0</value>
+					<value level="3">5</value>
+					<value level="4">5</value>
+					<value level="5">5</value>
+					<value level="6">5</value>
+					<value level="7">5</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="29676" toLevel="7" name="Illusory Mystic: Mermoden's Soul Crystal - Lv. 1">
 		<!-- Level 1: M. Skill Critical Damage +3%. Required level: 1-115. -->
@@ -1676,10 +1815,43 @@
 		<!-- Level 6: M. Skill Critical Damage +8%, PvP damage +5%. Required level: 1-115. -->
 		<!-- Level 7: M. Skill Critical Damage +9%, PvP damage +5%. Required level: 1-115. -->
 		<icon>icon.ensoul_big_m</icon>
-		<operateType>A1</operateType>
-		<coolTime>500</coolTime>
-		<hitTime>1500</hitTime>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<abnormalTime>-1</abnormalTime>
 		<isMagic>4</isMagic>
+		<conditions>
+			<condition name="CheckLevel">
+				<minLevel>1</minLevel>
+				<maxLevel>115</maxLevel>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="MagicCriticalDamage">
+				<amount>
+					<value level="1">3</value>
+					<value level="2">4</value>
+					<value level="3">5</value>
+					<value level="4">6</value>
+					<value level="5">7</value>
+					<value level="6">8</value>
+					<value level="7">9</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PvpMagicalSkillDamageBonus">
+				<amount>
+					<value level="1">0</value>
+					<value level="2">0</value>
+					<value level="3">5</value>
+					<value level="4">5</value>
+					<value level="5">5</value>
+					<value level="6">5</value>
+					<value level="7">5</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="29677" toLevel="5" name="Illusory Superior Augment Effect: P. Critical Damage">
 		<!-- Level 1: Critical Damage for basic attacks +2%. Required level: 1-115. -->
@@ -1688,10 +1860,29 @@
 		<!-- Level 4: Critical Damage for basic attacks +8%. Required level: 1-115. -->
 		<!-- Level 5: Critical Damage for basic attacks +10%. Required level: 1-115. -->
 		<icon>icon.skill3238</icon>
-		<operateType>A1</operateType>
-		<coolTime>500</coolTime>
-		<hitTime>1500</hitTime>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<abnormalTime>-1</abnormalTime>
 		<isMagic>4</isMagic>
+		<conditions>
+			<condition name="CheckLevel">
+				<minLevel>1</minLevel>
+				<maxLevel>115</maxLevel>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="CriticalDamage">
+				<amount>
+					<value level="1">2</value>
+					<value level="2">4</value>
+					<value level="3">6</value>
+					<value level="4">8</value>
+					<value level="5">10</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="29678" toLevel="5" name="Illusory Superior Augment Effect: P. Skill Critical Damage">
 		<!-- Level 1: P. Skill Critical Damage +2%. Required level: 1-115. -->
@@ -1700,10 +1891,29 @@
 		<!-- Level 4: P. Skill Critical Damage +8%. Required level: 1-115. -->
 		<!-- Level 5: P. Skill Critical Damage +10%. Required level: 1-115. -->
 		<icon>icon.skill3238</icon>
-		<operateType>A1</operateType>
-		<coolTime>500</coolTime>
-		<hitTime>1500</hitTime>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<abnormalTime>-1</abnormalTime>
 		<isMagic>4</isMagic>
+		<conditions>
+			<condition name="CheckLevel">
+				<minLevel>1</minLevel>
+				<maxLevel>115</maxLevel>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="PhysicalSkillCriticalDamage">
+				<amount>
+					<value level="1">2</value>
+					<value level="2">4</value>
+					<value level="3">6</value>
+					<value level="4">8</value>
+					<value level="5">10</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="29679" toLevel="5" name="Illusory Superior Augment Effect: M. Skill Critical Damage">
 		<!-- Level 1: M. Skill Critical Damage +2%. Required level: 1-115. -->
@@ -1712,50 +1922,137 @@
 		<!-- Level 4: M. Skill Critical Damage +8%. Required level: 1-115. -->
 		<!-- Level 5: M. Skill Critical Damage +10%. Required level: 1-115. -->
 		<icon>icon.skill3238</icon>
-		<operateType>A1</operateType>
-		<coolTime>500</coolTime>
-		<hitTime>1500</hitTime>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<abnormalTime>-1</abnormalTime>
 		<isMagic>4</isMagic>
+		<conditions>
+			<condition name="CheckLevel">
+				<minLevel>1</minLevel>
+				<maxLevel>115</maxLevel>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="MagicCriticalDamage">
+				<amount>
+					<value level="1">2</value>
+					<value level="2">4</value>
+					<value level="3">6</value>
+					<value level="4">8</value>
+					<value level="5">10</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="29680" toLevel="3" name="Illusory Red Cat's Eye Augmentation">
 		<!-- Level 1: When Red Cat's Eye Lv. 4+ is equipped, P. Skill Power +1%. Required level: 1-115. -->
 		<!-- Level 2: When Red Cat's Eye Lv. 4+ is equipped, P. Skill Power +2%. Required level: 1-115. -->
 		<!-- Level 3: When Red Cat's Eye Lv. 4+ is equipped, P. Skill Power +5%. Required level: 1-115. -->
 		<icon>icon.etc_bm_brooch_lavianrose_i05</icon>
-		<operateType>A1</operateType>
-		<coolTime>500</coolTime>
-		<hitTime>1500</hitTime>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<abnormalTime>-1</abnormalTime>
 		<isMagic>4</isMagic>
+		<conditions>
+			<condition name="CheckLevel">
+				<minLevel>1</minLevel>
+				<maxLevel>115</maxLevel>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="PhysicalSkillPower">
+				<amount>
+					<value level="1">1</value>
+					<value level="2">2</value>
+					<value level="3">5</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="29681" toLevel="3" name="Illusory Blue Cat's Eye Augmentation">
 		<!-- Level 1: When Blue Cat's Eye Lv. 4+ is equipped, M. Skill Power +1%. Required level: 1-115. -->
 		<!-- Level 2: When Blue Cat's Eye Lv. 4+ is equipped, M. Skill Power +2%. Required level: 1-115. -->
 		<!-- Level 3: When Blue Cat's Eye Lv. 4+ is equipped, M. Skill Power +5%. Required level: 1-115. -->
 		<icon>icon.etc_bm_brooch_lavianrose_i05</icon>
-		<operateType>A1</operateType>
-		<coolTime>500</coolTime>
-		<hitTime>1500</hitTime>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<abnormalTime>-1</abnormalTime>
 		<isMagic>4</isMagic>
+		<conditions>
+			<condition name="CheckLevel">
+				<minLevel>1</minLevel>
+				<maxLevel>115</maxLevel>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="MagicalSkillPower">
+				<amount>
+					<value level="1">1</value>
+					<value level="2">2</value>
+					<value level="3">5</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="29682" toLevel="3" name="Illusory Ruby Augmentation">
 		<!-- Level 1: When Ruby Lv. 4+ is equipped, P. Atk. +1%. Required level: 1-115. -->
 		<!-- Level 2: When Ruby Lv. 4+ is equipped, P. Atk. +2%. Required level: 1-115. -->
 		<!-- Level 3: When Ruby Lv. 4+ is equipped, P. Atk. +5%. Required level: 1-115. -->
 		<icon>icon.etc_bm_brooch_lavianrose_i05</icon>
-		<operateType>A1</operateType>
-		<coolTime>500</coolTime>
-		<hitTime>1500</hitTime>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<abnormalTime>-1</abnormalTime>
 		<isMagic>4</isMagic>
+		<conditions>
+			<condition name="CheckLevel">
+				<minLevel>1</minLevel>
+				<maxLevel>115</maxLevel>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="PhysicalAttack">
+				<amount>
+					<value level="1">1</value>
+					<value level="2">2</value>
+					<value level="3">5</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="29683" toLevel="3" name="Illusory Sapphire Augmentation">
 		<!-- Level 1: When Sapphire Lv. 4+ is equipped, M. Atk. +2%. Required level: 1-115. -->
 		<!-- Level 2: When Sapphire Lv. 4+ is equipped, M. Atk. +4%. Required level: 1-115. -->
 		<!-- Level 3: When Sapphire Lv. 4+ is equipped, M. Atk. +7%. Required level: 1-115. -->
 		<icon>icon.etc_bm_brooch_lavianrose_i05</icon>
-		<operateType>A1</operateType>
-		<coolTime>500</coolTime>
-		<hitTime>1500</hitTime>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<abnormalTime>-1</abnormalTime>
 		<isMagic>4</isMagic>
+		<conditions>
+			<condition name="CheckLevel">
+				<minLevel>1</minLevel>
+				<maxLevel>115</maxLevel>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="MagicalAttack">
+				<amount>
+					<value level="1">2</value>
+					<value level="2">4</value>
+					<value level="3">7</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="29684" toLevel="5" name="Illusory Artifact Book Augmentation: Basic Attack Power">
 		<!-- Level 1: Basic Attack Power +1%. Required level: 1-115. -->
@@ -1764,10 +2061,29 @@
 		<!-- Level 4: Basic Attack Power +4%. Required level: 1-115. -->
 		<!-- Level 5: Basic Attack Power +5%. Required level: 1-115. -->
 		<icon>icon.bm_renewal_mineral_artifact_book</icon>
-		<operateType>A1</operateType>
-		<coolTime>500</coolTime>
-		<hitTime>1500</hitTime>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<abnormalTime>-1</abnormalTime>
 		<isMagic>4</isMagic>
+		<conditions>
+			<condition name="CheckLevel">
+				<minLevel>1</minLevel>
+				<maxLevel>115</maxLevel>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="AutoAttackDamageBonus">
+				<amount>
+					<value level="1">1</value>
+					<value level="2">2</value>
+					<value level="3">3</value>
+					<value level="4">4</value>
+					<value level="5">5</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="29685" toLevel="5" name="Illusory Artifact Book Augmentation: P. Skill Power">
 		<!-- Level 1: P. Skill Power +1%. Required level: 1-115. -->
@@ -1776,10 +2092,29 @@
 		<!-- Level 4: P. Skill Power +4%. Required level: 1-115. -->
 		<!-- Level 5: P. Skill Power +5%. Required level: 1-115. -->
 		<icon>icon.bm_renewal_mineral_artifact_book</icon>
-		<operateType>A1</operateType>
-		<coolTime>500</coolTime>
-		<hitTime>1500</hitTime>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<abnormalTime>-1</abnormalTime>
 		<isMagic>4</isMagic>
+		<conditions>
+			<condition name="CheckLevel">
+				<minLevel>1</minLevel>
+				<maxLevel>115</maxLevel>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="PhysicalSkillPower">
+				<amount>
+					<value level="1">1</value>
+					<value level="2">2</value>
+					<value level="3">3</value>
+					<value level="4">4</value>
+					<value level="5">5</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="29686" toLevel="5" name="Illusory Artifact Book Augmentation: M. Skill Power">
 		<!-- Level 1: M. Skill Power +1%. Required level: 1-115. -->
@@ -1788,10 +2123,29 @@
 		<!-- Level 4: M. Skill Power +4%. Required level: 1-115. -->
 		<!-- Level 5: M. Skill Power +5%. Required level: 1-115. -->
 		<icon>icon.bm_renewal_mineral_artifact_book</icon>
-		<operateType>A1</operateType>
-		<coolTime>500</coolTime>
-		<hitTime>1500</hitTime>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<abnormalTime>-1</abnormalTime>
 		<isMagic>4</isMagic>
+		<conditions>
+			<condition name="CheckLevel">
+				<minLevel>1</minLevel>
+				<maxLevel>115</maxLevel>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="MagicalSkillPower">
+				<amount>
+					<value level="1">1</value>
+					<value level="2">2</value>
+					<value level="3">3</value>
+					<value level="4">4</value>
+					<value level="5">5</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="29687" toLevel="1" name="Illusory Equipment Points - 30">
 		<icon>icon.skill0000</icon>
