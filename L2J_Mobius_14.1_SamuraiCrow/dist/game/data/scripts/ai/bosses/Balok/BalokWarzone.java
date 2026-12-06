@@ -196,11 +196,25 @@ public class BalokWarzone extends InstanceScript
 					}
 					break;
 				}
-				case "imprission_minions":
+								case "imprission_minions":
 				{
 					final int[] randomJail = getRandomEntry(PRISONS_SPAWN); // Random jail
 					player.teleToLocation(randomJail[0], randomJail[1], randomJail[2]);
 					world.broadcastPacket(new ExShowScreenMessage("$s1, locked away in the prison.".replace("$s1", player.getName()), 5000));
+					// 🔥 若被關進水牢的是真人玩家，5 秒後自動越獄傳送回巴洛克房間中央，避免卡在鐵柵欄裡罰站！
+					if (!player.isFakePlayer())
+					{
+						getTimers().addTimer("auto_escape_prison", 5000, npc, player);
+					}
+					break;
+				}
+				case "auto_escape_prison":
+				{
+					if ((player != null) && isInInstance(world) && !player.isDead())
+					{
+						player.teleToLocation(153573, 142071, -12738);
+						player.sendMessage("【自動越獄】您已成功突破水牢封鎖，返回巴洛克戰場！");
+					}
 					break;
 				}
 			}

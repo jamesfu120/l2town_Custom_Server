@@ -135,7 +135,7 @@ public class GrandBossHub extends Script
 					GrandBossManager.getInstance().setStatus(29318, 1);
 				}
 
-				if (entry.instanceId > 0)
+								if (entry.instanceId > 0)
 				{
 					final Instance world = InstanceManager.getInstance().createInstance(entry.instanceId, player);
 					if (world != null)
@@ -146,22 +146,34 @@ public class GrandBossHub extends Script
 							{
 								if (member.isInsideRadius3D(npc, 1000))
 								{
+									world.addAllowed(member);
 									member.teleToLocation(world.getEnterLocation(), world);
 								}
 							}
 						}
 						else
 						{
+							world.addAllowed(player);
 							player.teleToLocation(world.getEnterLocation(), world);
+						}
+
+						if (entry.instanceId == 320)
+						{
+							final Quest baylorScript = ScriptManager.getInstance().getScript("CrystalPrison");
+							if (baylorScript != null)
+							{
+								baylorScript.startQuestTimer("check_status", 1000, null, player);
+							}
 						}
 					}
 				}
-				else if (entry.entranceLoc != null)
+			else if (entry.entranceLoc != null)
 				{
 					player.teleToLocation(entry.entranceLoc, true);
 				}
 			}
-		}
+		}	
+
 		else if (event.startsWith("buy_"))
 		{
 			final BossEntry entry = BOSSES.get(event.substring(4));
@@ -184,7 +196,7 @@ public class GrandBossHub extends Script
 		return null;
 	}
 
-	private void sendMainMenu(Npc npc, Player player)
+		private void sendMainMenu(Npc npc, Player player)
 	{
 		final String prefix = "bypass -h npc_" + npc.getObjectId() + "_Script GrandBossHub ";
 		final StringBuilder sb = new StringBuilder();
@@ -266,3 +278,4 @@ public class GrandBossHub extends Script
 		new GrandBossHub();
 	}
 }
+

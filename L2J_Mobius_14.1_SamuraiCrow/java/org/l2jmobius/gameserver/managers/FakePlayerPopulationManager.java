@@ -1,26 +1,17 @@
 package org.l2jmobius.gameserver.managers;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
-import java.util.function.Predicate;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import java.util.stream.Stream;
-import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.ai.Intention;
@@ -56,17 +47,12 @@ import org.l2jmobius.gameserver.entity.item.enums.ItemGrade;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.holders.InitialEquipment;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
-import org.l2jmobius.gameserver.entity.item.type.ArmorType;
 import org.l2jmobius.gameserver.entity.item.type.EtcItemType;
-import org.l2jmobius.gameserver.entity.item.type.ItemType;
-import org.l2jmobius.gameserver.entity.item.type.WeaponType;
 import org.l2jmobius.gameserver.geoengine.GeoEngine;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.events.EventType;
-import org.l2jmobius.gameserver.mechanics.events.listeners.AbstractEventListener;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
-import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.skill.AbnormalType;
 import org.l2jmobius.gameserver.mechanics.skill.EffectScope;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
@@ -81,38 +67,51 @@ import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 
 public class FakePlayerPopulationManager {
    private static final Logger LOGGER = Logger.getLogger(FakePlayerPopulationManager.class.getName());
-   private static final Pattern QUEST_BYPASS = Pattern.compile("bypass(?:\\s+-h)?\\s+Quest\\s+\\S+\\s+([^\\\"'<> ]+)", 2);
-   private static final int QUEST_SCAN_RANGE = 3000;
    private static final List<Player> PLAYERS = new CopyOnWriteArrayList();
    private static final Set<Player> AUTO_PARTY_ALLOWED = ConcurrentHashMap.newKeySet();
    private static final int MAX_AUTO_PARTY_FAKES = 100;
-   private static final Map<Player, Integer> LAST_LEVELS = new ConcurrentHashMap();
-   private static final Map<Player, Long> LAST_CHAT = new ConcurrentHashMap();
-   private static final Map<Player, Long> NEXT_LOOT_CHECK_AT = new ConcurrentHashMap<>();
-   private static final Map<Player, Long> NEXT_PARTY_FORM_AT = new ConcurrentHashMap<>();
-   private static final Map<Player, Integer> CACHED_AOE_MONSTER_COUNT = new ConcurrentHashMap<>();
-   private static final Map<Player, Long> NEXT_AOE_SCAN_AT = new ConcurrentHashMap<>();
-   private static final Map<Player, Long> NEXT_AI_THINK_AT = new ConcurrentHashMap();
-   private static final Map<Player, Long> NEXT_PARTY_SUPPORT_AT = new ConcurrentHashMap();
-   private static final Map<String, Long> SUPPORT_SKILL_RETRY_AT = new ConcurrentHashMap<>();
-   private static final Map<Player, Long> NEXT_PARTY_MOVE_AT = new ConcurrentHashMap();
-   private static final Map<Player, Location> PARTY_PATROL_POINTS = new ConcurrentHashMap();
-   private static final Map<Player, Location> PARTY_PATROL_ANCHORS = new ConcurrentHashMap();
-   private static final Map<Player, Integer> PARTY_PATROL_STEPS = new ConcurrentHashMap();
-   private static final Map<Player, Integer> LAST_PARTY_SUPPORT_SKILL = new ConcurrentHashMap();
-   private static final Map<Player, Integer> LAST_OFFENSIVE_SKILL = new ConcurrentHashMap();
-   private static final Map<Player, Long> LEADER_LAST_COMBAT_AT = new ConcurrentHashMap<>();
-   private static final Map<Player, Boolean> PARTY_HEALING_MODE = new ConcurrentHashMap();
-   private static final Map<Player, Boolean> SUPPORT_ROLE_CACHE = new ConcurrentHashMap();
-   private static final Map<Player, Long> NEXT_RESOURCE_SYNC_AT = new ConcurrentHashMap();
-   private static final Set<Integer> INFINITE_FAKE_CONSUMABLE_IDS = ConcurrentHashMap.newKeySet();
-   private static volatile boolean INFINITE_FAKE_CONSUMABLES_SCANNED;
-   private static final Map<Player, Long> NEXT_EQUIPMENT_CHECK_AT = new ConcurrentHashMap();
-   private static volatile long NEXT_OCCUPANCY_REBUILD_AT;
+   // =========================================================================
+   // 🚀 統一假人狀態容器（取代原本 17 個獨立 Map，降低 GC 與 Hash 計算負擔）
+   // =========================================================================
+   private static final class FakePlayerContext {
+      int lastLevel = -1;
+      long lastChatAt = 0L;
+      long nextLootCheckAt = 0L;
+      long nextPartyFormAt = 0L;
+      int cachedAoeMonsterCount = 1;
+      long nextAoeScanAt = 0L;
+      long nextAiThinkAt = 0L;
+      long nextPartySupportAt = 0L;
+      long nextPartyMoveAt = 0L;
+      Location partyPatrolPoint = null;
+      int partyPatrolStep = 0;
+      int lastPartySupportSkill = -1;
+      int lastOffensiveSkill = -1;
+      long leaderLastCombatAt = 0L;
+      boolean partyHealingMode = false;
+      long nextResourceSyncAt = 0L;
+      long nextEquipmentCheckAt = 0L;
+      boolean deathRespawnPending = false;
+      final Map<Integer, Long> supportSkillRetryAt = new ConcurrentHashMap<>();
+   }
+
+   private static final Map<Integer, FakePlayerContext> CONTEXTS = new ConcurrentHashMap<>();
+
+   private static FakePlayerContext getContext(Player player) {
+      return CONTEXTS.computeIfAbsent(player.getObjectId(), id -> new FakePlayerContext());
+   }
+
+   // 反思快取（避免每次初始化與升級都重新掃描 Stat 類別方法）
+   private static volatile java.lang.reflect.Method CACHED_STAT_ADD_FIXED_METHOD;
+   private static volatile Class<? extends Enum> CACHED_STAT_ENUM_CLASS;
+   private static volatile boolean STAT_METHOD_SCANNED = false;
+
+   // 非同步寫入控制旗標
+   private static final java.util.concurrent.atomic.AtomicBoolean JSON_EXPORT_RUNNING = new java.util.concurrent.atomic.AtomicBoolean(false);
+      private static volatile long NEXT_OCCUPANCY_REBUILD_AT;
    private static final long RESOURCE_SYNC_INTERVAL_MS = 5000L;
    private static final long EQUIPMENT_CHECK_INTERVAL_MS = 30000L;
-   private static final Map<Integer, Integer> TARGET_OCCUPANCY = new ConcurrentHashMap();
-   private static final Map<Player, Boolean> DEATH_RESPAWN_PENDING = new ConcurrentHashMap();
+   private static final Map<Integer, Integer> TARGET_OCCUPANCY = new ConcurrentHashMap<>();
    private static final AtomicInteger NEXT_VIRTUAL_SHOP_OBJECT_ID = new AtomicInteger(2000000000);
    private static final AtomicInteger NAME_SEQUENCE = new AtomicInteger();
    private static Location LAST_COMBAT_SPAWN_ANCHOR;
@@ -128,6 +127,7 @@ public class FakePlayerPopulationManager {
    private static volatile List<Monster> MONSTER_SNAPSHOT = List.of();
    private static volatile long RAID_RALLY_UNTIL = 0L;
    private static volatile Player RAID_RALLY_COMMANDER = null;
+   private static volatile long NEXT_RAID_COMMAND_ALLOWED_AT = 0L;
    private static final Location[] TOWNS = new Location[]{new Location(82698, 148638, -3472), new Location(-80745, 149677, -3043), new Location(147450, 27051, -2208)};
       // 依假人等級分流的備用安全獵場（避免高等假人擠在新手村發呆）
    private static final Location[] LOW_LEVEL_GROUNDS = new Location[]{
@@ -177,28 +177,25 @@ public class FakePlayerPopulationManager {
       return player != null && (player.getPrivateStoreType() == PrivateStoreType.SELL || player.getPrivateStoreType() == PrivateStoreType.MANUFACTURE);
    }
 
-   private static boolean isSupportClass(Player player) {
-      if (player == null) return false;
-      for (Skill skill : player.getAllSkills()) {
-         if (isSupportSkill(skill)) return true;
-      }
-      return false;
+     private static boolean isSupportClass(Player player) {
+      return player != null && isSupportClass(player.getPlayerClass(), player.getLevel());
    }
 
-      private static boolean isSupportClass(PlayerClass playerClass, int level) {
-      if (playerClass == null) return false;
-      var tree = SkillTreeData.getInstance().getCompleteClassSkillTree(playerClass);
-      if (tree == null || tree.isEmpty()) return false;
-      for (SkillLearn learn : tree.values()) {
-         if (learn != null && learn.getGetLevel() <= level) {
-            Skill skill = SkillData.getInstance().getSkill(learn.getSkillId(), learn.getSkillLevel());
-            if (isSupportSkill(skill)) return true;
-         }
+   private static boolean isSupportClass(PlayerClass playerClass, int level) {
+      if (playerClass == null) {
+         return false;
       }
-      return false;
+      String name = playerClass.name().toLowerCase(Locale.ROOT);
+      // 明確鎖定正統補師系（艾羅/主教/長老）與伊斯輔助系（先知/舞者/詩人/戰狂/霸主）
+      return name.contains("aeore") || name.contains("cardinal") || name.contains("bishop")
+         || name.contains("elder") || name.contains("saint")
+         || name.contains("iss_") || name.contains("hierophant") || name.contains("prophet")
+         || name.contains("sword_muse") || name.contains("spectral_dancer")
+         || name.contains("dominator") || name.contains("doomcryer")
+         || name.contains("overlord") || name.contains("warcryer");
    }
 
-     private static boolean isSupportSkill(Skill skill) {
+   private static boolean isSupportSkill(Skill skill) {
       if (!isUsablePositiveSupportSkill(skill)) return false;
       AffectScope scope = skill.getAffectScope();
       if (scope == AffectScope.PARTY || scope == AffectScope.PARTY_PLEDGE || scope == AffectScope.RANGE || scope == AffectScope.PLEDGE) return true;
@@ -368,59 +365,10 @@ public class FakePlayerPopulationManager {
       }
    }
 
-   private static void cleanupOrphanFakePlayerItems() {
-
-      try {
-         Connection con = DatabaseFactory.getConnection();
-
-         try {
-            PreparedStatement statement = con.prepareStatement("DELETE FROM items WHERE owner_id > 0 AND loc IN ('INVENTORY', 'PAPERDOLL') AND NOT EXISTS (SELECT 1 FROM characters c WHERE c.charId = items.owner_id)");
-
-            try {
-               int removed = statement.executeUpdate();
-               if (removed > 0) {
-                  LOGGER.warning("Removed " + removed + " stale non-persistent fake-player inventory item row(s) from the database.");
-               }
-            } catch (Throwable var6) {
-               if (statement != null) {
-                  try {
-                     statement.close();
-                  } catch (Throwable var5) {
-                     var6.addSuppressed(var5);
-                  }
-               }
-
-               throw var6;
-            }
-
-            if (statement != null) {
-               statement.close();
-            }
-         } catch (Throwable var7) {
-            if (con != null) {
-               try {
-                  con.close();
-               } catch (Throwable var4) {
-                  var7.addSuppressed(var4);
-               }
-            }
-
-            throw var7;
-         }
-
-         if (con != null) {
-            con.close();
-         }
-      } catch (Exception e) {
-         LOGGER.log(Level.WARNING, "Could not clean stale fake-player inventory item rows. Server startup will continue.", e);
-      }
-
-   }
-
    private static void ensurePopulation() {
       if (FakePlayersConfig.FAKE_PLAYERS_ENABLED) {
-         for(Player player : new ArrayList<Player>(PLAYERS)) {
-            if (player != null && !player.isDead() && !DEATH_RESPAWN_PENDING.containsKey(player) && (!player.isOnline() || World.getPlayer(player.getObjectId()) != player)) {
+                  for (Player player : new ArrayList<Player>(PLAYERS)) {
+            if (player != null && !player.isDead() && !getContext(player).deathRespawnPending && (!player.isOnline() || World.getPlayer(player.getObjectId()) != player)) {
                cleanupPlayerState(player);
             }
          }
@@ -598,13 +546,14 @@ public class FakePlayerPopulationManager {
          player.setCurrentCp((double)player.getMaxCp());
          player.getAI().setIntentionActive();
          player.getAI().notifyActionThink();
-         NEXT_AI_THINK_AT.put(player, System.currentTimeMillis() + (long)Rnd.get(350, 3000));
+                  FakePlayerContext ctx = getContext(player);
+         ctx.nextAiThinkAt = System.currentTimeMillis() + (long) Rnd.get(350, 3000);
          FakePlayerData.getInstance().addDynamicFakePlayerName(name);
          if (shop) {
             setupShop(player);
          } else {
             player.setTitle(String.valueOf(level));
-            LAST_LEVELS.put(player, level);
+            ctx.lastLevel = level;
             configureAutomaticPotion(player);
          }
             if (!shop && AUTO_PARTY_ALLOWED.size() < MAX_AUTO_PARTY_FAKES) {
@@ -894,34 +843,34 @@ public class FakePlayerPopulationManager {
       throw new IllegalStateException("Unable to allocate a unique fake-player name after exhausting the configured name space.");
    }
 
-   public static void handleFakePlayerDeath(Player player) {
+         public static void handleFakePlayerDeath(Player player) {
       if (player != null && player.isFakePlayer() && player.isDead() && player.isOnline()) {
-         if (DEATH_RESPAWN_PENDING.putIfAbsent(player, Boolean.TRUE) == null) {
-            ThreadPool.schedule(() -> {
-               try {
-                  if (player.isFakePlayer() && player.isOnline() && player.isDead()) {
-                     player.setTarget((WorldObject)null);
-                     player.setIsPendingRevive(false);
-                     player.doRevive();
-                     player.fullRestore();
-                     player.setTitle(String.valueOf(player.getLevel()));
-                     configureAutomaticPotion(player);
-                     prepareCombatFakePlayer(player);
-                     player.getAI().setIntentionActive();
-                     Logger var10000 = LOGGER;
-                     String var10001 = player.getName();
-                     var10000.fine("Fake player auto-respawned at death location: name=" + var10001 + ", location=" + player.getX() + "," + player.getY() + "," + player.getZ());
-                     return;
-                  }
-               } catch (Exception e) {
-                  LOGGER.log(Level.WARNING, "Failed to auto-respawn fake player " + player.getName(), e);
-                  return;
-               } finally {
-                  DEATH_RESPAWN_PENDING.remove(player);
-               }
-
-            }, (long)FakePlayersConfig.FAKE_PLAYER_DEATH_RESPAWN_DELAY * 1000L);
+         FakePlayerContext ctx = getContext(player);
+         synchronized (ctx) {
+            if (ctx.deathRespawnPending) {
+               return;
+            }
+            ctx.deathRespawnPending = true;
          }
+         ThreadPool.schedule(() -> {
+            try {
+               if (player.isFakePlayer() && player.isOnline() && player.isDead()) {
+                  player.setTarget(null);
+                  player.setIsPendingRevive(false);
+                  player.doRevive();
+                  player.fullRestore();
+                  player.setTitle(String.valueOf(player.getLevel()));
+                  configureAutomaticPotion(player);
+                  prepareCombatFakePlayer(player);
+                  player.getAI().setIntentionActive();
+                  LOGGER.fine("Fake player auto-respawned at death location: name=" + player.getName() + ", location=" + player.getX() + "," + player.getY() + "," + player.getZ());
+               }
+            } catch (Exception e) {
+               LOGGER.log(Level.WARNING, "Failed to auto-respawn fake player " + player.getName(), e);
+            } finally {
+               ctx.deathRespawnPending = false;
+            }
+         }, (long) FakePlayersConfig.FAKE_PLAYER_DEATH_RESPAWN_DELAY * 1000L);
       }
    }
        private static void prepareCombatFakePlayer(Player player) {
@@ -984,23 +933,27 @@ public class FakePlayerPopulationManager {
          }
 
          // 🔥 1.5 為戰鬥假人注入頂階戰力加成（自動透過反射取得 addFixedValue 對應的 Stat 枚舉，100% 免套件路徑錯誤）
-         try {
+                 try {
             var statObj = player.getStat();
-            for (java.lang.reflect.Method m : statObj.getClass().getMethods()) {
-               if (m.getName().equals("addFixedValue") && m.getParameterCount() == 2) {
-                  Class<?> statEnumClass = m.getParameterTypes()[0];
-                  if (statEnumClass.isEnum()) {
+            if (!STAT_METHOD_SCANNED) {
+               for (java.lang.reflect.Method m : statObj.getClass().getMethods()) {
+                  if (m.getName().equals("addFixedValue") && m.getParameterCount() == 2 && m.getParameterTypes()[0].isEnum()) {
+                     CACHED_STAT_ADD_FIXED_METHOD = m;
                      @SuppressWarnings({"unchecked", "rawtypes"})
-                     Class<? extends Enum> enumCls = (Class<? extends Enum>) statEnumClass;
-                     m.invoke(statObj, Enum.valueOf(enumCls, "PHYSICAL_ATTACK"), player.getLevel() * 850.0);
-                     m.invoke(statObj, Enum.valueOf(enumCls, "MAGIC_ATTACK"), player.getLevel() * 1200.0);
-                     m.invoke(statObj, Enum.valueOf(enumCls, "PHYSICAL_ATTACK_SPEED"), 350.0);
-                     m.invoke(statObj, Enum.valueOf(enumCls, "MAGIC_ATTACK_SPEED"), 450.0);
+                     Class<? extends Enum> enumCls = (Class<? extends Enum>) m.getParameterTypes()[0];
+                     CACHED_STAT_ENUM_CLASS = enumCls;
                      break;
                   }
                }
+               STAT_METHOD_SCANNED = true;
             }
-            statObj.recalculateStats(false);
+            if (CACHED_STAT_ADD_FIXED_METHOD != null && CACHED_STAT_ENUM_CLASS != null) {
+               CACHED_STAT_ADD_FIXED_METHOD.invoke(statObj, Enum.valueOf(CACHED_STAT_ENUM_CLASS, "PHYSICAL_ATTACK"), player.getLevel() * 850.0);
+               CACHED_STAT_ADD_FIXED_METHOD.invoke(statObj, Enum.valueOf(CACHED_STAT_ENUM_CLASS, "MAGIC_ATTACK"), player.getLevel() * 1200.0);
+               CACHED_STAT_ADD_FIXED_METHOD.invoke(statObj, Enum.valueOf(CACHED_STAT_ENUM_CLASS, "PHYSICAL_ATTACK_SPEED"), 350.0);
+               CACHED_STAT_ADD_FIXED_METHOD.invoke(statObj, Enum.valueOf(CACHED_STAT_ENUM_CLASS, "MAGIC_ATTACK_SPEED"), 450.0);
+               statObj.recalculateStats(false);
+            }
          } catch (Exception ignored) {
          }
 
@@ -1119,11 +1072,12 @@ public class FakePlayerPopulationManager {
       return physicalSkills.isEmpty() ? magicSkills : physicalSkills;
    }
 
-   private static int calculateDynamicSkillScore(Player player, Skill skill) {
+      private static int calculateDynamicSkillScore(Player player, Skill skill) {
+      FakePlayerContext ctx = getContext(player);
       int score = skill.getLevel() * 100;
 
       // 1. 避免無限重複放同一招，強制形成連招循環
-      if (LAST_OFFENSIVE_SKILL.getOrDefault(player, -1) == skill.getId()) {
+      if (ctx.lastOffensiveSkill == skill.getId()) {
          score -= 150000;
       }
 
@@ -1132,16 +1086,16 @@ public class FakePlayerPopulationManager {
          score += 30000;
       }
 
-            // 3. 範圍技（AOE）智慧切換：每 1.5 秒快取一次周圍怪數，避免單回合多招範圍技重複掃描地圖
+      // 3. 範圍技（AOE）智慧切換：每 1.5 秒快取一次周圍怪數，避免單回合多招範圍技重複掃描地圖
       if (skill.getAffectScope() == AffectScope.RANGE || skill.getAffectScope() == AffectScope.FAN) {
          long now = System.currentTimeMillis();
          int nearbyMonsters;
-         if (now >= NEXT_AOE_SCAN_AT.getOrDefault(player, 0L)) {
+         if (now >= ctx.nextAoeScanAt) {
             nearbyMonsters = World.getVisibleObjectsInRange(player, Monster.class, 300, m -> m != null && !m.isDead()).size();
-            CACHED_AOE_MONSTER_COUNT.put(player, nearbyMonsters);
-            NEXT_AOE_SCAN_AT.put(player, now + 1500L);
+            ctx.cachedAoeMonsterCount = nearbyMonsters;
+            ctx.nextAoeScanAt = now + 1500L;
          } else {
-            nearbyMonsters = CACHED_AOE_MONSTER_COUNT.getOrDefault(player, 1);
+            nearbyMonsters = ctx.cachedAoeMonsterCount;
          }
          if (nearbyMonsters >= 2) {
             score += 80000;
@@ -1173,10 +1127,10 @@ public class FakePlayerPopulationManager {
          return false;
       }
 
-      // 每次出手前根據當前戰況（單體/群怪、上一招施放紀錄）動態排序技能
       skills.sort((a, b) -> Integer.compare(calculateDynamicSkillScore(player, b), calculateDynamicSkillScore(player, a)));
 
       player.setTarget(monster);
+      FakePlayerContext ctx = getContext(player);
       for (Skill skill : skills) {
          if (skill != null && !player.isSkillDisabled(skill)) {
             double castRange = skill.isMagic()
@@ -1191,7 +1145,7 @@ public class FakePlayerPopulationManager {
             player.setCurrentMp(player.getMaxMp());
             player.rechargeShots(true, true, false);
             if (SkillCaster.castSkill(player, monster, skill, null, SkillCastingType.NORMAL, false, false) != null) {
-               LAST_OFFENSIVE_SKILL.put(player, skill.getId());
+               ctx.lastOffensiveSkill = skill.getId();
                return true;
             }
          }
@@ -1384,18 +1338,6 @@ public class FakePlayerPopulationManager {
       }
    }
 
-   private static boolean isValidNormalArmor(Armor armor, ItemGrade desiredGrade, BodyPart bodyPart) {
-      return armor != null
-         && armor.getItemGrade() == desiredGrade
-         && armor.getBodyPart() == bodyPart
-         && armor.isEquipable()
-         && !armor.isQuestItem()
-         && armor.isSellable()
-         && armor.isDropable()
-         && armor.isTradeable()
-         && !containsBlockedEquipmentName(armor.getName());
-   }
-
    private static boolean equipGeneratedArmor(Player player, ItemTemplate template, int enchantLevel) {
       if (player != null && template != null) {
          Item item = player.getInventory().addItem(ItemProcessType.REWARD, template.getId(), 1L, player, (Object)null);
@@ -1415,131 +1357,12 @@ public class FakePlayerPopulationManager {
       }
    }
 
-   private static PlayerClass findNativeInitialEquipmentClass(PlayerClass playerClass) {
-      for(PlayerClass current = playerClass; current != null; current = current.getParent()) {
-         if (InitialEquipmentData.getInstance().getClassEquipment(current) != null) {
-            return current;
-         }
-      }
-
-      return playerClass;
-   }
-
-   private static Set<ArmorType> getPreferredArmorTypes(Player player) {
-      Set<ArmorType> result = new HashSet();
-      if (player != null && player.getPlayerClass() != null) {
-         PlayerClass playerClass = player.getPlayerClass();
-         if (!playerClass.isMage() && !playerClass.isSummoner()) {
-            Collection<InitialEquipment> equipment = InitialEquipmentData.getInstance().getClassEquipment(findNativeInitialEquipmentClass(playerClass));
-            if (equipment != null) {
-               for(InitialEquipment holder : equipment) {
-                  if (holder.isEquipped()) {
-                     ItemTemplate item = ItemData.getInstance().getTemplate(holder.getId());
-                     if (item != null && item.isArmor()) {
-                        ItemType var8 = item.getItemType();
-                        if (var8 instanceof ArmorType) {
-                           ArmorType armorType = (ArmorType)var8;
-                           if (armorType != ArmorType.SHIELD) {
-                              result.add(armorType);
-                           }
-                        }
-                     }
-                  }
-               }
-            }
-
-            if (result.isEmpty()) {
-               result.add(ArmorType.HEAVY);
-            }
-
-            return result;
-         } else {
-            result.add(ArmorType.MAGIC);
-            return result;
-         }
-      } else {
-         return result;
-      }
-   }
-
-      private static Set<WeaponType> getPreferredWeaponTypes(Player player) {
-      Set<WeaponType> result = new HashSet<>();
-      if (player != null && player.getPlayerClass() != null) {
-         PlayerClass playerClass = player.getPlayerClass();
-         String className = playerClass.name().toLowerCase();
-
-         // 1. 法師、召喚師、輔助系（包含半獸人霸主 OVERLORD、戰狂 DOOMCRYER、主教、長老等）-> 強制拿雙手魔杖
-         if (playerClass.isMage() || playerClass.isSummoner() || isSupportClass(player) || className.contains("overlord") || className.contains("dominator") || className.contains("warcryer") || className.contains("doomcryer")) {
-            result.add(WeaponType.BLUNT);
-            return result;
-         }
-          
-         // 1.5 14.1 新職業專屬武器限制
-         if (player.isDeathKnight() || player.isSamurai() || player.isShineMaker() || className.contains("death") || className.contains("samurai") || className.contains("shine")) {
-            result.add(WeaponType.SWORD);
-            return result;
-         }
-         if (player.isWarg() || className.contains("warg")) {
-            result.add(WeaponType.FIST);
-            return result;
-         }
-
-         // 2. 弓手系 -> 強制拿弓，並自動補 10000 支箭矢防罰站
-                  if (className.contains("archer") || className.contains("ranger") || className.contains("hawkeye") || className.contains("sagittarius") || className.contains("sentinel") || className.contains("trickster") || className.contains("arbalester")) {
-            result.add(WeaponType.BOW);
-            if (player.getInventory().getInventoryItemCount(18550, -1) < 1000) {
-               player.getInventory().addItem(ItemProcessType.REWARD, 18550, 10000, player, null);
-            }
-            return result;
-         }
-
-         // 3. 其餘物理戰士系 -> 維持原本的新手武器偏好判定
-         Collection<InitialEquipment> equipment = InitialEquipmentData.getInstance().getClassEquipment(findNativeInitialEquipmentClass(playerClass));
-         if (equipment != null) {
-            for (InitialEquipment holder : equipment) {
-               if (holder.isEquipped()) {
-                  ItemTemplate item = ItemData.getInstance().getTemplate(holder.getId());
-                  if (item != null && item.isWeapon()) {
-                     ItemType var8 = item.getItemType();
-                     if (var8 instanceof WeaponType) {
-                        WeaponType weaponType = (WeaponType) var8;
-                        result.add(weaponType);
-                     }
-                  }
-               }
-            }
-         }
-      }
-      return result;
-    }
-
    private static boolean containsBlockedEquipmentName(String name) {
       if (name == null) {
          return true;
       } else {
          String value = name.toLowerCase();
          return value.contains("package") || value.contains("box") || value.contains("event") || value.contains("unused") || value.contains("not used") || value.contains("未供給") || value.contains("不使用") || value.contains("未使用");
-      }
-   }
-
-   private static boolean equipCompatibleWeapon(Player player, List<ItemTemplate> candidates) {
-      if (player != null && candidates != null && !candidates.isEmpty()) {
-         List<ItemTemplate> pool = new ArrayList(candidates);
-         ItemTemplate current = player.getActiveWeaponItem();
-         if (current != null) {
-            pool.removeIf((item) -> item.getId() == current.getId());
-         }
-
-         while(!pool.isEmpty()) {
-            ItemTemplate candidate = (ItemTemplate)pool.remove(Rnd.get(pool.size()));
-            if (equipGeneratedEquipment(player, candidate)) {
-               return true;
-            }
-         }
-
-         return false;
-      } else {
-         return false;
       }
    }
 
@@ -1721,11 +1544,12 @@ public class FakePlayerPopulationManager {
       }
 
       // 每 2.5 秒掃描一次地面掉落物，大幅降低無掉落物時的周邊物件遍歷開銷
-      long now = System.currentTimeMillis();
-      if (now < NEXT_LOOT_CHECK_AT.getOrDefault(player, 0L)) {
+            long now = System.currentTimeMillis();
+      FakePlayerContext ctx = getContext(player);
+      if (now < ctx.nextLootCheckAt) {
          return false;
       }
-      NEXT_LOOT_CHECK_AT.put(player, now + 2500L);
+      ctx.nextLootCheckAt = now + 2500L;
 
       // 搜尋範圍內的地面掉落物 (Item)
       List<Item> droppedItems = World.getVisibleObjectsInRange(player, Item.class, FakePlayersConfig.FAKE_PLAYER_LOOT_RANGE, item ->
@@ -1838,39 +1662,36 @@ public class FakePlayerPopulationManager {
       }
    }
 
-      private static void think() {
+         private static void think() {
       long now = System.currentTimeMillis();
       if (now >= NEXT_OCCUPANCY_REBUILD_AT) {
          NEXT_OCCUPANCY_REBUILD_AT = now + 1000L;
          rebuildTargetOccupancy();
       }
 
-           for (Player player : PLAYERS) {
+      for (Player player : PLAYERS) {
          if (player == null || !player.isSpawned() || isShopPlayer(player)) {
             continue;
          }
 
-         // 🔥 新增：若假人死亡，檢查是否收到祝復（秒起），或自動觸發死亡復活排程（不再永久躺平）
          if (player.isDead()) {
             if (player.isPendingRevive()) {
-               // 玩家對假人用了祝復或復活術 -> 0.25秒內自動幫假人按「確認復活」站起來！
                player.reviveAnswer(1);
                player.fullRestore();
                player.getAI().setIntentionActive();
             } else {
-               // 一般陣亡 -> 確保觸發自動復活排程
                handleFakePlayerDeath(player);
             }
             continue;
          }
 
-         if (now < NEXT_AI_THINK_AT.getOrDefault(player, 0L)) {
+         FakePlayerContext ctx = getContext(player);
+         if (now < ctx.nextAiThinkAt) {
             continue;
          }
-         NEXT_AI_THINK_AT.put(player, now + Rnd.get(650, 950));
+         ctx.nextAiThinkAt = now + Rnd.get(650, 950);
 
-                          try {
-                        // 🔥 已在 prepareCombatFakePlayer 源頭移除坐騎/變身技能，此處僅保留極輕量的狀態防呆
+         try {
             if (player.isMounted()) {
                player.dismount();
             }
@@ -1885,39 +1706,39 @@ public class FakePlayerPopulationManager {
 
             if (player.isTeleporting()) player.setTeleporting(false, false);
             if (player.isOverloaded()) player.setOverloaded(false);
-			// 防呆：若假人超出地圖邊界（X/Y 越界，或掉進深淵/飛上高空），立即拉回安全地面並刷新視野
-                        if (player.getInstanceId() == 0 && !isValidWorldCoordinates(player.getX(), player.getY(), player.getZ())) {
-   player.setTarget(null);
-   Location safeLoc = getSafeFallbackLocation(player);
-   player.teleToLocation(safeLoc, true);
-   player.revalidateZone(true);
-   player.broadcastInfo();
-   player.broadcastUserInfo();
-   continue;
-}
 
-                        // 1. 定期補充物資、開啟靈魂彈，並同步假人組隊狀態圖示給隊友
-            if (now >= NEXT_RESOURCE_SYNC_AT.getOrDefault(player, 0L)) {
-               NEXT_RESOURCE_SYNC_AT.put(player, now + RESOURCE_SYNC_INTERVAL_MS);
+            if (player.getInstanceId() == 0 && !isValidWorldCoordinates(player.getX(), player.getY(), player.getZ())) {
+               player.setTarget(null);
+               Location safeLoc = getSafeFallbackLocation(player);
+               player.teleToLocation(safeLoc, true);
+               player.revalidateZone(true);
+               player.broadcastInfo();
+               player.broadcastUserInfo();
+               continue;
+            }
+
+            // 1. 定期補充物資、開啟靈魂彈，並同步假人組隊狀態圖示給隊友
+            if (now >= ctx.nextResourceSyncAt) {
+               ctx.nextResourceSyncAt = now + RESOURCE_SYNC_INTERVAL_MS;
                prepareFakeConsumables(player);
                broadcastFakePartyEffects(player);
             }
 
-                        // 2. 定期檢查武器是否符合等級，並強制同步外觀封包給周圍玩家
-            if (now >= NEXT_EQUIPMENT_CHECK_AT.getOrDefault(player, 0L)) {
-               NEXT_EQUIPMENT_CHECK_AT.put(player, now + EQUIPMENT_CHECK_INTERVAL_MS);
+            // 2. 定期檢查武器是否符合等級，並強制同步外觀封包給周圍玩家
+            if (now >= ctx.nextEquipmentCheckAt) {
+               ctx.nextEquipmentCheckAt = now + EQUIPMENT_CHECK_INTERVAL_MS;
                ensureCombatWeapon(player);
                player.broadcastUserInfo();
             }
 
             // 3. 升級自動偵測
             int currentLevel = player.getLevel();
-            Integer lastLevel = LAST_LEVELS.put(player, currentLevel);
-            if (lastLevel != null && lastLevel != currentLevel) {
+            int lastLevel = ctx.lastLevel;
+            ctx.lastLevel = currentLevel;
+            if (lastLevel != -1 && lastLevel != currentLevel) {
                player.setTarget(null);
                player.setTitle(String.valueOf(currentLevel));
                prepareCombatFakePlayer(player);
-               SUPPORT_ROLE_CACHE.remove(player);
                applyFixedBGradeEquipment(player);
                configureAutomaticPotion(player);
             }
@@ -1935,27 +1756,30 @@ public class FakePlayerPopulationManager {
             if (!player.isInParty() && Rnd.get(100) < 15) {
                autoFormFakeParty(player);
             }
-		    // 5.6 全方位輔助、歌舞與自體 Buff AI（優先於反擊，確保戰鬥中也能跳滿全隊歌舞）
+
+            // 5.6 全方位輔助、歌舞與自體 Buff AI
             boolean needHeal = player.isInParty() && checkPartyNeedsHealing(player);
-            if (needHeal || now >= NEXT_PARTY_SUPPORT_AT.getOrDefault(player, 0L)) {
+            if (needHeal || now >= ctx.nextPartySupportAt) {
                if (needHeal && player.isAttackingNow()) {
                   player.abortAttack();
                }
                boolean casted = performPartySupport(player);
-               NEXT_PARTY_SUPPORT_AT.put(player, now + (casted ? 25000L : 10000L));
+               ctx.nextPartySupportAt = now + (casted ? 25000L : 10000L);
                if (casted) {
                   player.getAI().notifyActionThink();
                   continue;
                }
             }
-            // 🔥 5.7 維因召喚師雙使魔管理（自動補召 2 隻使魔、發放獸用靈魂彈並同步圍毆）
+
+            // 5.7 維因召喚師雙使魔管理
             if (player.getPlayerClass() != null && player.getPlayerClass().isSummoner()) {
                if (manageFakeSummonerServitors(player)) {
                   player.getAI().notifyActionThink();
                   continue;
                }
             }
-            // 6. 優先反擊正在攻擊自己的怪物（討伐期間無視普通小怪騷擾，專心圍毆首領）
+
+            // 6. 優先反擊正在攻擊自己的怪物
             Monster attacker = null;
             Set<?> attackBy = player.getAttackByList();
             if (attackBy != null && !attackBy.isEmpty()) {
@@ -1978,12 +1802,11 @@ public class FakePlayerPopulationManager {
                continue;
             }
 
-                // 7. 組隊跟隨與集火 AI（優先跟隊長打同一隻；若隊長 5 秒沒打怪則放行自主找怪）
+            // 7. 組隊跟隨與集火 AI
             if (player.isInParty() && player.getParty() != null) {
                Party party = player.getParty();
                Player leader = party.getLeader();
 
-               // 🔥 新增：如果目前隊長是假人，但隊伍裡有真人玩家，立刻自動把隊長移交給真人！
                if (leader != null && leader.isFakePlayer() && leader == player) {
                   for (Player member : party.getMembers()) {
                      if (member != null && !member.isFakePlayer() && member.isOnline()) {
@@ -1994,21 +1817,20 @@ public class FakePlayerPopulationManager {
                   }
                }
 
-                if (leader != null && leader != player && leader.isSpawned() && !leader.isDead()) {
+               if (leader != null && leader != player && leader.isSpawned() && !leader.isDead()) {
                   if (leader.isInvisible()) {
                      continue;
                   }
-                  // 距離過遠（> 600 碼）或跨副本，交給原本的傳送與跟隨邏輯
                   if (leader.getInstanceId() != player.getInstanceId() || player.calculateDistance3D(leader) > 600.0) {
                      if (handlePartyFollowAndAssist(player)) {
                         player.getAI().notifyActionThink();
                         continue;
                      }
                   }
-                  // 隊長 600 碼內：檢查隊長是否正在選取/攻擊活著的怪物
+                  FakePlayerContext leaderCtx = getContext(leader);
                   if (leader.getTarget() instanceof Monster leaderTarget && !leaderTarget.isDead() && isAnyNormalCombatMonster(leaderTarget, player)) {
-                     LEADER_LAST_COMBAT_AT.put(leader, now);
-                     PARTY_PATROL_POINTS.remove(player);
+                     leaderCtx.leaderLastCombatAt = now;
+                     ctx.partyPatrolPoint = null;
                      reserveMonsterTarget(player, leaderTarget);
                      if (!tryUseOffensiveCombatSkill(player, leaderTarget)) {
                         forceFakePhysicalAttack(player, leaderTarget);
@@ -2016,36 +1838,30 @@ public class FakePlayerPopulationManager {
                      player.getAI().notifyActionThink();
                      continue;
                   }
-                  // 隊長目前沒選怪：判斷是否已經超過 5 秒（5000ms）沒打怪
-                  long lastCombat = LEADER_LAST_COMBAT_AT.getOrDefault(leader, 0L);
-                  if (now - lastCombat < 5000L) {
-                     // 5 秒緩衝期內：先停手待命跟隨隊長，不亂開其他怪
+                  if (now - leaderCtx.leaderLastCombatAt < 5000L) {
                      if (player.getTarget() instanceof Monster m && !m.isDead()) {
                         player.setTarget(null);
                         player.getAI().setIntentionActive();
                      }
                      continue;
                   }
-                  // 超過 5 秒隊長仍未開怪 -> 自動放行往下執行第 8 步（handleAutonomousHunting）自主找怪！
                }
             }
-                         // 🔥 7.5 全服討伐軍集火令：討伐期間，所有在總指揮官 3000 碼內的假人聯軍，死死鎖定首領圍毆，嚴禁打小怪或飛走！
+
+            // 7.5 全服討伐軍集火令
             if (now < RAID_RALLY_UNTIL && RAID_RALLY_COMMANDER != null && RAID_RALLY_COMMANDER.isOnline() && !RAID_RALLY_COMMANDER.isDead()) {
                if (player.getInstanceId() == RAID_RALLY_COMMANDER.getInstanceId() && player.calculateDistance3D(RAID_RALLY_COMMANDER) <= 3000.0) {
                   Monster bossTarget = null;
-                  // 1. 優先打指揮官當前選中的目標
                   if (RAID_RALLY_COMMANDER.getTarget() instanceof Monster cmdTarget && !cmdTarget.isDead() && isAnyNormalCombatMonster(cmdTarget, player)) {
                      bossTarget = cmdTarget;
                   } else {
-                     // 2. 若指揮官瞬間失去目標，自動搜尋指揮官周圍 2500 碼內活著的首領 (isRaid) 繼續圍毆！
                      List<Monster> nearbyBosses = World.getVisibleObjectsInRange(RAID_RALLY_COMMANDER, Monster.class, 2500, m -> m != null && !m.isDead() && (m.isRaid() || RAID_RALLY_COMMANDER.getInstanceId() > 0));
                      if (!nearbyBosses.isEmpty()) {
                         bossTarget = nearbyBosses.get(0);
                      }
                   }
 
-                     if (bossTarget != null) {
-                     // 🔥 只要指揮官還在打王，討伐令就自動續命 10 分鐘，王沒死全軍絕不溜走！
+                  if (bossTarget != null) {
                      RAID_RALLY_UNTIL = Math.max(RAID_RALLY_UNTIL, now + 600000L);
                      reserveMonsterTarget(player, bossTarget);
                      if (!tryUseOffensiveCombatSkill(player, bossTarget)) {
@@ -2054,13 +1870,11 @@ public class FakePlayerPopulationManager {
                      player.getAI().notifyActionThink();
                      continue;
                   }
-
-                  // 首領未開戰或剛死時，全軍在指揮官周圍原地待命，絕不執行第 8 步去打小怪或飛走！
                   continue;
                }
             }
 
-                       // 8. 自主打怪與全圖找怪傳送
+            // 8. 自主打怪與全圖找怪傳送
             handleAutonomousHunting(player);
             player.getAI().notifyActionThink();
 
@@ -2070,10 +1884,11 @@ public class FakePlayerPopulationManager {
       }
    }
 
-   private static boolean canPartyMoveNow(Player player) {
+      private static boolean canPartyMoveNow(Player player) {
       long now = System.currentTimeMillis();
-      if (now < NEXT_PARTY_MOVE_AT.getOrDefault(player, 0L)) return false;
-      NEXT_PARTY_MOVE_AT.put(player, now + 1500L);
+      FakePlayerContext ctx = getContext(player);
+      if (now < ctx.nextPartyMoveAt) return false;
+      ctx.nextPartyMoveAt = now + 1500L;
       return true;
    }
 
@@ -2082,27 +1897,24 @@ public class FakePlayerPopulationManager {
       Player leader = player.getParty().getLeader();
       if (leader == null || leader == player || leader.isFakePlayer() || !leader.isOnline() || !leader.isSpawned() || leader.isDead()) return false;
 
-      // 跨副本自動傳送跟隨隊長
       if (player.getInstanceId() != leader.getInstanceId() && !player.isCastingNow()) {
-   var inst = leader.getInstanceWorld();
-   if (inst != null) {
-      inst.addAllowed(player);
-   }
-   player.setInstance(inst);
-   player.teleToLocation(new Location(leader.getX() + Rnd.get(-100, 100), leader.getY() + Rnd.get(-100, 100), leader.getZ()), false);
-   return true;
-}
+         var inst = leader.getInstanceWorld();
+         if (inst != null) {
+            inst.addAllowed(player);
+         }
+         player.setInstance(inst);
+         player.teleToLocation(new Location(leader.getX() + Rnd.get(-100, 100), leader.getY() + Rnd.get(-100, 100), leader.getZ()), false);
+         return true;
+      }
 
-      // 距離隊長超過 2500 碼直接傳送至隊長身邊，避免卡地形
       double distToLeader = player.calculateDistance3D(leader);
       if (distToLeader > 2500.0 && !player.isCastingNow()) {
          player.teleToLocation(new Location(leader.getX() + Rnd.get(-120, 120), leader.getY() + Rnd.get(-120, 120), leader.getZ()), true);
          return true;
       }
 
-      // 集火隊長正在攻擊的怪物
       if (leader.getTarget() instanceof Monster leaderTarget && !leaderTarget.isDead() && isAnyNormalCombatMonster(leaderTarget, player)) {
-         PARTY_PATROL_POINTS.remove(player);
+         getContext(player).partyPatrolPoint = null;
          reserveMonsterTarget(player, leaderTarget);
          if (!tryUseOffensiveCombatSkill(player, leaderTarget)) {
             forceFakePhysicalAttack(player, leaderTarget);
@@ -2110,13 +1922,11 @@ public class FakePlayerPopulationManager {
          return true;
       }
 
-      // 隊長沒打怪時，若假人目標超出隊長周圍 1200 碼則取消目標
       if (player.getTarget() instanceof Monster currentMonster && leader.calculateDistance3D(currentMonster) > 1200.0) {
          player.setTarget(null);
          player.getAI().setIntentionActive();
       }
 
-      // 距離隊長超過 900 碼主動跑向隊長
       if (distToLeader > 900.0 && !player.isMovementDisabled() && !player.isCastingNow()) {
          if (canPartyMoveNow(player)) {
             player.getAI().setIntentionMoveTo(new Location(leader.getX() + Rnd.get(-150, 150), leader.getY() + Rnd.get(-150, 150), leader.getZ()));
@@ -2126,16 +1936,15 @@ public class FakePlayerPopulationManager {
       return false;
    }
 
-      private static boolean handleAutonomousHunting(Player player) {
+   private static boolean handleAutonomousHunting(Player player) {
       boolean followingRealLeader = player.isInParty() && player.getParty() != null && player.getParty().getLeader() != null && !player.getParty().getLeader().isFakePlayer();
       Player leader = followingRealLeader ? player.getParty().getLeader() : null;
-   // 🔥 討伐令期間，在總指揮官 3000 碼內的聯軍（包含外圍分隊）嚴禁觸發全圖找怪傳送飛走！
-   if (System.currentTimeMillis() < RAID_RALLY_UNTIL && RAID_RALLY_COMMANDER != null
-      && player.getInstanceId() == RAID_RALLY_COMMANDER.getInstanceId()
-      && player.calculateDistance3D(RAID_RALLY_COMMANDER) <= 3000.0) {
-      return true;
-   }
-	  // 只要隊長有選取/攻擊活著的怪物，立刻放棄原本的怪，轉火隊長的目標
+      if (System.currentTimeMillis() < RAID_RALLY_UNTIL && RAID_RALLY_COMMANDER != null
+         && player.getInstanceId() == RAID_RALLY_COMMANDER.getInstanceId()
+         && player.calculateDistance3D(RAID_RALLY_COMMANDER) <= 3000.0) {
+         return true;
+      }
+
       if (leader != null && !leader.isInvisible() && leader.getTarget() instanceof Monster leaderTarget && !leaderTarget.isDead() && isAnyNormalCombatMonster(leaderTarget, player)) {
          reserveMonsterTarget(player, leaderTarget);
          if (!tryUseOffensiveCombatSkill(player, leaderTarget)) {
@@ -2143,36 +1952,35 @@ public class FakePlayerPopulationManager {
          }
          return true;
       }
-            Monster targetMonster = (player.getTarget() instanceof Monster existing && isAnyNormalCombatMonster(existing, player)) ? existing : null;
+
+      Monster targetMonster = (player.getTarget() instanceof Monster existing && isAnyNormalCombatMonster(existing, player)) ? existing : null;
       if (targetMonster == null) {
          targetMonster = followingRealLeader && leader != null
             ? findSuitableMonsterNearby(leader, 1200)
             : findSuitableMonsterNearby(player, FakePlayersConfig.FAKE_PLAYER_HUNT_SEARCH_RANGE);
       }
 
-      // 周圍找不到怪時的處理
       if (targetMonster == null) {
          if (followingRealLeader && leader != null) {
-            // 組隊狀態：在隊長周圍環形走動巡邏
-            Location patrol = PARTY_PATROL_POINTS.get(player);
+            FakePlayerContext ctx = getContext(player);
+            Location patrol = ctx.partyPatrolPoint;
             if (patrol == null || player.calculateDistance3D(patrol) <= 100.0 || leader.calculateDistance3D(patrol) > 500.0) {
-               int step = PARTY_PATROL_STEPS.merge(player, 1, Integer::sum);
+               int step = ++ctx.partyPatrolStep;
                double angle = ((player.getObjectId() * 137.508 + step * 67.0) % 360.0) * Math.PI / 180.0;
-               patrol = new Location(leader.getX() + (int)(Math.cos(angle) * 280.0), leader.getY() + (int)(Math.sin(angle) * 280.0), leader.getZ());
-               PARTY_PATROL_POINTS.put(player, patrol);
+               patrol = new Location(leader.getX() + (int) (Math.cos(angle) * 280.0), leader.getY() + (int) (Math.sin(angle) * 280.0), leader.getZ());
+               ctx.partyPatrolPoint = patrol;
             }
             if (player.calculateDistance3D(patrol) > 100.0 && !player.isMovementDisabled() && canPartyMoveNow(player)) {
                player.getAI().setIntentionMoveTo(patrol);
             }
             return true;
          } else {
-            // 單人練功：全圖找怪並直接傳送過去（含完整 XYZ 邊界防呆）
             Monster globalTarget = findGlobalSuitableMonster(player);
             if (globalTarget != null) {
                int gx = globalTarget.getX();
                int gy = globalTarget.getY();
                int gz = globalTarget.getZ();
-            if (isValidWorldCoordinates(gx, gy, gz)) {
+               if (isValidWorldCoordinates(gx, gy, gz)) {
                   reserveMonsterTarget(player, globalTarget);
                   player.teleToLocation(new Location(gx, gy, gz + 25), true);
                   player.revalidateZone(true);
@@ -2192,17 +2000,18 @@ public class FakePlayerPopulationManager {
       return true;
    }
 
-   private static boolean checkPartyNeedsHealing(Player player) {
+      private static boolean checkPartyNeedsHealing(Player player) {
       List<Player> members = player.getParty().getMembers().stream().filter(m -> m != null && m.isOnline() && m.isSpawned() && !m.isDead()).toList();
       if (members.size() < 2) return false;
       double threshold = FakePlayersConfig.FAKE_PLAYER_SUPPORT_HEAL_PERCENT / 100.0;
       boolean lowHp = members.stream().anyMatch(m -> m.getMaxHp() > 0 && (m.getCurrentHp() / m.getMaxHp()) < threshold);
-      if (lowHp) PARTY_HEALING_MODE.put(player, true);
-      else if (members.stream().allMatch(m -> m.getCurrentHp() >= m.getMaxHp() * 0.95)) PARTY_HEALING_MODE.remove(player);
-      return PARTY_HEALING_MODE.getOrDefault(player, false);
+      FakePlayerContext ctx = getContext(player);
+      if (lowHp) ctx.partyHealingMode = true;
+      else if (members.stream().allMatch(m -> m.getCurrentHp() >= m.getMaxHp() * 0.95)) ctx.partyHealingMode = false;
+      return ctx.partyHealingMode;
    }
 
-         private static boolean isIssThirtyMinMelody(Skill skill) {
+   private static boolean isIssThirtyMinMelody(Skill skill) {
       if (skill == null || skill.getName() == null) {
          return false;
       }
@@ -2210,8 +2019,9 @@ public class FakePlayerPopulationManager {
       return name.contains("horn") || name.contains("drum") || name.contains("organ") || name.contains("guitar") || name.contains("harp")
          || name.contains("lute") || name.contains("melody")
          || name.contains("角笛") || name.contains("鼓聲") || name.contains("管風琴") || name.contains("吉他") || name.contains("豎琴") || name.contains("旋律");
-		 }	 
-		    private static boolean isIssSonataOrHarmony(Skill skill) {
+   }
+
+   private static boolean isIssSonataOrHarmony(Skill skill) {
       if (skill == null || skill.getName() == null) {
          return false;
       }
@@ -2219,15 +2029,24 @@ public class FakePlayerPopulationManager {
       return name.contains("sonata") || name.contains("harmony") || name.contains("rhapsody")
          || name.contains("奏鳴曲") || name.contains("和聲") || name.contains("狂想曲");
    }
-   
-    private static boolean performPartySupport(Player player) {
+       private static boolean hasSkillOrAbnormal(Player target, Skill skill) {
+      if (target == null || skill == null) {
+         return false;
+      }
+      if (target.isAffectedBySkill(skill.getId())) {
+         return true;
+      }
+      AbnormalType abType = skill.getAbnormalType();
+      return abType != null && abType != AbnormalType.NONE && target.hasAbnormalType(abType);
+   }
+
+   private static boolean performPartySupport(Player player) {
       if (player == null || player.isDead() || player.isCastingNow()) return false;
 
       List<Player> members = (player.isInParty() && player.getParty() != null)
          ? player.getParty().getMembers().stream().filter(m -> m != null && m.isOnline() && m.isSpawned() && !m.isDead()).toList()
          : List.of(player);
 
-      // 1. 【隊伍治療】優先治療血量低於設定百分比的隊友（支援 HEAL、HP、HEAL_PERCENT 等所有補血類型）
       double threshold = FakePlayersConfig.FAKE_PLAYER_SUPPORT_HEAL_PERCENT / 100.0;
       Player lowest = members.stream().filter(m -> m.getMaxHp() > 0 && (m.getCurrentHp() / m.getMaxHp()) < threshold)
          .min(Comparator.comparingDouble(m -> m.getCurrentHp() / m.getMaxHp())).orElse(null);
@@ -2235,7 +2054,7 @@ public class FakePlayerPopulationManager {
       if (lowest != null) {
          for (Skill skill : player.getAllSkills()) {
             if (isUsablePositiveSupportSkill(skill) && !player.isSkillDisabled(skill)
-                             && skill.hasEffectType(EffectType.HEAL, EffectType.CPHEAL)) {
+               && skill.hasEffectType(EffectType.HEAL, EffectType.CPHEAL)) {
                Player target = (skill.getAffectScope() == AffectScope.PARTY || skill.getAffectScope() == AffectScope.RANGE) ? player : lowest;
                if (player.calculateDistance3D(target) <= 900.0) {
                   if (player.isAttackingNow()) {
@@ -2248,10 +2067,9 @@ public class FakePlayerPopulationManager {
          }
       }
 
-                  // 🔥 移除原本的 if (player.isAttackingNow()) return false; 改為需要放歌舞時才暫停普攻
       long now = System.currentTimeMillis();
+      FakePlayerContext ctx = getContext(player);
       List<Skill> sortedSkills = new ArrayList<>(player.getAllSkills());
-            // 優先順序：1. 四大 30 分鐘旋律（角笛/鼓聲/管風琴/吉他/豎琴）最優先 -> 2. 技能 ID 由大到小（4轉奏鳴曲優先）
       sortedSkills.sort((a, b) -> {
          boolean aMelody = isIssThirtyMinMelody(a);
          boolean bMelody = isIssThirtyMinMelody(b);
@@ -2261,16 +2079,14 @@ public class FakePlayerPopulationManager {
          return Integer.compare(b != null ? b.getId() : 0, a != null ? a.getId() : 0);
       });
 
-      for (Skill skill : sortedSkills) {
+            for (Skill skill : sortedSkills) {
          if (!isUsablePositiveSupportSkill(skill) || !isPositiveBuffSkill(skill) || player.isSkillDisabled(skill)) {
             continue;
          }
 
-                  // 單一技能 29 分鐘內若已施放過則跳過（防止同類 Buff 互相覆蓋），但若有真人隊友缺少此狀態則立刻補放
-         String retryKey = player.getObjectId() + ":" + skill.getId();
-         long retryDeadline = SUPPORT_SKILL_RETRY_AT.getOrDefault(retryKey, 0L);
+         int skillId = skill.getId();
+         long retryDeadline = ctx.supportSkillRetryAt.getOrDefault(skillId, 0L);
 
-         // 確保有足夠精靈礦石 (ID: 3031) 或魔石 (ID: 1785)
          if (skill.getItemConsumeId() > 0 && player.getInventory().getInventoryItemCount(skill.getItemConsumeId(), -1) < skill.getItemConsumeCount()) {
             player.getInventory().addItem(ItemProcessType.REWARD, skill.getItemConsumeId(), 500, player, null);
          }
@@ -2278,14 +2094,13 @@ public class FakePlayerPopulationManager {
          AffectScope scope = skill.getAffectScope();
          TargetType targetType = skill.getTargetType();
 
-         // 情況 A：純自體增益技能（29 分鐘冷卻防互蓋）
          if (targetType == TargetType.SELF && scope == AffectScope.SINGLE) {
-            if (now >= retryDeadline && !player.isAffectedBySkill(skill.getId()) && LAST_PARTY_SUPPORT_SKILL.getOrDefault(player, -1) != skill.getId()) {
+            if (now >= retryDeadline && !hasSkillOrAbnormal(player, skill) && ctx.lastPartySupportSkill != skillId) {
                if (player.isAttackingNow()) player.abortAttack();
                player.setCurrentMp(player.getMaxMp());
                if (SkillCaster.castSkill(player, player, skill, null, SkillCastingType.NORMAL, false, false) != null) {
-                  LAST_PARTY_SUPPORT_SKILL.put(player, skill.getId());
-                  SUPPORT_SKILL_RETRY_AT.put(retryKey, now + 1740000L);
+                  ctx.lastPartySupportSkill = skillId;
+                  ctx.supportSkillRetryAt.put(skillId, now + 1740000L);
                   broadcastFakePartyEffects(player);
                   return true;
                }
@@ -2293,27 +2108,24 @@ public class FakePlayerPopulationManager {
             continue;
          }
 
-         // 情況 B：君主專屬血盟技能（AffectScope.PLEDGE）-> 直接跳過，避免對無血盟隊友空放罰站
          if (scope == AffectScope.PLEDGE) {
             continue;
          }
 
-         // 情況 C：一般隊伍範圍 Buff / 戰狂 / 歌舞 / 奏鳴曲 / 四大 30 分鐘旋律 / 單體和聲
          if (scope == AffectScope.PARTY || scope == AffectScope.RANGE || isIssSonataOrHarmony(skill)) {
             boolean isMelody = isIssThirtyMinMelody(skill);
             boolean isSonataOrHarmony = isIssSonataOrHarmony(skill);
             int xmlDurationSec = skill.getAbnormalTime();
             long smartCooldownMs = (xmlDurationSec > 75) ? ((xmlDurationSec - 15) * 1000L) : 290000L;
 
-            // 1. 單體「和聲（Harmony）」：逐一幫缺少和聲的隊友施放（且防三種和聲互蓋）
             if (scope == AffectScope.SINGLE && isSonataOrHarmony) {
                if (player.isInParty()) {
                   for (Player m : members) {
-                     if (player.calculateDistance3D(m) <= 900.0 && !m.isAffectedBySkill(skill.getId())) {
+                     if (player.calculateDistance3D(m) <= 900.0 && !hasSkillOrAbnormal(m, skill)) {
                         boolean alreadyHasHarmony = m.getEffectList().getEffects().stream()
                            .anyMatch(e -> e != null && e.getSkill() != null && (e.getSkill().getName().toLowerCase(Locale.ROOT).contains("harmony") || e.getSkill().getName().contains("和聲")));
                         if (!alreadyHasHarmony && (now >= retryDeadline)) {
-                           SUPPORT_SKILL_RETRY_AT.put(retryKey, now + smartCooldownMs);
+                           ctx.supportSkillRetryAt.put(skillId, now + smartCooldownMs);
                            if (player.isAttackingNow()) player.abortAttack();
                            player.setCurrentMp(player.getMaxMp());
                            if (SkillCaster.castSkill(player, m, skill, null, SkillCastingType.NORMAL, false, false) != null) {
@@ -2327,15 +2139,14 @@ public class FakePlayerPopulationManager {
                continue;
             }
 
-            // 2. 全隊「三大奏鳴曲（前進/鬥志/舒緩）」與「四大旋律」
-            boolean anyMissing = members.stream().anyMatch(m -> player.calculateDistance3D(m) <= 900.0 && !m.isAffectedBySkill(skill.getId()));
-            boolean realLeaderMissing = members.stream().anyMatch(m -> !m.isFakePlayer() && player.calculateDistance3D(m) <= 900.0 && !m.isAffectedBySkill(skill.getId()));
+            boolean anyMissing = members.stream().anyMatch(m -> player.calculateDistance3D(m) <= 900.0 && !hasSkillOrAbnormal(m, skill));
+            boolean realLeaderMissing = members.stream().anyMatch(m -> !m.isFakePlayer() && player.calculateDistance3D(m) <= 900.0 && !hasSkillOrAbnormal(m, skill));
             boolean shouldCast = (isMelody || isSonataOrHarmony)
-               ? (anyMissing || now >= retryDeadline)
+               ? (anyMissing && (now >= retryDeadline || realLeaderMissing))
                : (anyMissing && (now >= retryDeadline || realLeaderMissing));
 
-                       if (shouldCast) {
-               SUPPORT_SKILL_RETRY_AT.put(retryKey, now + smartCooldownMs);
+            if (shouldCast) {
+               ctx.supportSkillRetryAt.put(skillId, now + smartCooldownMs);
                if (player.isAttackingNow()) player.abortAttack();
                player.setCurrentMp(player.getMaxMp());
                if (SkillCaster.castSkill(player, player, skill, null, SkillCastingType.NORMAL, false, false) != null) {
@@ -2345,19 +2156,17 @@ public class FakePlayerPopulationManager {
                   return true;
                }
             }
-
             continue;
          }
 
-         // 情況 D：單體指定輔助技能（僅在有組隊時幫隊友施放）
          if (player.isInParty()) {
             for (Player m : members) {
-               if (player.calculateDistance3D(m) <= 900.0 && !m.isAffectedBySkill(skill.getId())) {
+               if (player.calculateDistance3D(m) <= 900.0 && !hasSkillOrAbnormal(m, skill)) {
                   if (now >= retryDeadline || !m.isFakePlayer()) {
                      if (player.isAttackingNow()) player.abortAttack();
                      player.setCurrentMp(player.getMaxMp());
                      if (SkillCaster.castSkill(player, m, skill, null, SkillCastingType.NORMAL, false, false) != null) {
-                        SUPPORT_SKILL_RETRY_AT.put(retryKey, now + 1740000L);
+                        ctx.supportSkillRetryAt.put(skillId, now + 1740000L);
                         broadcastFakePartyEffects(m);
                         return true;
                      }
@@ -2365,9 +2174,9 @@ public class FakePlayerPopulationManager {
                }
             }
          }
-	  }
+      }
       return false;
-     }
+   }
 
       public static void forceFakePhysicalAttack(Player player, Monster monster) {
       if (player == null || monster == null || player.isDead() || monster.isDead()) return;
@@ -2455,11 +2264,14 @@ public class FakePlayerPopulationManager {
       long minMs = FakePlayersConfig.FAKE_PLAYER_CHAT_MIN_INTERVAL * 1000L;
       long maxMs = FakePlayersConfig.FAKE_PLAYER_CHAT_MAX_INTERVAL * 1000L;
       for (Player fake : PLAYERS) {
-         if (fake != null && fake.isSpawned() && fake.isOnline() && now >= LAST_CHAT.getOrDefault(fake, 0L) && Rnd.get(100) < 22) {
-            String text = msg[Rnd.get(msg.length)].trim();
-            if (!text.isEmpty()) {
-               fake.broadcastPacket(new CreatureSay(fake, ChatType.GENERAL, fake.getName(), text));
-               LAST_CHAT.put(fake, now + Rnd.get(minMs, maxMs));
+         if (fake != null && fake.isSpawned() && fake.isOnline()) {
+            FakePlayerContext ctx = getContext(fake);
+            if (now >= ctx.lastChatAt && Rnd.get(100) < 22) {
+               String text = msg[Rnd.get(msg.length)].trim();
+               if (!text.isEmpty()) {
+                  fake.broadcastPacket(new CreatureSay(fake, ChatType.GENERAL, fake.getName(), text));
+                  ctx.lastChatAt = now + Rnd.get(minMs, maxMs);
+               }
             }
          }
       }
@@ -2572,7 +2384,14 @@ public class FakePlayerPopulationManager {
       }
 
                // 功能 C：真人喊「打王」或「raid」，依黃金戰法牧比例徵召 36 人適齡聯軍空降圍毆！
-      if (msg.contains("打王") || msg.contains("raid") || msg.contains("推王")) {
+         if (msg.contains("打王") || msg.contains("raid") || msg.contains("推王")) {
+		  long now = System.currentTimeMillis();
+         if (now < NEXT_RAID_COMMAND_ALLOWED_AT) {
+            long waitSec = Math.max(1L, (NEXT_RAID_COMMAND_ALLOWED_AT - now) / 1000L);
+            speaker.sendMessage("【黃金討伐軍】聯軍正在集結傳送中，請等待 " + waitSec + " 秒後再下達指令！");
+            return;
+		 }
+		 NEXT_RAID_COMMAND_ALLOWED_AT = now + 10000L;
          RAID_RALLY_UNTIL = System.currentTimeMillis() + 7200000L;
 		 RAID_RALLY_COMMANDER = speaker;
          Party mainParty = speaker.getParty();
@@ -2644,8 +2463,9 @@ public class FakePlayerPopulationManager {
                if (fake.isSpawned() && !fake.isDead()) {
                   fake.setTarget(null);
                   // 🔥 清空思考與輔助技能冷卻，落地第 1 秒立刻幫隊長刷滿加加與旋律！
-                  NEXT_AI_THINK_AT.remove(fake);
-                  NEXT_PARTY_SUPPORT_AT.remove(fake);
+                  FakePlayerContext ctx = getContext(fake);
+                  ctx.nextAiThinkAt = 0L;
+                  ctx.nextPartySupportAt = 0L;
                   if (fake.getInstanceId() != speaker.getInstanceId()) {
                      var inst = speaker.getInstanceWorld();
                      if (inst != null) {
@@ -2653,9 +2473,29 @@ public class FakePlayerPopulationManager {
                     }
                     fake.setInstance(inst);
                 } 
+				
+                                    // 1. 自動偵測指揮官所在的任何 BossZone（透過方法名稱比對，不受套件路徑限制）
+                  try {
+                     for (var zone : org.l2jmobius.gameserver.managers.ZoneManager.getInstance().getZones(speaker)) {
+                        if (zone != null && zone.getClass().getSimpleName().contains("BossZone")) {
+                           zone.getClass().getMethod("allowPlayerEntry", Player.class, int.class).invoke(zone, fake, 7200);
+                        }
+                     }
+                  } catch (Exception ignored) {
+                  }
+
                   fake.teleToLocation(dropLoc, true);
                   fake.onTeleported();
                   fake.revalidateZone(true);
+
+                  // 2. 若假人身上有任何監獄懲罰 (JAIL)，透過 PunishmentManager 立即解除
+                  if (fake.isJailed()) {
+                     org.l2jmobius.gameserver.managers.PunishmentManager.getInstance().stopPunishment(
+                        fake.getObjectId(),
+                        org.l2jmobius.gameserver.mechanics.punishment.PunishmentAffect.CHARACTER,
+                        org.l2jmobius.gameserver.mechanics.punishment.PunishmentType.JAIL
+                     );
+                  }
                   fake.broadcastInfo();
                   fake.broadcastUserInfo();
 				  fake.sendInfo(speaker);
@@ -2815,11 +2655,12 @@ public class FakePlayerPopulationManager {
       if (!AUTO_PARTY_ALLOWED.contains(leader)) {
          return;
       }
-      long now = System.currentTimeMillis();
-      if (now < NEXT_PARTY_FORM_AT.getOrDefault(leader, 0L)) {
+            long now = System.currentTimeMillis();
+      FakePlayerContext ctx = getContext(leader);
+      if (now < ctx.nextPartyFormAt) {
          return;
       }
-      NEXT_PARTY_FORM_AT.put(leader, now + 12000L);
+      ctx.nextPartyFormAt = now + 12000L;
       try {
          Party party = leader.getParty();
          int maxMembers = Math.min(9, FakePlayersConfig.FAKE_PLAYER_MAX_PARTY_MEMBERS);
@@ -2933,9 +2774,12 @@ if (targetMonster == null && player.isInParty() && player.getParty() != null) {
       }
    }
 
-         private static void exportFakePlayersStatusJson() {
+            private static void exportFakePlayersStatusJson() {
+      if (!JSON_EXPORT_RUNNING.compareAndSet(false, true)) {
+         return; // 上一次寫盤尚未完成則跳過，避免執行緒堆積
+      }
       try {
-         StringBuilder sb = new StringBuilder();
+         StringBuilder sb = new StringBuilder(PLAYERS.size() * 180 + 64);
          sb.append("{\"updatedAt\":").append(System.currentTimeMillis()).append(",\"players\":[");
          boolean first = true;
          for (Player p : PLAYERS) {
@@ -2943,7 +2787,7 @@ if (targetMonster == null && player.isInParty() && player.getParty() != null) {
                continue;
             }
             if (!first) {
-               sb.append(",");
+               sb.append(',');
             }
             first = false;
             String action = isShopPlayer(p) ? "擺攤/工房中"
@@ -2955,29 +2799,38 @@ if (targetMonster == null && player.isInParty() && player.getParty() != null) {
             String targetName = (targetObj != null && targetObj.getName() != null)
                ? targetObj.getName().replace("\"", "'").replace("\\", "")
                : "無";
-            sb.append("{")
-              .append("\"name\":\"").append(p.getName()).append("\",")
-              .append("\"level\":").append(p.getLevel()).append(",")
-              .append("\"class\":\"").append(p.getPlayerClass().name()).append("\",")
-              .append("\"hp\":").append((int) p.getCurrentHp()).append(",")
-              .append("\"maxHp\":").append(p.getMaxHp()).append(",")
-              .append("\"mp\":").append((int) p.getCurrentMp()).append(",")
-              .append("\"maxMp\":").append(p.getMaxMp()).append(",")
-              .append("\"x\":").append(p.getX()).append(",")
-              .append("\"y\":").append(p.getY()).append(",")
-              .append("\"inParty\":").append(p.isInParty()).append(",")
-              .append("\"isShop\":").append(isShopPlayer(p)).append(",")
-              .append("\"action\":\"").append(action).append("\",")
-              .append("\"target\":\"").append(targetName).append("\"")
-              .append("}");
+            sb.append("{\"name\":\"").append(p.getName())
+              .append("\",\"level\":").append(p.getLevel())
+              .append(",\"class\":\"").append(p.getPlayerClass().name())
+              .append("\",\"hp\":").append((int) p.getCurrentHp())
+              .append(",\"maxHp\":").append(p.getMaxHp())
+              .append(",\"mp\":").append((int) p.getCurrentMp())
+              .append(",\"maxMp\":").append(p.getMaxMp())
+              .append(",\"x\":").append(p.getX())
+              .append(",\"y\":").append(p.getY())
+              .append(",\"inParty\":").append(p.isInParty())
+              .append(",\"isShop\":").append(isShopPlayer(p))
+              .append(",\"action\":\"").append(action)
+              .append("\",\"target\":\"").append(targetName).append("\"}");
          }
          sb.append("]}");
-         java.nio.file.Files.writeString(
-            java.nio.file.Paths.get("D:/xampp/htdocs/fake_status.json"),
-            sb.toString(),
-            java.nio.charset.StandardCharsets.UTF_8
-         );
-      } catch (Exception ignored) {
+         final String jsonPayload = sb.toString();
+
+         // 將磁碟 I/O 丟給背景任務執行，不阻塞 AI 排程池
+         ThreadPool.execute(() -> {
+            try {
+               java.nio.file.Files.writeString(
+                  java.nio.file.Paths.get("D:/xampp/htdocs/fake_status.json"),
+                  jsonPayload,
+                  java.nio.charset.StandardCharsets.UTF_8
+               );
+            } catch (Exception ignored) {
+            } finally {
+               JSON_EXPORT_RUNNING.set(false);
+            }
+         });
+      } catch (Exception e) {
+         JSON_EXPORT_RUNNING.set(false);
       }
    }
 
@@ -2991,37 +2844,14 @@ if (targetMonster == null && player.isInParty() && player.getParty() != null) {
       } catch (Exception ignored) {
       }
    }
-      private static void cleanupPlayerState(Player player) {
+        private static void cleanupPlayerState(Player player) {
       if (player == null) {
          return;
       }
       MatchingRoomManager.getInstance().removeFromWaitingList(player);
       PLAYERS.remove(player);
       AUTO_PARTY_ALLOWED.remove(player);
-      LAST_LEVELS.remove(player);
-      LAST_CHAT.remove(player);
-      NEXT_LOOT_CHECK_AT.remove(player);
-      NEXT_PARTY_FORM_AT.remove(player);
-      CACHED_AOE_MONSTER_COUNT.remove(player);
-      NEXT_AOE_SCAN_AT.remove(player);
-      NEXT_AI_THINK_AT.remove(player);
-      NEXT_PARTY_SUPPORT_AT.remove(player);
-      NEXT_PARTY_MOVE_AT.remove(player);
-      PARTY_PATROL_POINTS.remove(player);
-      PARTY_PATROL_ANCHORS.remove(player);
-      PARTY_PATROL_STEPS.remove(player);
-      LAST_PARTY_SUPPORT_SKILL.remove(player);
-      LAST_OFFENSIVE_SKILL.remove(player);
-      LEADER_LAST_COMBAT_AT.remove(player);
-      PARTY_HEALING_MODE.remove(player);
-      SUPPORT_ROLE_CACHE.remove(player);
-      NEXT_RESOURCE_SYNC_AT.remove(player);
-      NEXT_EQUIPMENT_CHECK_AT.remove(player);
-      DEATH_RESPAWN_PENDING.remove(player);
-
-      // 清理該假人專屬的技能冷卻鍵值
-      String prefix = player.getObjectId() + ":";
-      SUPPORT_SKILL_RETRY_AT.keySet().removeIf(key -> key.startsWith(prefix));
+      CONTEXTS.remove(player.getObjectId()); // 一次清除該假人所有狀態與技能冷卻
    }
    public static List<Player> getPlayers() {
       return PLAYERS;
