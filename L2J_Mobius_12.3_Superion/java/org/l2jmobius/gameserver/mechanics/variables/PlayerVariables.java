@@ -146,6 +146,7 @@ public class PlayerVariables extends AbstractVariables
 	public static final String PVP_STREAK = "PVP_STREAK";
 	public static final String ILLUSORY_POINTS_ACQUIRED = "ILLUSORY_POINTS_ACQUIRED";
 	public static final String ILLUSORY_POINTS_USED = "ILLUSORY_POINTS_USED";
+	public static final String ILLUSORY_POINTS_BONUS = "ILLUSORY_POINTS_BONUS";
 	public static final String CROSS_EVENT_DAILY_RESET_COUNT = "CROSS_EVENT_DAILY_RESET_COUNT";
 	public static final String CROSS_EVENT_CELLS = "CROSS_EVENT_CELLS";
 	public static final String CROSS_EVENT_REWARDS = "CROSS_EVENT_REWARDS";

@@ -872,6 +872,7 @@
 																</xs:complexType>
 															</xs:element>
 															<xs:element name="overHit" type="xs:boolean" />
+															<xs:element name="maxPoints" type="xs:boolean" />
 															<xs:element name="pDefMod">
 																<xs:complexType mixed="true">
 																	<xs:sequence minOccurs="0">

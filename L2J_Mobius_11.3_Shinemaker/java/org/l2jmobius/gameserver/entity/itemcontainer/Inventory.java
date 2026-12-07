@@ -60,6 +60,7 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.item.type.ArmorType;
 import org.l2jmobius.gameserver.entity.item.type.EtcItemType;
 import org.l2jmobius.gameserver.entity.item.type.WeaponType;
+import org.l2jmobius.gameserver.managers.IllusoryEquipmentManager;
 import org.l2jmobius.gameserver.managers.ItemManager;
 import org.l2jmobius.gameserver.mechanics.effects.EffectFlag;
 import org.l2jmobius.gameserver.mechanics.events.EventDispatcher;
@@ -1237,7 +1238,15 @@ public abstract class Inventory extends ItemContainer
 		super.addItem(item);
 		if (item.isEquipped())
 		{
-			equipItem(item);
+			final int savedSlot = item.getLocationSlot();
+			if (item.isVirtual() && (savedSlot >= 0) && (savedSlot < PAPERDOLL_TOTALSLOTS) && (_paperdoll[savedSlot] == null))
+			{
+				setPaperdollItem(savedSlot, item);
+			}
+			else
+			{
+				equipItem(item);
+			}
 		}
 	}
 	
@@ -1523,6 +1532,13 @@ public abstract class Inventory extends ItemContainer
 							player.sendSkillList();
 						}
 					}
+				}
+				
+				if (old.isVirtual() && owner.isPlayer() && !IllusoryEquipmentManager.isInternalOperation())
+				{
+					final Player player = owner.asPlayer();
+					player.destroyItem(ItemProcessType.DESTROY, old, player, false);
+					IllusoryEquipmentManager.getInstance().onVirtualReplaced(player, old, slot);
 				}
 			}
 			

@@ -21,8 +21,8 @@
 package org.l2jmobius.gameserver.network.serverpackets.virtualItem;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
-import org.l2jmobius.gameserver.config.IllusoryEquipmentConfig;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.managers.IllusoryEquipmentManager;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
@@ -50,9 +50,10 @@ public class ExVirtualItemSystemPointInfo extends ServerPacket
 	public void writeImpl(GameClient client, WriteBuffer buffer)
 	{
 		ServerPackets.EX_VIRTUALITEM_SYSTEM_POINT_INFO.writeId(this, buffer);
+		final int cap = IllusoryEquipmentManager.getInstance().getPointCap(_player);
 		buffer.writeInt(_illusoryPointsDiff); // var int nDiffPoint;
-		buffer.writeInt(_illusoryPointsAcquired); // var int nTotalGetVISPoint; Total Illusory Points acquired
+		buffer.writeInt(Math.min(_illusoryPointsAcquired, cap)); // var int nTotalGetVISPoint; Total Illusory Points acquired
 		buffer.writeInt(_illusoryPointsUsed); // var int nTotalUsedVISPoint; Total Illusory Points used
-		buffer.writeInt(IllusoryEquipmentConfig.ILLUSORY_EQUIPMENT_EVENT_POINTS_LIMIT); // // var int nVISMaxPoint; max available points default 600
+		buffer.writeInt(cap); // var int nVISMaxPoint; max available points
 	}
 }

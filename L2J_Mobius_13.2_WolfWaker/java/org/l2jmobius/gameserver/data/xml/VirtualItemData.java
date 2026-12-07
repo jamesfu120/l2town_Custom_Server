@@ -32,18 +32,19 @@ import org.w3c.dom.Node;
 
 import org.l2jmobius.commons.util.IXmlReader;
 import org.l2jmobius.gameserver.config.IllusoryEquipmentConfig;
+import org.l2jmobius.gameserver.managers.IllusoryEquipmentManager;
 import org.l2jmobius.gameserver.data.holders.VirtualItemHolder;
-import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * @author CostyKiller
+ * @author CostyKiller, Notorion
  */
 public class VirtualItemData implements IXmlReader
 {
 	private static final Logger LOGGER = Logger.getLogger(VirtualItemData.class.getName());
 	
 	private static final Map<Integer, VirtualItemHolder> VIRTUAL_ITEMS = new HashMap<>();
+	private static final Map<Integer, Map<Integer, VirtualItemHolder>> VIRTUAL_ITEM_STATS = new HashMap<>();
 	
 	protected VirtualItemData()
 	{
@@ -57,6 +58,7 @@ public class VirtualItemData implements IXmlReader
 	public void load()
 	{
 		VIRTUAL_ITEMS.clear();
+		VIRTUAL_ITEM_STATS.clear();
 		
 		if (IllusoryEquipmentConfig.ILLUSORY_EQUIPMENT_ENABLED)
 		{
@@ -109,23 +111,37 @@ public class VirtualItemData implements IXmlReader
 								itemId = parseInteger(attrs, "itemId");
 								enchant = parseInteger(attrs, "enchant");
 								costVISPoint = parseInteger(attrs, "costVISPoint");
+								if (isValidVirtualStat(slot, itemId, enchant))
+								{
+									VIRTUAL_ITEM_STATS.computeIfAbsent(indexMain, k -> new HashMap<>()).put(indexSub, new VirtualItemHolder(indexMain, slot, indexSub, itemId, enchant, costVISPoint));
+								}
 							}
 						}
 						
-						final ItemTemplate itemTemplate = ItemData.getInstance().getTemplate(itemId);
-						if (itemTemplate != null)
+						if (isValidVirtualStat(slot, itemId, enchant))
 						{
 							final VirtualItemHolder template = new VirtualItemHolder(indexMain, slot, indexSub, itemId, enchant, costVISPoint);
 							VIRTUAL_ITEMS.put(indexMain, template);
 						}
 						else
 						{
-							LOGGER.warning(getClass().getSimpleName() + ": Could not find item template for id " + itemId);
+							LOGGER.warning(getClass().getSimpleName() + ": Could not find " + (slot == 0 ? "skill" : "item template") + " for id " + itemId);
 						}
 					}
 				}
 			}
 		}
+		
+		IllusoryEquipmentManager.getInstance().initEventLifecycle();
+	}
+	
+	private static boolean isValidVirtualStat(long slot, int id, int enchant)
+	{
+		if (slot == 0)
+		{
+			return SkillData.getInstance().getSkill(id, Math.max(1, enchant)) != null;
+		}
+		return ItemData.getInstance().getTemplate(id) != null;
 	}
 	
 	/**
@@ -136,6 +152,12 @@ public class VirtualItemData implements IXmlReader
 	public VirtualItemHolder getVirtualItem(int mainIndex)
 	{
 		return VIRTUAL_ITEMS.get(mainIndex);
+	}
+	
+	public VirtualItemHolder getVirtualItem(int mainIndex, int subIndex)
+	{
+		final Map<Integer, VirtualItemHolder> subs = VIRTUAL_ITEM_STATS.get(mainIndex);
+		return subs != null ? subs.get(subIndex) : null;
 	}
 	
 	/**

@@ -1634,12 +1634,27 @@
 	<skill id="29671" toLevel="1" name="Illusory Equipment Points - 10">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
 		<reuseDelay>1000</reuseDelay>
+		<effects>
+			<effect name="IllusoryPoints">
+				<amount>10</amount>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="29672" toLevel="1" name="Illusory Equipment Points Coupon">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
 		<reuseDelay>1000</reuseDelay>
+		<effects>
+			<effect name="IllusoryPoints">
+				<amount>100</amount>
+				<maxPoints>true</maxPoints>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="29673" toLevel="7" name="Illusory Might: Kain's Soul Crystal - Lv. 1">
 		<!-- Level 1: P. Atk. +2%. Required level: 1-115. -->
@@ -2150,7 +2165,14 @@
 	<skill id="29687" toLevel="1" name="Illusory Equipment Points - 30">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
 		<reuseDelay>1000</reuseDelay>
+		<effects>
+			<effect name="IllusoryPoints">
+				<amount>30</amount>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="29688" toLevel="2" name="Energy of Malice">
 		<!-- Energy of Malice enhances your combat abilities. -->

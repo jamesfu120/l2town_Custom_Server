@@ -30,7 +30,6 @@ import org.l2jmobius.gameserver.config.AttendanceRewardsConfig;
 import org.l2jmobius.gameserver.config.ConquestConfig;
 import org.l2jmobius.gameserver.config.GeneralConfig;
 import org.l2jmobius.gameserver.config.HuntPassConfig;
-import org.l2jmobius.gameserver.config.IllusoryEquipmentConfig;
 import org.l2jmobius.gameserver.config.OlympiadConfig;
 import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.config.RelicSystemConfig;
@@ -76,6 +75,7 @@ import org.l2jmobius.gameserver.managers.CursedWeaponsManager;
 import org.l2jmobius.gameserver.managers.FortManager;
 import org.l2jmobius.gameserver.managers.FortSiegeManager;
 import org.l2jmobius.gameserver.managers.GlobalVariablesManager;
+import org.l2jmobius.gameserver.managers.IllusoryEquipmentManager;
 import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.managers.MailManager;
 import org.l2jmobius.gameserver.managers.PcCafePointsManager;
@@ -817,7 +817,8 @@ public class EnterWorld extends ClientPacket
 		}
 		
 		// Illusory Equipment.
-		if (IllusoryEquipmentConfig.ILLUSORY_EQUIPMENT_ENABLED)
+		IllusoryEquipmentManager.getInstance().onPlayerEnter(player);
+		if (IllusoryEquipmentManager.getInstance().isEventActive())
 		{
 			player.sendPacket(new ExVirtualItemSystemBaseInfo(player));
 		}

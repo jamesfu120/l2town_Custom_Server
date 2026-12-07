@@ -144,6 +144,7 @@ public class PlayerVariables extends AbstractVariables
 	public static final String PVP_STREAK = "PVP_STREAK";
 	public static final String ILLUSORY_POINTS_ACQUIRED = "ILLUSORY_POINTS_ACQUIRED";
 	public static final String ILLUSORY_POINTS_USED = "ILLUSORY_POINTS_USED";
+	public static final String ILLUSORY_POINTS_BONUS = "ILLUSORY_POINTS_BONUS";
 	public static final String ACTIVE_RELIC = "ACTIVE_RELIC";
 	
 	// Private variables.
