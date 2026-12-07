@@ -156,7 +156,7 @@ public class IllusoryEquipmentManager
 	
 	private void expireOnlinePlayers()
 	{
-		for (Player player : World.getInstance().getPlayers())
+		for (Player player : World.getPlayers())
 		{
 			if ((player != null) && player.isOnline())
 			{
