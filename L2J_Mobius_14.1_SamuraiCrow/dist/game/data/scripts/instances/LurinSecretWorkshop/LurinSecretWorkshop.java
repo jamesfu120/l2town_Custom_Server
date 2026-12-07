@@ -125,7 +125,7 @@ public class LurinSecretWorkshop extends InstanceScript
 	{
 		super(TEMPLATE_ID);
 		addStartNpc(HESED);
-		addFirstTalkId(GRIMNIR);
+		addFirstTalkId(HESED, GRIMNIR);
 		addTalkId(HESED, GRIMNIR);
 		addKillId(BOSSES);
 		addSpawnId(MONSTERS_105);
@@ -479,6 +479,10 @@ public class LurinSecretWorkshop extends InstanceScript
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
+		if (npc.getId() == HESED)
+		{
+			return "33780.html";
+		}
 		final Instance world = npc.getInstanceWorld();
 		if (world != null)
 		{

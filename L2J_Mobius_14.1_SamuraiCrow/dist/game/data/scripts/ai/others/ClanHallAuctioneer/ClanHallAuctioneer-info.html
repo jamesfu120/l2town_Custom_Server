@@ -1,37 +1,37 @@
 <html><body>
-<center> 廳資訊</center> <img height="1" src="L2UI.SquareWhite" width="270"/> <img height="3" src="L2UI.SquareBlank" width="1"/>
-<table border="0" width="270">
-<tr><td width="90"><font color="a2a0a2"> 廳名:</font></td><td width="180"><font color="b09979">&amp;;;</font></td></tr>
-<tr><td><font color="a2a0a2">擁有者:</font></td><td><font color="b09979">%owner%</font></td></tr>
-<tr><td><font color="a2a0a2"> 領袖:</font></td><td><font color="b09979">%clanLeader%</font></td></tr>
-<tr><td><font color="a2a0a2"> 大廳大小: </font></td><td><font color="b09979">平方英尺</font>(等級) </td></tr>
-<tr><td><font color="a2a0a2"> 房間租賃: </font></td><td><font color="b09979">%rent%</font>    <font color="LEVEL">/week /week /week</font></td></tr>
-<tr><td><font color="a2a0a2"> 大廳所在地:</font></td><td>&amp;*;</td></tr>
+<center>血盟小屋資訊</center> <img src="L2UI.SquareWhite" width=270 height=1> <img src="L2UI.SquareBlank" width=1 height=3>
+<table width=270 border=0>
+<tr><td width=90><font color="a2a0a2">血盟小屋名稱：</font></td><td width=180><font color="b09979">&%%id%;</font></td></tr>
+<tr><td><font color="a2a0a2">所有者：</font></td><td><font color="b09979">%owner%</font></td></tr>
+<tr><td><font color="a2a0a2">血盟盟主：</font></td><td><font color="b09979">%clanLeader%</font></td></tr>
+<tr><td><font color="a2a0a2">血盟小屋規模：</font></td><td><font color="b09979">%grade% 坪</font>（等級）</td></tr>
+<tr><td><font color="a2a0a2">租賃費用：</font></td><td><font color="b09979">%rent%</font> 金幣<font color="LEVEL">/週</font></td></tr>
+<tr><td><font color="a2a0a2">血盟小屋位置：</font></td><td>&*%id%;</td></tr>
 </table>
-<img height="1" src="L2UI.SquareGray" width="270"/><img height="3" src="L2UI.SquareBlank" width="1"/>
-<table border="0" width="270">
+<img src="L2UI.SquareGray" width=270 height=1><img src="L2UI.SquareBlank" width=1 height=3>
+<table width=270 border=0>
 <tr>
-<td width="90"><font color="a2a0a2">拍賣結束: </font></td>
-<td width="180"><font color="b09979">%auctionEnd%</font></td>
+	<td width=90><font color="a2a0a2">拍賣結束：</font></td>
+	<td width=180><font color="b09979">%auctionEnd%</font></td>
 </tr>
 <tr>
-<td><font color="a2a0a2">剩下的時間: </font></td>
-<td><font color="b09979">時間(s) 分鐘</font></td>
+	<td><font color="a2a0a2">剩餘時間：</font></td>
+	<td><font color="b09979">%hours% 小時 %minutes% 分鐘</font></td>
 </tr>
 <tr>
-<td><font color="a2a0a2">最低的招標: </font></td>
-<td><font color="b09979">%minBid%</font>    </td>
+	<td><font color="a2a0a2">最低起標價：</font></td>
+	<td><font color="b09979">%minBid%</font> 金幣</td>
 </tr>
 <tr>
-<td><font color="a2a0a2">投標人數: </font></td>
-<td><font color="b09979">%bidNumber%</font></td>
+	<td><font color="a2a0a2">競標次數：</font></td>
+	<td><font color="b09979">%bidNumber%</font></td>
 </tr>
 </table>
-<table bgcolor="333333" border="0" width="270">
-<tr><td width="270"></td></tr>
+<table width=270 border=0 bgcolor=333333>
+	<tr><td width=270></td></tr>
 </table>
-<img height="10" src="L2UI.SquareBlank" width="270"/><img height="1" src="L2UI.SquareWhite" width="270"/><img height="5" src="L2UI.SquareBlank" width="270"/>
-<table border="0" width="270">
-<tr><td width="30"></td> <td align="center" width="80"><button action="bypass -h Script ClanHallAuctioneer auctionList" back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF" height="27" value="返回" width="80"></button></td> <td align="center" width="80"><button action="bypass -h Script ClanHallAuctioneer listBidder id=%id%" back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF" height="27" value="投標者" width="80"></button></td> <td align="center" width="80"><button action="bypass -h Script ClanHallAuctioneer bid id=%id%" back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF" height="27" value="請問有沒有任何問題?" width="80"></button></td></tr>
+<img src="L2UI.SquareBlank" width=270 height=10><img src="L2UI.SquareWhite" width=270 height=1><img src="L2UI.SquareBlank" width=270 height=5>
+<table width=270 border=0>
+<tr><td width=30></td> <td width=80 align=center><button action="bypass -h Script ClanHallAuctioneer auctionList" value="返回" width=80 height=27 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td> <td width=80 align=center><button action="bypass -h Script ClanHallAuctioneer listBidder id=%id%" value="競標者名單" width=80 height=27 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td> <td width=80 align=center><button action="bypass -h Script ClanHallAuctioneer bid id=%id%" value="競標" width=80 height=27 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td></tr>
 </table>
 </body></html>

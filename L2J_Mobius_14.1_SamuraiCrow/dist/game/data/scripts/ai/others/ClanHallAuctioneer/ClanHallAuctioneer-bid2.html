@@ -1,12 +1,15 @@
 <html>
 <body>
-<table border="0" width="270">
-<tr><td width="90">最低的投標價格:</td> <td width="180"><font color="aaccff">%minBid%</font>    </td></tr> <tr><td>比價價價格:</td> <td><font color="aaccff">%myBid%</font>    </td></tr> <tr><td>結束日期:</td> <td>%auctionEnd%</td></tr>
+<table width=270 border=0>
+<tr><td width=90>最低起標價：</td> <td width=180><font color="aaccff">%minBid%</font> 金幣</td></tr> <tr><td>目前出價：</td> <td><font color="aaccff">%myBid%</font> 金幣</td></tr> <tr><td>結束日期：</td> <td>%auctionEnd%</td></tr>
 </table>
-<br>只有在投標完成後才能提升投標.取消的投標將會被退款,除了交易稅 ()<font color="LEVEL"> 比價的價格</font> ).<br>您可以在上方選單中選擇"我的拍賣"或"拍賣".<br>您是否希望提交投標?<br>
-<img height="10" src="L2UI.SquareBlank" width="270"/><img height="1" src="L2UI.SquareWhite" width="270"/><img height="5" src="L2UI.SquareBlank" width="270"/>
-<table border="0" width="270">
-<tr><td width="100"></td> <td align="center" width="80"><button action="bypass -h Script ClanHallAuctioneer my_auction" back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF" height="27" value="返回" width="80"></button></td> <td align="center" width="80"><button action="bypass -h Script ClanHallAuctioneer bid id=%id%" back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF" height="27" value="    " width="80"></button></td></tr>
+<br>
+只有在完成初次出價後才能提高競標金額。取消競標時，將會扣除交易手續費（<font color="LEVEL">競標價格的 10%</font>）後退還餘額。<br>
+你可以在上方選單中選擇「我的拍賣」來提高或取消競標。<br>
+你確定要提交競標嗎？<br>
+<img src="L2UI.SquareBlank" width=270 height=10><img src="L2UI.SquareWhite" width=270 height=1><img src="L2UI.SquareBlank" width=270 height=5>
+<table width=270 border=0>
+<tr><td width=100></td> <td width=80 align=center><button action="bypass -h Script ClanHallAuctioneer my_auction" value="返回" width=80 height=27 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td> <td width=80 align=center><button action="bypass -h Script ClanHallAuctioneer bid id=%id%" value="確認" width=80 height=27 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td></tr>
 </table>
- <br>
+&nbsp;<br>
 </body></html>

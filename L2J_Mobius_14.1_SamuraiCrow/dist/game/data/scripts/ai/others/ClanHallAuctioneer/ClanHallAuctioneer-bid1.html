@@ -1,19 +1,22 @@
 <html><body>
-<font color="LEVEL">只有在一個廳才可以投標.</font>在提交投標時, 投標的金額是 <font color="LEVEL">存款 存款</font>從 倉庫進入拍賣場. <font color="LEVEL">的投標金額是交易稅</font>即使取消招標,也無法退貨.<br>
-<font color="LEVEL">價格的價格</font>價格必須高於最低價格的價格 (或在重新拍賣時的價格價格) 而在拍賣結束時寫出最高價格的贏得拍賣.<br>目前已有 <font color="aaccff">%clanAdena%</font>在倉庫裡. 最低的價格是.<font color="aaccff">%minBid%</font>.  這是一種<br>您想投標多少錢? <table border="0" width="270">
+<font color="LEVEL">每個血盟只能對一間血盟小屋進行競標。</font>提交競標金額時，該筆金幣將會從血盟倉庫<font color="LEVEL">託管</font>至拍賣場中。<font color="LEVEL">競標金額的 10% 為交易手續費</font>，即使取消競標也無法退還。<br>
+<font color="LEVEL">競標價格</font>必須高於最低起標價（重新出價時則須高於先前的出價），拍賣結束時出價最高的血盟即可贏得該血盟小屋。<br>
+目前血盟倉庫中共有 <font color="aaccff">%clanAdena%</font> 金幣。最低可出價金額為 <font color="aaccff">%minBid%</font> 金幣。<br>
+你想要出價多少？
+<table width=270 border=0>
 <tr>
-<td align="right" width="220"><edit align="right" type="number" var="bidprice" width="230"></edit></td>
-<td align="right" width="40">    </td>
+<td width=220 align=right><edit var=bidprice width=230 align=right type=number></td>
+<td width=40 align=right>金幣</td>
 </tr>
 </table>
-<img height="10" src="L2UI.SquareBlank" width="270"/>
-<img height="1" src="L2UI.SquareWhite" width="270"/>
-<img height="5" src="L2UI.SquareBlank" width="270"/>
-<table border="0" width="270">
+<img src="L2UI.SquareBlank" width=270 height=10>
+<img src="L2UI.SquareWhite" width=270 height=1>
+<img src="L2UI.SquareBlank" width=270 height=5>
+<table width=270 border=0>
 <tr>
-<td width="110"></td>
-<td align="center" width="80"><button action="bypass -h Script ClanHallAuctioneer auctionList id=%id%" back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF" height="27" value="返回" width="80"></button></td>
-<td align="center" width="80"><button action="bypass -h Script ClanHallAuctioneer bid id=%id% bid=' $bidprice '	" back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF" height="27" value="    " width="80"></button></td>
+<td width=110></td>
+<td width=80 align=center><button action="bypass -h Script ClanHallAuctioneer auctionList id=%id%" value="返回" width=80 height=27 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+<td width=80 align=center><button action="bypass -h Script ClanHallAuctioneer bid id=%id% bid=' $bidprice '	" value="確認" width=80 height=27 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
 </tr>
 </table>
 </body></html>
