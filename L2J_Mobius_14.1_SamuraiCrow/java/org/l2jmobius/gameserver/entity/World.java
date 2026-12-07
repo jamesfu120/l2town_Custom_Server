@@ -2564,7 +2564,7 @@ public class World
 		}
 		catch (ArrayIndexOutOfBoundsException e)
 		{
-			LOGGER.warning(World.class.getSimpleName() + ": Incorrect world region X: " + ((x >> SHIFT_BY) + OFFSET_X) + " Y: " + ((y >> SHIFT_BY) + OFFSET_Y) + " Z: " + calculateRegionZ(z));
+						LOGGER.warning(World.class.getSimpleName() + ": Incorrect world region X: " + ((x >> SHIFT_BY) + OFFSET_X) + " Y: " + ((y >> SHIFT_BY) + OFFSET_Y) + " Z: " + calculateRegionZ(z) + " | RealCoords=(" + x + ", " + y + ", " + z + ") | Caller=" + Thread.currentThread().getStackTrace()[2]);
 			return null;
 		}
 	}
