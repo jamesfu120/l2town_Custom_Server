@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="GrandBossHub">
+		<!-- 奇岩城鎮廣場 -->
+		<npc id="31860" x="83400" y="147943" z="-3404" heading="0" respawnTime="60sec" />
+		<!-- 亞丁城鎮廣場 -->
+		<npc id="31860" x="147450" y="26880" z="-2204" heading="0" respawnTime="60sec" />
+	</spawn>
+</list>
