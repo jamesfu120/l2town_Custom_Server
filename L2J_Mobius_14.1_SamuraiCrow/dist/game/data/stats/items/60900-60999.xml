@@ -211,6 +211,10 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="29687" level="1" /> <!-- Illusory Equipment Points - 30 -->
+		</skills>
 	</item>
 	<item id="60910" name="+10聖紋石製作券" type="EtcItem">
 		<!-- Required for making +10 artifact through the special craft. -->

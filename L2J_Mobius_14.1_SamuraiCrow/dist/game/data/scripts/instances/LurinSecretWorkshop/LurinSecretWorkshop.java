@@ -20,11 +20,11 @@
  */
 package instances.LurinSecretWorkshop;
 
-import org.l2jmobius.gameserver.config.IllusoryEquipmentConfig;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
+import org.l2jmobius.gameserver.managers.IllusoryEquipmentManager;
 import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
@@ -36,6 +36,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExSendUIEvent;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
+import org.l2jmobius.gameserver.network.serverpackets.virtualItem.ExVirtualItemSystemBaseInfo;
+import org.l2jmobius.gameserver.network.serverpackets.virtualItem.ExVirtualItemSystemPointInfo;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
@@ -455,11 +457,19 @@ public class LurinSecretWorkshop extends InstanceScript
 			return;
 		}
 		
-		// TODO: Gives player illusory equipment points until daily mission is working.
-		if (IllusoryEquipmentConfig.ILLUSORY_EQUIPMENT_ENABLED)
+		if (IllusoryEquipmentManager.getInstance().isEventActive())
 		{
-			killer.getVariables().set(PlayerVariables.ILLUSORY_POINTS_ACQUIRED, killer.getVariables().getInt(PlayerVariables.ILLUSORY_POINTS_ACQUIRED, 0) + ILLUSORY_POINTS_REWARD);
-			killer.sendMessage("You received " + ILLUSORY_POINTS_REWARD + " Illusory equipement points.");
+			final int cap = IllusoryEquipmentManager.getInstance().getPointCap(killer);
+			final int current = killer.getVariables().getInt(PlayerVariables.ILLUSORY_POINTS_ACQUIRED, 0);
+			final int updated = Math.min(cap, current + ILLUSORY_POINTS_REWARD);
+			final int diff = updated - current;
+			if (diff > 0)
+		{
+			killer.getVariables().set(PlayerVariables.ILLUSORY_POINTS_ACQUIRED, updated);
+				killer.sendPacket(new SystemMessage(SystemMessageId.ILLUSORY_EQUIPMENT_POINTS_RECEIVED_S1).addInt(diff));
+				killer.sendPacket(new ExVirtualItemSystemBaseInfo(killer));
+				killer.sendPacket(new ExVirtualItemSystemPointInfo(killer, diff));
+			}
 		}
 	}
 	

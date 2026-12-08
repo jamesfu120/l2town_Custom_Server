@@ -258,6 +258,7 @@ import org.l2jmobius.gameserver.managers.GlobalVariablesManager;
 import org.l2jmobius.gameserver.managers.HandysBlockCheckerManager;
 import org.l2jmobius.gameserver.managers.IdManager;
 import org.l2jmobius.gameserver.managers.ItemManager;
+import org.l2jmobius.gameserver.managers.IllusoryEquipmentManager;
 import org.l2jmobius.gameserver.managers.ItemsOnGroundManager;
 import org.l2jmobius.gameserver.managers.MatchingRoomManager;
 import org.l2jmobius.gameserver.managers.MentorManager;
@@ -2579,7 +2580,13 @@ public class Player extends Playable
 		{
 			return;
 		}
-		
+		// When manually unequipping an Illusory item from the normal Inventory, remove & destroy it (like Official) without leaving a free item in the bag.
+		if (item.isVirtual() && item.isEquipped())
+		{
+			IllusoryEquipmentManager.getInstance().onManualUnequip(this, item);
+			return;
+		}
+
 		// Check if the item is in the inventory.
 		final ItemLocation itemLocation = item.getItemLocation();
 		if ((itemLocation != ItemLocation.INVENTORY) && (itemLocation != ItemLocation.PAPERDOLL))
