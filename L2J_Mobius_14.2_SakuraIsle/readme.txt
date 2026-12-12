@@ -1,32 +1,32 @@
-Lineage 2 - Sakura Isle
+天堂2 - 櫻花島
 https://l2wiki.com/main/updates/3493.html
+ 
+## 斬首者職業及技能改動
+- 斬首者職業已進行重做，包括附魔路徑和攻擊技能效果的調整。
+- “斬首者之怒”技能現更名為“距離控制”，可消除減益效果並提升範圍傷害抗性。
+- 多個技能得到強化，包括「鐘擺」、「內線定位」、「重拳」（現更名為「重力粉碎」）、「重力切換」、「大地之拳」和「根基」。
+- 部分技能已被移除，用於附魔的物品將予以返還。
 
-## Eviscerator Class and Skill Changes
-- The Eviscerator class has been reworked with changes to enchant paths and effects of attack skills.
-- The Fury of Eviscerator skill is now called Distance Control, which cancels debuffs and increases AoE Damage Resistance.
-- Several skills have been improved, including Pendulum, Inside Position, Heavy Punch (now called Gravity Smash), Gravity Switch, Earth Fist and Grounding.
-- Some skills have been removed and items used for enchanting them will be refunded.
+## 補丁發布日期及武士職業更新
+- 本次更新將於2026年4月1日發布。
+- 武士職業技能已更新，包括技能提示和武器需求修正。
 
-## Patch Release Date and Samurai Class Updates
-- The update release date is April 1, 2026.
-- The Samurai class skills have been updated, including corrections to skill tooltips and weapon requirements.
+## 新增物品、神器和附魔
+- 新增豐饒護符，可提供多種增益效果，例如提升防禦力、生命值/魔法值/能量值以及屬性抗性。
+- 原有的豐饒護具將被替換為名為褪色豐饒幣的新物品，可用於兌換其他實用物品。
+- 新增強化神器，包括強化神器 - 傷害平衡和強化神器 - 受到的傷害平衡，可在亞歷山大城的神器商人處購買。
+- 可使用星辰石和金幣等材料，前往任意城鎮與首席鐵匠對話，升級種子手鐲。
+- 龍之武器、詛咒武器和三位一體武器的裝備效果已更新，增益效果和描述也已更新。
+- 部分寶珠現在可以強化至+5，新增了格蘭·凱恩的高級閃耀附魔捲軸等物品，可用於強化戰士頭環、巫師頭環和龍皮襯衫等裝備。 -
+新增了卡利爾的高級手鐲、銀色手鐲和銀色種子手鐲等物品，可透過強化現有物品來獲得。
 
-## New Items, Artifacts and Enchantments
-- A new Talisman of Abundance has been added, which provides various benefits such as increased defense, HP/MP/CP and attribute resistance.
-- The old Talisman of Abundance will be replaced with a new item called Faded Abundance Coin, which can be exchanged for other useful items.
-- New Enhanced Artifacts have been added, including Enhanced Artifact - Damage Balance and Enhanced Artifact - Received Damage Balance, which can be acquired from the Artifact Merchant in Alexandria.
-- To upgrade a Seed Bracelet, talk to the Head Blacksmith in any town, using materials such as Star Sign and Adena.
-- The effects of equipping Dragon Weapons, Cursed Weapons and Trinity Weapons have been changed, with updated buffs and descriptions.
-- Some Orbs can now be enchanted up to +5 and new items like Gran Kain's Superior Shining Enchant Scroll have been added to enchant equipment such as Warrior's Circlet, Wizard's Circlet and Dragon Skin Shirt.
-- New items have been introduced, including Kaliel's Superior Bracelet, Silvery Bracelet and Silvery Seed Bracelet, which can be obtained by enchanting and augmenting existing items.
+## 新增區域、副本和首領強化
+- 新增了櫻花島和混沌空中要塞的每日組隊副本區域，完成副本可獲得各種獎勵，包括貝努斯塔的獎勵包和祝福附魔捲軸券。 -
+部分世界首領獲得了強化，新增了可減少受到的傷害的被動技能和可限制對其造成傷害的防禦觸發效果。
 
-## New Zones, Instances and Boss Enhancements
-- The Sakura Isle and Chaos' Air Fortress daily party instance zones have been added, with various rewards for completing them, including Benusta's Reward Pack and Blessed Enchant Scroll Coupon.
-- Some world bosses have been strengthened with passive skills that reduce damage taken and defensive trigger effects that limit damage dealt to them.
-
-## Store Additions and General Fixes
-- The Einhasad's Store has been updated with new products, including Blessed Enchant Scroll Coupon and Augmenting Stone Exchange Coupon, while some products have been removed.
-- Various issues have been fixed, including problems with item display, skill effects and zone entry and some quests and events have been removed or modified.
-- The Tower of Insolence: Bathin's Disappearance quest description has been rewritten for clarity.
-- Issues with quest completion, including Meeting with War Spirits and Snowy Volcano: Memory Shards, have been fixed.
-- Various fixes have been applied to the Olympiad, character status window and game functionality, including issues with Critical Damage display, Resurrection window and server selection.
+## 商店新增商品和一般性修復
+- Einhasad 商店已更新，新增商品包括祝福附魔捲軸券和強化石兌換券，同時部分商品已被移除。
+- 修正了多個問題，包括物品顯示、技能效果和區域進入問題；部分任務和事件已移除或修改。 - 
+「傲慢之塔：巴辛的消失」任務描述已重寫，使其更加清晰易懂。 -
+修正了任務完成問題，包括「與戰爭之靈會面」和「雪山：記憶碎片」。 -
+對奧林匹克、角色狀態視窗和遊戲功能進行了多項修復，包括暴擊傷害顯示、復活視窗和伺服器選擇問題。
